@@ -1,10 +1,14 @@
 import { isExcludedPath } from "../exclusion.ts";
-import { readLines } from "../readLines.ts";
-import { rootPath } from "../rootPath.ts";
+import { readIndexedLines, type SourceAccess } from "../sourceSnapshot.ts";
 
 export type ReadResult = {
   lineNumber: number;
   text: string;
+};
+
+export type ReadAccess = {
+  lines: ReadResult[];
+  sourceAccess: SourceAccess;
 };
 
 export async function readFile(
@@ -12,6 +16,14 @@ export async function readFile(
   startLine: number,
   endLine: number,
 ): Promise<ReadResult[]> {
+  return (await readFileAccess(path, startLine, endLine)).lines;
+}
+
+export async function readFileAccess(
+  path: string,
+  startLine: number,
+  endLine: number,
+): Promise<ReadAccess> {
   if (
     !Number.isInteger(startLine) ||
     !Number.isInteger(endLine) ||
@@ -25,18 +37,18 @@ export async function readFile(
     throw new Error(`Path is excluded: ${path}`);
   }
 
-  const lines = await readLines(rootPath + path);
-  const results: ReadResult[] = [];
+  const loaded = await readIndexedLines(path);
+  const lines: ReadResult[] = [];
 
-  for (let index = 0; index < lines.length; index++) {
+  for (let index = 0; index < loaded.lines.length; index++) {
     const lineNumber = index + 1;
     if (lineNumber < startLine || lineNumber > endLine) continue;
 
-    results.push({
+    lines.push({
       lineNumber,
-      text: lines[index],
+      text: loaded.lines[index],
     });
   }
 
-  return results;
+  return { lines, sourceAccess: loaded.access };
 }

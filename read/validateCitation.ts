@@ -1,7 +1,7 @@
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { isExcludedPath } from "../exclusion.ts";
-import { rootPath } from "../rootPath.ts";
+import { getRootPath } from "../rootPath.ts";
 
 export type Citation = {
   path: string;
@@ -70,9 +70,14 @@ function normalizePath(filePath: string): string {
 }
 
 let repositoryFiles: Promise<string[]> | undefined;
+let indexedRoot: string | undefined;
 
 function listRepositoryFiles(): Promise<string[]> {
-  repositoryFiles ??= walkRepository(path.resolve(rootPath));
+  const root = path.resolve(getRootPath());
+  if (!repositoryFiles || indexedRoot !== root) {
+    indexedRoot = root;
+    repositoryFiles = walkRepository(root);
+  }
   return repositoryFiles;
 }
 
@@ -90,7 +95,7 @@ async function visit(dir: string, files: string[]): Promise<void> {
     return;
   }
 
-  const resolvedRoot = path.resolve(rootPath);
+  const resolvedRoot = path.resolve(getRootPath());
   for (const entry of entries) {
     if (entry.isSymbolicLink()) continue;
 

@@ -1,4 +1,7 @@
 import OpenAI from "openai";
+import { BudgetStop, callModel, type InvestigationLease } from "./budget.ts";
+import { createTrace, metricsFromError } from "./metrics/investigationTrace.ts";
+import type { InvestigationMetrics } from "./metrics/investigationTrace.ts";
 
 const model = "gpt-6.1-terra";
 
@@ -16,6 +19,7 @@ export type ClassifiedIntent = {
 export type IntentClassification = {
   originalQuestion: string;
   intents: ClassifiedIntent[];
+  metrics: InvestigationMetrics;
 };
 
 export const classifierInstructions =
@@ -52,36 +56,75 @@ const classificationSchema = {
 export async function classifyIntent(
   question: string,
   client: OpenAI = new OpenAI(),
+  lease?: InvestigationLease,
 ): Promise<IntentClassification> {
-  const response = await client.responses.parse({
-    model,
-    instructions: classifierInstructions,
-    input: [{ role: "user", content: question }],
-    text: {
-      format: {
-        type: "json_schema",
-        name: "intent_classification",
-        strict: true,
-        schema: classificationSchema,
-      },
-    },
-  });
+  const trace = createTrace("classification", question);
+  lease?.bind(trace);
+  try {
+    const response = lease
+      ? await callModel(lease, trace, (signal) =>
+          client.responses.parse(
+            {
+              model,
+              instructions: classifierInstructions,
+              input: [{ role: "user", content: question }],
+              text: {
+                format: {
+                  type: "json_schema",
+                  name: "intent_classification",
+                  strict: true,
+                  schema: classificationSchema,
+                },
+              },
+            },
+            { signal },
+          ),
+        )
+      : await client.responses.parse({
+          model,
+          instructions: classifierInstructions,
+          input: [{ role: "user", content: question }],
+          text: {
+            format: {
+              type: "json_schema",
+              name: "intent_classification",
+              strict: true,
+              schema: classificationSchema,
+            },
+          },
+        });
+    if (!lease) trace.addResponse(response);
 
-  if (response.output_parsed == null) {
-    throw new Error("Classification returned no structured output");
+    if (response.output_parsed == null) {
+      throw new Error("Classification returned no structured output");
+    }
+
+    const parsed = response.output_parsed as {
+      intents: { category: IntentCategory; question: string; dependsOn: number | null }[];
+    };
+    if (parsed.intents.length === 0) {
+      throw new Error("Classification returned no intents");
+    }
+
+    const intents = parsed.intents.map(toIntent);
+    trace.setOutcomeDetail(`${intents.length} intents`);
+    return {
+      originalQuestion: question,
+      intents,
+      metrics: trace.finish("completed"),
+    };
+  } catch (error) {
+    if (error instanceof BudgetStop) {
+      trace.noteBudgetStop(error);
+      trace.setOutcomeDetail(`${error.scope} ${error.limit}`);
+      (error as BudgetStop & { investigationMetrics?: unknown }).investigationMetrics = trace.finish("budget_exhausted");
+      throw error;
+    }
+    if (metricsFromError(error)) throw error;
+    const failure = error instanceof Error ? error : new Error("Classification failed.");
+    trace.setOutcomeDetail(failure.message);
+    throw Object.assign(failure, { investigationMetrics: trace.finish("failed") });
   }
-
-  const parsed = response.output_parsed as {
-    intents: { category: IntentCategory; question: string; dependsOn: number | null }[];
-  };
-  if (parsed.intents.length === 0) {
-    throw new Error("Classification returned no intents");
-  }
-
-  return {
-    originalQuestion: question,
-    intents: parsed.intents.map(toIntent),
-  };
 }
 
 function toIntent(intent: {

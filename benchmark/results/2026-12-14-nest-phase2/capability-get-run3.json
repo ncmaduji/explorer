@@ -1,0 +1,188 @@
+{
+  "id": "capability-get",
+  "kind": "capability_check",
+  "run": 3,
+  "started": "2026-12-14T19:11:12.781Z",
+  "finished": "2026-12-14T19:11:30.065Z",
+  "expected": "Supported. packages/common/decorators/http/request-mapping.decorator.ts exports Get as createMappingDecorator(RequestMethod.GET). RequestMapping stores the path and method with Reflect.defineMetadata.",
+  "status": "answered",
+  "answer": "**Can a NestJS application declare an HTTP GET route handler using a method decorator?**\n\n**Yes.** NestJS provides the `@Get()` method decorator, which attaches GET and path metadata to a handler. The sample application uses it on controller methods, including `@Get(':id')`.\n\nSource references\n\npackages/common/decorators/http/request-mapping.decorator.ts:14–39\npackages/common/decorators/http/request-mapping.decorator.ts:50–57\nsample/01-cats-app/src/cats/cats.controller.ts:20–27",
+  "metrics": {
+    "question": "Can a NestJS application declare an HTTP GET route handler using a method decorator?",
+    "wallDurationMs": 17283,
+    "classification": {
+      "workflow": "classification",
+      "question": "Can a NestJS application declare an HTTP GET route handler using a method decorator?",
+      "outcome": "completed",
+      "outcomeDetail": "1 intents",
+      "durationMs": 2738,
+      "llmRequests": 1,
+      "inputTokens": 400,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 63,
+      "reasoningTokens": 16,
+      "totalTokens": 463,
+      "maxInputTokens": 400,
+      "usageComplete": true,
+      "estimatedCostUsd": 0.000715,
+      "toolCalls": 0,
+      "toolCallsByTool": {},
+      "repositoryOperations": 0,
+      "registryOperations": 0,
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "validationAttempts": 0,
+      "filesRead": [],
+      "filesMatched": [],
+      "uniqueLinesSupplied": 0,
+      "searchKeywords": [],
+      "readRanges": [],
+      "directoryLists": 0,
+      "scopedSearches": 0,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 0,
+      "cappedSearches": 0,
+      "searchFilesExamined": 0,
+      "searchDurationMs": 0,
+      "repositoryFiles": 0,
+      "mapBuildMs": 0
+    },
+    "investigations": [
+      {
+        "id": "intent-0",
+        "category": "capability_check",
+        "question": "Can a NestJS application declare an HTTP GET route handler using a method decorator?",
+        "status": "completed",
+        "metrics": {
+          "workflow": "capability_check",
+          "question": "Can a NestJS application declare an HTTP GET route handler using a method decorator?",
+          "outcome": "completed",
+          "outcomeDetail": "supported",
+          "durationMs": 14542,
+          "llmRequests": 5,
+          "inputTokens": 13186,
+          "cachedInputTokens": 6983,
+          "cacheWriteTokens": 5360,
+          "outputTokens": 504,
+          "reasoningTokens": 19,
+          "totalTokens": 13690,
+          "maxInputTokens": 5363,
+          "usageComplete": true,
+          "estimatedCostUsd": 0.010412,
+          "toolCalls": 11,
+          "toolCallsByTool": {
+            "list_directory": 4,
+            "search_files": 4,
+            "read_file": 3
+          },
+          "repositoryOperations": 11,
+          "registryOperations": 0,
+          "repeatedSearches": 0,
+          "repeatedReads": 0,
+          "overlappingReads": 0,
+          "rejectedVerifications": 0,
+          "validationAttempts": 1,
+          "filesRead": [
+            "packages/common/decorators/http/request-mapping.decorator.ts",
+            "packages/core/router/paths-explorer.ts",
+            "sample/01-cats-app/src/cats/cats.controller.ts"
+          ],
+          "filesMatched": [
+            "packages/common/decorators/http/request-mapping.decorator.ts",
+            "packages/core/router/paths-explorer.ts",
+            "packages/core/router/router-explorer.ts",
+            "sample/01-cats-app/src/cats/cats.controller.ts"
+          ],
+          "uniqueLinesSupplied": 135,
+          "searchKeywords": [
+            "export const Get",
+            "@Get(",
+            "METHOD_METADATA",
+            "routerMethodRef"
+          ],
+          "readRanges": [
+            {
+              "path": "packages/common/decorators/http/request-mapping.decorator.ts",
+              "startLine": 1,
+              "endLine": 60
+            },
+            {
+              "path": "sample/01-cats-app/src/cats/cats.controller.ts",
+              "startLine": 1,
+              "endLine": 31
+            },
+            {
+              "path": "packages/core/router/paths-explorer.ts",
+              "startLine": 40,
+              "endLine": 83
+            }
+          ],
+          "directoryLists": 4,
+          "scopedSearches": 4,
+          "repositoryWideSearches": 0,
+          "truncatedSearches": 0,
+          "cappedSearches": 0,
+          "searchFilesExamined": 103,
+          "searchDurationMs": 45,
+          "repositoryFiles": 2830,
+          "mapBuildMs": 78
+        }
+      }
+    ],
+    "totals": {
+      "wallDurationMs": 17283,
+      "investigationDurationMs": 17280,
+      "llmRequests": 6,
+      "inputTokens": 13586,
+      "cachedInputTokens": 6983,
+      "cacheWriteTokens": 5360,
+      "outputTokens": 567,
+      "reasoningTokens": 35,
+      "totalTokens": 14153,
+      "maxInputTokens": 5363,
+      "estimatedCostUsd": 0.011127,
+      "usageComplete": true,
+      "toolCalls": 11,
+      "repositoryOperations": 11,
+      "registryOperations": 0,
+      "toolCallsByTool": {
+        "list_directory": 4,
+        "search_files": 4,
+        "read_file": 3
+      },
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "filesRead": [
+        "packages/common/decorators/http/request-mapping.decorator.ts",
+        "packages/core/router/paths-explorer.ts",
+        "sample/01-cats-app/src/cats/cats.controller.ts"
+      ],
+      "filesMatched": [
+        "packages/common/decorators/http/request-mapping.decorator.ts",
+        "packages/core/router/paths-explorer.ts",
+        "packages/core/router/router-explorer.ts",
+        "sample/01-cats-app/src/cats/cats.controller.ts"
+      ],
+      "linesSupplied": 135,
+      "directoryLists": 4,
+      "scopedSearches": 4,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 0,
+      "cappedSearches": 0,
+      "searchFilesExamined": 103,
+      "searchDurationMs": 45,
+      "repositoryFiles": 2830,
+      "mapBuildMs": 78,
+      "crossInvestigation": {
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0
+      }
+    }
+  }
+}

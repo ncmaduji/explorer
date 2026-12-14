@@ -1,0 +1,344 @@
+{
+  "id": "explanation-di",
+  "kind": "feature_explanation",
+  "run": 3,
+  "started": "2026-12-14T20:45:06.280Z",
+  "finished": "2026-12-14T20:45:42.128Z",
+  "expected": "packages/core/injector/injector.ts reflectConstructorParams reads PARAMTYPES_METADATA via Reflect.getMetadata, then resolveConstructorParams runs before instantiateClass.",
+  "status": "answered",
+  "answer": "**How does NestJS determine a class's constructor dependencies and supply them when it creates an instance?**\n\n1. For a class provider, Nest reads the constructor parameter types from reflection metadata under `design:paramtypes`. These types depend on the compiler emitting decorator metadata.\n\n   packages/core/injector/injector.ts:553–570 · packages/core/injector/injector.ts:658–665 · packages/common/constants.ts:11–12\n2. An `@Inject(token)` constructor parameter records an explicit token at that parameter’s index, overriding the reflected type for that position.\n\n   packages/common/decorators/core/inject.decorator.ts:38–55 · packages/core/injector/injector.ts:658–665\n3. For each parameter, Nest uses the resulting type or explicit token to look up a provider, first in the class’s module and then through its imports, subject to exports.\n\n   packages/core/injector/injector.ts:719–727 · packages/core/injector/injector.ts:745–758 · packages/core/injector/injector.ts:885–900 · packages/core/injector/injector.ts:910–917 · packages/core/injector/injector.ts:964–1001\n4. Nest loads a provider if its instance has not yet been resolved for the relevant context, then obtains the dependency instance for that context.\n\n   packages/core/injector/injector.ts:487–508 · packages/core/injector/injector.ts:522 · packages/core/injector/injector.ts:762–784\n5. If a required provider cannot be found, Nest throws an unknown-dependency exception.\n\n   packages/core/injector/injector.ts:910–925 · packages/core/injector/injector.ts:531–536\n6. For an `@Optional()` parameter, a failed provider lookup can instead result in `undefined`.\n\n   packages/common/decorators/core/optional.decorator.ts:20–25 · packages/core/injector/injector.ts:531–538 · packages/core/injector/injector.ts:668–670\n7. Once the dependencies are resolved, Nest passes the resulting array to the class constructor in parameter order using `new metatype(...instances)`.\n\n   packages/core/injector/injector.ts:541–550 · packages/core/injector/injector.ts:252–265 · packages/core/injector/injector.ts:1243–1249",
+  "metrics": {
+    "question": "How does NestJS determine a class's constructor dependencies and supply them when it creates an instance?",
+    "wallDurationMs": 35848,
+    "classification": {
+      "workflow": "classification",
+      "question": "How does NestJS determine a class's constructor dependencies and supply them when it creates an instance?",
+      "outcome": "completed",
+      "outcomeDetail": "1 intents",
+      "durationMs": 2937,
+      "llmRequests": 1,
+      "inputTokens": 403,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 64,
+      "reasoningTokens": 14,
+      "totalTokens": 467,
+      "maxInputTokens": 403,
+      "usageComplete": true,
+      "estimatedCostUsd": 0.000723,
+      "toolCalls": 0,
+      "toolCallsByTool": {},
+      "repositoryOperations": 0,
+      "registryOperations": 0,
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "validationAttempts": 0,
+      "filesRead": [],
+      "filesMatched": [],
+      "uniqueLinesSupplied": 0,
+      "searchKeywords": [],
+      "readRanges": [],
+      "directoryLists": 0,
+      "scopedSearches": 0,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 0,
+      "cappedSearches": 0,
+      "searchFilesExamined": 0,
+      "searchDurationMs": 0,
+      "repositoryFiles": 0,
+      "mapBuildMs": 0,
+      "sourceOpens": 0,
+      "sourceCacheHits": 0,
+      "sourceCacheMisses": 0,
+      "reusedSearchResults": 0,
+      "cachedSourceFiles": 0,
+      "cachedSourceBytes": 0,
+      "snapshotInvalidations": 0,
+      "searchResultChars": 0,
+      "readResultChars": 0,
+      "directoryResultChars": 0,
+      "registryResultChars": 0,
+      "requestInputTokens": [
+        403
+      ],
+      "configuredBudget": {
+        "investigation": {
+          "toolCalls": 0,
+          "llmRequests": 2,
+          "durationMs": 60000
+        },
+        "question": {
+          "toolCalls": 400,
+          "llmRequests": 100,
+          "inputTokens": 2000000,
+          "maxRequestInputTokens": 120000,
+          "costUsd": 2,
+          "durationMs": 600000,
+          "maxConcurrent": 4
+        }
+      }
+    },
+    "investigations": [
+      {
+        "id": "intent-0",
+        "category": "feature_explanation",
+        "question": "How does NestJS determine a class's constructor dependencies and supply them when it creates an instance?",
+        "status": "completed",
+        "metrics": {
+          "workflow": "feature_explanation",
+          "question": "How does NestJS determine a class's constructor dependencies and supply them when it creates an instance?",
+          "outcome": "completed",
+          "outcomeDetail": "7 claims",
+          "durationMs": 32910,
+          "llmRequests": 8,
+          "inputTokens": 61361,
+          "cachedInputTokens": 45881,
+          "cacheWriteTokens": 14597,
+          "outputTokens": 1584,
+          "reasoningTokens": 55,
+          "totalTokens": 62945,
+          "maxInputTokens": 17684,
+          "usageComplete": true,
+          "estimatedCostUsd": 0.029343,
+          "toolCalls": 23,
+          "toolCallsByTool": {
+            "list_directory": 2,
+            "search_files": 11,
+            "read_file": 10
+          },
+          "repositoryOperations": 23,
+          "registryOperations": 0,
+          "repeatedSearches": 2,
+          "repeatedReads": 0,
+          "overlappingReads": 1,
+          "rejectedVerifications": 0,
+          "validationAttempts": 1,
+          "filesRead": [
+            "packages/common/constants.ts",
+            "packages/common/decorators/core/inject.decorator.ts",
+            "packages/common/decorators/core/optional.decorator.ts",
+            "packages/core/injector/injector.ts"
+          ],
+          "filesMatched": [
+            "integration/auto-mock/tsconfig.json",
+            "integration/cookies/tsconfig.json",
+            "integration/cors/tsconfig.json",
+            "integration/discovery/tsconfig.json",
+            "integration/file-upload/tsconfig.json",
+            "integration/graceful-shutdown/tsconfig.json",
+            "integration/graphql-code-first/tsconfig.json",
+            "integration/graphql-schema-first/tsconfig.json",
+            "integration/hello-world/tsconfig.json",
+            "integration/hooks/tsconfig.json",
+            "packages/common/constants.ts",
+            "packages/common/decorators/core/dependencies.decorator.ts",
+            "packages/common/decorators/core/inject.decorator.ts",
+            "packages/common/decorators/core/injectable.decorator.ts",
+            "packages/common/decorators/core/optional.decorator.ts",
+            "packages/common/test/decorators/apply-decorators.types.spec.ts",
+            "packages/common/test/decorators/dependencies.decorator.spec.ts",
+            "packages/common/test/decorators/inject.decorator.spec.ts",
+            "packages/core/injector/injector.ts",
+            "packages/core/injector/module-ref.ts",
+            "packages/core/injector/module.ts"
+          ],
+          "uniqueLinesSupplied": 817,
+          "searchKeywords": [
+            "reflectConstructorParams",
+            "resolveConstructorParams",
+            "SELF_DECLARED_DEPS_METADATA",
+            "PARAMTYPES_METADATA",
+            "instantiateClass",
+            "lookupComponentInImports",
+            "emitDecoratorMetadata",
+            "OPTIONAL_DEPS_METADATA",
+            "resolveComponentHost",
+            "instantiateClass",
+            "resolveComponentHost"
+          ],
+          "readRanges": [
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 220,
+              "endLine": 301
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 410,
+              "endLine": 570
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 640,
+              "endLine": 740
+            },
+            {
+              "path": "packages/common/decorators/core/inject.decorator.ts",
+              "startLine": 15,
+              "endLine": 72
+            },
+            {
+              "path": "packages/common/constants.ts",
+              "startLine": 8,
+              "endLine": 16
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 745,
+              "endLine": 940
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 954,
+              "endLine": 1027
+            },
+            {
+              "path": "packages/common/decorators/core/optional.decorator.ts",
+              "startLine": 18,
+              "endLine": 32
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 568,
+              "endLine": 625
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 1220,
+              "endLine": 1285
+            }
+          ],
+          "directoryLists": 2,
+          "scopedSearches": 8,
+          "repositoryWideSearches": 1,
+          "truncatedSearches": 3,
+          "cappedSearches": 0,
+          "searchFilesExamined": 58,
+          "searchDurationMs": 3,
+          "repositoryFiles": 2830,
+          "mapBuildMs": 52,
+          "sourceOpens": 0,
+          "sourceCacheHits": 68,
+          "sourceCacheMisses": 0,
+          "reusedSearchResults": 7,
+          "cachedSourceFiles": 2830,
+          "cachedSourceBytes": 10670239,
+          "snapshotInvalidations": 0,
+          "searchResultChars": 9930,
+          "readResultChars": 50911,
+          "directoryResultChars": 3511,
+          "registryResultChars": 0,
+          "requestInputTokens": [
+            862,
+            1429,
+            1752,
+            3087,
+            9471,
+            10541,
+            16535,
+            17684
+          ],
+          "configuredBudget": {
+            "investigation": {
+              "toolCalls": 120,
+              "llmRequests": 30,
+              "durationMs": 240000
+            },
+            "question": {
+              "toolCalls": 400,
+              "llmRequests": 100,
+              "inputTokens": 2000000,
+              "maxRequestInputTokens": 120000,
+              "costUsd": 2,
+              "durationMs": 600000,
+              "maxConcurrent": 4
+            }
+          }
+        }
+      }
+    ],
+    "totals": {
+      "wallDurationMs": 35848,
+      "investigationDurationMs": 35847,
+      "llmRequests": 9,
+      "inputTokens": 61764,
+      "cachedInputTokens": 45881,
+      "cacheWriteTokens": 14597,
+      "outputTokens": 1648,
+      "reasoningTokens": 69,
+      "totalTokens": 63412,
+      "maxInputTokens": 17684,
+      "estimatedCostUsd": 0.030066,
+      "usageComplete": true,
+      "toolCalls": 23,
+      "repositoryOperations": 23,
+      "registryOperations": 0,
+      "toolCallsByTool": {
+        "list_directory": 2,
+        "search_files": 11,
+        "read_file": 10
+      },
+      "repeatedSearches": 2,
+      "repeatedReads": 0,
+      "overlappingReads": 1,
+      "rejectedVerifications": 0,
+      "filesRead": [
+        "packages/common/constants.ts",
+        "packages/common/decorators/core/inject.decorator.ts",
+        "packages/common/decorators/core/optional.decorator.ts",
+        "packages/core/injector/injector.ts"
+      ],
+      "filesMatched": [
+        "integration/auto-mock/tsconfig.json",
+        "integration/cookies/tsconfig.json",
+        "integration/cors/tsconfig.json",
+        "integration/discovery/tsconfig.json",
+        "integration/file-upload/tsconfig.json",
+        "integration/graceful-shutdown/tsconfig.json",
+        "integration/graphql-code-first/tsconfig.json",
+        "integration/graphql-schema-first/tsconfig.json",
+        "integration/hello-world/tsconfig.json",
+        "integration/hooks/tsconfig.json",
+        "packages/common/constants.ts",
+        "packages/common/decorators/core/dependencies.decorator.ts",
+        "packages/common/decorators/core/inject.decorator.ts",
+        "packages/common/decorators/core/injectable.decorator.ts",
+        "packages/common/decorators/core/optional.decorator.ts",
+        "packages/common/test/decorators/apply-decorators.types.spec.ts",
+        "packages/common/test/decorators/dependencies.decorator.spec.ts",
+        "packages/common/test/decorators/inject.decorator.spec.ts",
+        "packages/core/injector/injector.ts",
+        "packages/core/injector/module-ref.ts",
+        "packages/core/injector/module.ts"
+      ],
+      "linesSupplied": 817,
+      "directoryLists": 2,
+      "scopedSearches": 8,
+      "repositoryWideSearches": 1,
+      "truncatedSearches": 3,
+      "cappedSearches": 0,
+      "searchFilesExamined": 58,
+      "searchDurationMs": 3,
+      "repositoryFiles": 2830,
+      "mapBuildMs": 52,
+      "sourceOpens": 0,
+      "sourceCacheHits": 68,
+      "sourceCacheMisses": 0,
+      "reusedSearchResults": 7,
+      "cachedSourceFiles": 2830,
+      "cachedSourceBytes": 10670239,
+      "snapshotInvalidations": 0,
+      "searchResultChars": 9930,
+      "readResultChars": 50911,
+      "directoryResultChars": 3511,
+      "registryResultChars": 0,
+      "crossInvestigation": {
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0
+      }
+    }
+  }
+}

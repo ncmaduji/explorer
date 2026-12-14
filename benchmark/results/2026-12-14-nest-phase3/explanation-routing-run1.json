@@ -1,0 +1,356 @@
+{
+  "id": "explanation-routing",
+  "kind": "feature_explanation",
+  "run": 1,
+  "started": "2026-12-14T20:06:09.614Z",
+  "finished": "2026-12-14T20:07:09.037Z",
+  "expected": "The decorator in packages/common writes PATH_METADATA and METHOD_METADATA. packages/core/router/routes-resolver.ts walks modules and controllers. packages/core/router/router-explorer.ts reads the controller path and applyCallbackToRouter binds the handler on the HTTP server adapter.",
+  "status": "answered",
+  "answer": "**How does a controller method become a registered HTTP route, starting from the route decorator and ending at the HTTP adapter?**\n\n1. A route decorator such as `@Get()` delegates to `RequestMapping`, which writes the path and HTTP method as metadata on the method function. The defaults are `/` and GET.\n\n   packages/common/decorators/http/request-mapping.decorator.ts:14–38 · packages/common/decorators/http/request-mapping.decorator.ts:56–57\n2. `@Controller()` writes the controller path as metadata on the class.\n\n   packages/common/decorators/core/controller.decorator.ts:151–173\n3. During module scanning, Nest reads the module’s controller metadata and adds each controller to the container’s module controller collection.\n\n   packages/core/scanner.ts:250–257 · packages/core/scanner.ts:304–317 · packages/core/scanner.ts:614–615 · packages/core/injector/container.ts:333–342 · packages/core/injector/module.ts:510–523\n4. During application initialization, router registration passes the HTTP adapter and global prefix to `RoutesResolver`.\n\n   packages/core/nest-application.ts:194–215 · packages/core/nest-application.ts:237–241 · packages/core/nest-application.ts:253–269\n5. `RoutesResolver` iterates the modules’ controllers, reads each controller’s path metadata, and invokes `RouterExplorer` with the controller and route-path metadata.\n\n   packages/core/router/routes-resolver.ts:70–86 · packages/core/router/routes-resolver.ts:104–114 · packages/core/router/routes-resolver.ts:136–151 · packages/core/router/router-explorer.ts:128–137\n6. `RouterExplorer` asks `PathsExplorer` to scan the controller’s methods. Methods without path metadata are omitted; each matching method produces a route definition containing its paths, request method, callback, name and optional version.\n\n   packages/core/router/router-explorer.ts:107–125 · packages/core/router/paths-explorer.ts:26–48 · packages/core/router/paths-explorer.ts:51–80\n7. For each route definition, Nest selects an adapter method corresponding to the HTTP method, such as `get` or `post`.\n\n   packages/core/router/router-explorer.ts:149–161 · packages/core/router/router-explorer.ts:175–185 · packages/core/helpers/router-method-factory.ts:4–10 · packages/core/helpers/router-method-factory.ts:24–31\n8. Nest creates a handler proxy: static dependency trees use an execution context and exception filter, while request-scoped trees use a handler that loads the controller for the request context.\n\n   packages/core/router/router-explorer.ts:187–204 · packages/core/router/router-explorer.ts:454–479 · packages/core/router/router-explorer.ts:497–518\n9. Nest applies a host filter to the proxy and, for configured non-URI versioning, a version filter.\n\n   packages/core/router/router-explorer.ts:206–223\n10. The route path factory combines the applicable URI version, module, controller and method paths, then applies the global prefix unless the route is excluded. The adapter can normalize the resulting path before registration.\n\n   packages/core/router/route-path-factory.ts:40–103 · packages/core/router/router-explorer.ts:225–234\n11. Normally, Nest registers each resulting path by calling the selected adapter method with the normalized path and handler.\n\n   packages/core/router/router-explorer.ts:251–261 · packages/core/router/router-explorer.ts:330–356\n12. When route conflict handling or specificity ordering requires deferred registration, Nest first collects resolved routes and later registers the routes that are not skipped.\n\n   packages/core/nest-application.ts:243–269 · packages/core/nest-application.ts:276–278 · packages/core/nest-application.ts:339–342 · packages/core/router/router-explorer.ts:311–327\n13. The base HTTP adapter delegates methods such as `get` and `post` to the corresponding methods on its underlying server instance.\n\n   packages/core/adapters/http-adapter.ts:117–131",
+  "metrics": {
+    "question": "How does a controller method become a registered HTTP route, starting from the route decorator and ending at the HTTP adapter?",
+    "wallDurationMs": 59422,
+    "classification": {
+      "workflow": "classification",
+      "question": "How does a controller method become a registered HTTP route, starting from the route decorator and ending at the HTTP adapter?",
+      "outcome": "completed",
+      "outcomeDetail": "1 intents",
+      "durationMs": 2039,
+      "llmRequests": 1,
+      "inputTokens": 407,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 68,
+      "reasoningTokens": 14,
+      "totalTokens": 475,
+      "maxInputTokens": 407,
+      "usageComplete": true,
+      "estimatedCostUsd": 0.000747,
+      "toolCalls": 0,
+      "toolCallsByTool": {},
+      "repositoryOperations": 0,
+      "registryOperations": 0,
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "validationAttempts": 0,
+      "filesRead": [],
+      "filesMatched": [],
+      "uniqueLinesSupplied": 0,
+      "searchKeywords": [],
+      "readRanges": [],
+      "directoryLists": 0,
+      "scopedSearches": 0,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 0,
+      "cappedSearches": 0,
+      "searchFilesExamined": 0,
+      "searchDurationMs": 0,
+      "repositoryFiles": 0,
+      "mapBuildMs": 0,
+      "sourceOpens": 0,
+      "sourceCacheHits": 0,
+      "sourceCacheMisses": 0,
+      "reusedSearchResults": 0,
+      "cachedSourceFiles": 0,
+      "cachedSourceBytes": 0,
+      "snapshotInvalidations": 0
+    },
+    "investigations": [
+      {
+        "id": "intent-0",
+        "category": "feature_explanation",
+        "question": "How does a controller method become a registered HTTP route, starting from the route decorator and ending at the HTTP adapter?",
+        "status": "completed",
+        "metrics": {
+          "workflow": "feature_explanation",
+          "question": "How does a controller method become a registered HTTP route, starting from the route decorator and ending at the HTTP adapter?",
+          "outcome": "completed",
+          "outcomeDetail": "13 claims",
+          "durationMs": 57383,
+          "llmRequests": 11,
+          "inputTokens": 137949,
+          "cachedInputTokens": 112261,
+          "cacheWriteTokens": 24792,
+          "outputTokens": 2589,
+          "reasoningTokens": 64,
+          "totalTokens": 140538,
+          "maxInputTokens": 24795,
+          "usageComplete": true,
+          "estimatedCostUsd": 0.050444,
+          "toolCalls": 38,
+          "toolCallsByTool": {
+            "list_directory": 2,
+            "search_files": 17,
+            "read_file": 19
+          },
+          "repositoryOperations": 38,
+          "registryOperations": 0,
+          "repeatedSearches": 0,
+          "repeatedReads": 0,
+          "overlappingReads": 3,
+          "rejectedVerifications": 0,
+          "validationAttempts": 1,
+          "filesRead": [
+            "packages/common/decorators/core/controller.decorator.ts",
+            "packages/common/decorators/http/request-mapping.decorator.ts",
+            "packages/core/adapters/http-adapter.ts",
+            "packages/core/helpers/router-method-factory.ts",
+            "packages/core/injector/container.ts",
+            "packages/core/injector/module.ts",
+            "packages/core/nest-application.ts",
+            "packages/core/router/paths-explorer.ts",
+            "packages/core/router/route-path-factory.ts",
+            "packages/core/router/router-explorer.ts",
+            "packages/core/router/router-proxy.ts",
+            "packages/core/router/routes-resolver.ts",
+            "packages/core/scanner.ts"
+          ],
+          "filesMatched": [
+            "packages/common/decorators/core/controller.decorator.ts",
+            "packages/common/decorators/http/request-mapping.decorator.ts",
+            "packages/core/adapters/http-adapter.ts",
+            "packages/core/helpers/router-method-factory.ts",
+            "packages/core/injector/container.ts",
+            "packages/core/injector/module.ts",
+            "packages/core/nest-application.ts",
+            "packages/core/router/interfaces/resolver.interface.ts",
+            "packages/core/router/paths-explorer.ts",
+            "packages/core/router/route-path-factory.ts",
+            "packages/core/router/router-explorer.ts",
+            "packages/core/router/router-proxy.ts",
+            "packages/core/router/routes-resolver.ts",
+            "packages/core/scanner.ts",
+            "packages/core/test/injector/container.spec.ts",
+            "packages/core/test/injector/module.spec.ts",
+            "packages/core/test/inspector/graph-inspector.spec.ts",
+            "packages/core/test/middleware/routes-mapper.spec.ts",
+            "packages/core/test/router/router-explorer.spec.ts",
+            "packages/core/test/router/routes-resolver.spec.ts",
+            "packages/platform-fastify/adapters/fastify-adapter.ts"
+          ],
+          "uniqueLinesSupplied": 1291,
+          "searchKeywords": [
+            "RequestMapping",
+            "class RoutesResolver",
+            "class RouterExplorer",
+            "class PathsExplorer",
+            "routesResolver.resolve",
+            "class RouterMethodFactory",
+            "class RoutePathFactory",
+            "createCallbackProxy(",
+            "private createCallbackProxy",
+            "public get(",
+            "registerResolvedRoute(",
+            "createProxy(",
+            "defineMetadata(PATH_METADATA",
+            "addController(",
+            "class RouterProxy",
+            "class FastifyAdapter",
+            "reflectControllers"
+          ],
+          "readRanges": [
+            {
+              "path": "packages/common/decorators/http/request-mapping.decorator.ts",
+              "startLine": 1,
+              "endLine": 100
+            },
+            {
+              "path": "packages/core/router/paths-explorer.ts",
+              "startLine": 1,
+              "endLine": 83
+            },
+            {
+              "path": "packages/core/router/routes-resolver.ts",
+              "startLine": 34,
+              "endLine": 160
+            },
+            {
+              "path": "packages/core/router/router-explorer.ts",
+              "startLine": 64,
+              "endLine": 250
+            },
+            {
+              "path": "packages/core/router/router-explorer.ts",
+              "startLine": 225,
+              "endLine": 330
+            },
+            {
+              "path": "packages/core/nest-application.ts",
+              "startLine": 170,
+              "endLine": 290
+            },
+            {
+              "path": "packages/core/router/router-explorer.ts",
+              "startLine": 330,
+              "endLine": 430
+            },
+            {
+              "path": "packages/core/router/route-path-factory.ts",
+              "startLine": 20,
+              "endLine": 115
+            },
+            {
+              "path": "packages/core/helpers/router-method-factory.ts",
+              "startLine": 1,
+              "endLine": 34
+            },
+            {
+              "path": "packages/core/router/router-explorer.ts",
+              "startLine": 450,
+              "endLine": 560
+            },
+            {
+              "path": "packages/core/adapters/http-adapter.ts",
+              "startLine": 110,
+              "endLine": 160
+            },
+            {
+              "path": "packages/core/nest-application.ts",
+              "startLine": 290,
+              "endLine": 355
+            },
+            {
+              "path": "packages/common/decorators/core/controller.decorator.ts",
+              "startLine": 149,
+              "endLine": 179
+            },
+            {
+              "path": "packages/core/injector/module.ts",
+              "startLine": 510,
+              "endLine": 535
+            },
+            {
+              "path": "packages/core/injector/container.ts",
+              "startLine": 333,
+              "endLine": 346
+            },
+            {
+              "path": "packages/core/router/router-proxy.ts",
+              "startLine": 10,
+              "endLine": 29
+            },
+            {
+              "path": "packages/core/scanner.ts",
+              "startLine": 245,
+              "endLine": 260
+            },
+            {
+              "path": "packages/core/scanner.ts",
+              "startLine": 304,
+              "endLine": 318
+            },
+            {
+              "path": "packages/core/scanner.ts",
+              "startLine": 605,
+              "endLine": 618
+            }
+          ],
+          "directoryLists": 2,
+          "scopedSearches": 15,
+          "repositoryWideSearches": 0,
+          "truncatedSearches": 1,
+          "cappedSearches": 0,
+          "searchFilesExamined": 3108,
+          "searchDurationMs": 92,
+          "repositoryFiles": 2830,
+          "mapBuildMs": 79,
+          "sourceOpens": 0,
+          "sourceCacheHits": 3127,
+          "sourceCacheMisses": 0,
+          "reusedSearchResults": 1,
+          "cachedSourceFiles": 2830,
+          "cachedSourceBytes": 10670239,
+          "snapshotInvalidations": 0
+        }
+      }
+    ],
+    "totals": {
+      "wallDurationMs": 59422,
+      "investigationDurationMs": 59422,
+      "llmRequests": 12,
+      "inputTokens": 138356,
+      "cachedInputTokens": 112261,
+      "cacheWriteTokens": 24792,
+      "outputTokens": 2657,
+      "reasoningTokens": 78,
+      "totalTokens": 141013,
+      "maxInputTokens": 24795,
+      "estimatedCostUsd": 0.051191,
+      "usageComplete": true,
+      "toolCalls": 38,
+      "repositoryOperations": 38,
+      "registryOperations": 0,
+      "toolCallsByTool": {
+        "list_directory": 2,
+        "search_files": 17,
+        "read_file": 19
+      },
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 3,
+      "rejectedVerifications": 0,
+      "filesRead": [
+        "packages/common/decorators/core/controller.decorator.ts",
+        "packages/common/decorators/http/request-mapping.decorator.ts",
+        "packages/core/adapters/http-adapter.ts",
+        "packages/core/helpers/router-method-factory.ts",
+        "packages/core/injector/container.ts",
+        "packages/core/injector/module.ts",
+        "packages/core/nest-application.ts",
+        "packages/core/router/paths-explorer.ts",
+        "packages/core/router/route-path-factory.ts",
+        "packages/core/router/router-explorer.ts",
+        "packages/core/router/router-proxy.ts",
+        "packages/core/router/routes-resolver.ts",
+        "packages/core/scanner.ts"
+      ],
+      "filesMatched": [
+        "packages/common/decorators/core/controller.decorator.ts",
+        "packages/common/decorators/http/request-mapping.decorator.ts",
+        "packages/core/adapters/http-adapter.ts",
+        "packages/core/helpers/router-method-factory.ts",
+        "packages/core/injector/container.ts",
+        "packages/core/injector/module.ts",
+        "packages/core/nest-application.ts",
+        "packages/core/router/interfaces/resolver.interface.ts",
+        "packages/core/router/paths-explorer.ts",
+        "packages/core/router/route-path-factory.ts",
+        "packages/core/router/router-explorer.ts",
+        "packages/core/router/router-proxy.ts",
+        "packages/core/router/routes-resolver.ts",
+        "packages/core/scanner.ts",
+        "packages/core/test/injector/container.spec.ts",
+        "packages/core/test/injector/module.spec.ts",
+        "packages/core/test/inspector/graph-inspector.spec.ts",
+        "packages/core/test/middleware/routes-mapper.spec.ts",
+        "packages/core/test/router/router-explorer.spec.ts",
+        "packages/core/test/router/routes-resolver.spec.ts",
+        "packages/platform-fastify/adapters/fastify-adapter.ts"
+      ],
+      "linesSupplied": 1291,
+      "directoryLists": 2,
+      "scopedSearches": 15,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 1,
+      "cappedSearches": 0,
+      "searchFilesExamined": 3108,
+      "searchDurationMs": 92,
+      "repositoryFiles": 2830,
+      "mapBuildMs": 79,
+      "sourceOpens": 0,
+      "sourceCacheHits": 3127,
+      "sourceCacheMisses": 0,
+      "reusedSearchResults": 1,
+      "cachedSourceFiles": 2830,
+      "cachedSourceBytes": 10670239,
+      "snapshotInvalidations": 0,
+      "crossInvestigation": {
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0
+      }
+    }
+  }
+}

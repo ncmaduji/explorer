@@ -1,0 +1,1251 @@
+[
+  {
+    "id": "interrupted-inventory",
+    "question": "What can Lookup do?",
+    "budget": {
+      "investigation": {
+        "feature_inventory": {
+          "toolCalls": 4
+        }
+      }
+    },
+    "status": "answered",
+    "answer": "**What can Lookup do?**\n\nVerified\n\nThis inventory is incomplete because this investigation's tool-call budget was exhausted. Verified features were checked. Unverified candidates were not confirmed, and anything not listed was not established.",
+    "metricsText": "Investigation metrics\nQuestion: What can Lookup do?\nWall time: 9.0s\nInvestigation time: 9.0s\nLLM requests: 4\nTokens: input 4,161 (max request 1,750, cached 1,114, cache writes 1,747), output 259 (reasoning 21)\nEstimated cost: $0.004834 (gpt-6.1-terra standard)\nTool calls: 4 (repository 4, registry 0)\n  list_directory: 3\n  search_files: 1 (0 repeated keywords)\nSearch scope: directory 0, repository-wide 1, truncated 0, capped 0\nSearch work: 112 files examined in 249ms\nRetrieval: 112 filesystem opens, 0 cache hits, 0 reused searches, 112 cached files, 16.7 MB\nContext appended: search 1.2 KB, source reads 0 B, directories 1.5 KB, registry 0 B\nBudget: 400 question tool calls, 100 model requests, 2,000,000 input tokens, $2, 10m 0s; stopped intent-0 investigation toolCalls\nRepository map: 112 files, built in 20ms\n  read_file: 0 (0 duplicate ranges, 0 overlapping ranges)\n  record_feature: 0\n  verify_feature: 0 (rejected 0)\nFiles read: 0\nFiles matched by search: 5\nLines supplied: 0 (sum of distinct lines in each investigation)\nCross-investigation: repeated searches 0, repeated reads 0, overlapping reads 0\n\nclassification — completed (1 intents) — 1 requests — 389 in / 48 out — $0.000629 (gpt-6.1-terra standard) — 2.0s — 0 tool calls — 0 validation attempts\nintent-0 feature_inventory — budget_exhausted (0 verified, 0 unverified, budget toolCalls) — 3 requests — 3,772 in / 211 out — $0.004205 (gpt-6.1-terra standard) — 7.0s — 4 tool calls — 0 validation attempts",
+    "metrics": {
+      "question": "What can Lookup do?",
+      "wallDurationMs": 9026,
+      "classification": {
+        "workflow": "classification",
+        "question": "What can Lookup do?",
+        "outcome": "completed",
+        "outcomeDetail": "1 intents",
+        "durationMs": 1977,
+        "llmRequests": 1,
+        "inputTokens": 389,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 48,
+        "reasoningTokens": 13,
+        "totalTokens": 437,
+        "maxInputTokens": 389,
+        "usageComplete": true,
+        "estimatedCostUsd": 0.000629,
+        "toolCalls": 0,
+        "toolCallsByTool": {},
+        "repositoryOperations": 0,
+        "registryOperations": 0,
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0,
+        "rejectedVerifications": 0,
+        "validationAttempts": 0,
+        "filesRead": [],
+        "filesMatched": [],
+        "uniqueLinesSupplied": 0,
+        "searchKeywords": [],
+        "readRanges": [],
+        "directoryLists": 0,
+        "scopedSearches": 0,
+        "repositoryWideSearches": 0,
+        "truncatedSearches": 0,
+        "cappedSearches": 0,
+        "searchFilesExamined": 0,
+        "searchDurationMs": 0,
+        "repositoryFiles": 0,
+        "mapBuildMs": 0,
+        "sourceOpens": 0,
+        "sourceCacheHits": 0,
+        "sourceCacheMisses": 0,
+        "reusedSearchResults": 0,
+        "cachedSourceFiles": 0,
+        "cachedSourceBytes": 0,
+        "snapshotInvalidations": 0,
+        "searchResultChars": 0,
+        "readResultChars": 0,
+        "directoryResultChars": 0,
+        "registryResultChars": 0,
+        "requestInputTokens": [
+          389
+        ],
+        "configuredBudget": {
+          "investigation": {
+            "toolCalls": 0,
+            "llmRequests": 2,
+            "durationMs": 60000
+          },
+          "question": {
+            "toolCalls": 400,
+            "llmRequests": 100,
+            "inputTokens": 2000000,
+            "maxRequestInputTokens": 120000,
+            "costUsd": 2,
+            "durationMs": 600000,
+            "maxConcurrent": 4
+          }
+        }
+      },
+      "investigations": [
+        {
+          "id": "intent-0",
+          "category": "feature_inventory",
+          "question": "What can Lookup do?",
+          "status": "budget_exhausted",
+          "metrics": {
+            "workflow": "feature_inventory",
+            "question": "What can Lookup do?",
+            "outcome": "budget_exhausted",
+            "outcomeDetail": "0 verified, 0 unverified, budget toolCalls",
+            "durationMs": 7045,
+            "llmRequests": 3,
+            "inputTokens": 3772,
+            "cachedInputTokens": 1114,
+            "cacheWriteTokens": 1747,
+            "outputTokens": 211,
+            "reasoningTokens": 8,
+            "totalTokens": 3983,
+            "maxInputTokens": 1750,
+            "usageComplete": true,
+            "estimatedCostUsd": 0.004205,
+            "toolCalls": 4,
+            "toolCallsByTool": {
+              "list_directory": 3,
+              "search_files": 1
+            },
+            "repositoryOperations": 4,
+            "registryOperations": 0,
+            "repeatedSearches": 0,
+            "repeatedReads": 0,
+            "overlappingReads": 0,
+            "rejectedVerifications": 0,
+            "validationAttempts": 0,
+            "filesRead": [],
+            "filesMatched": [
+              "AGENTS.md",
+              "README.md",
+              "docs/project-history.md",
+              "frontend/index.html",
+              "schema.sql"
+            ],
+            "uniqueLinesSupplied": 0,
+            "searchKeywords": [
+              "Lookup"
+            ],
+            "readRanges": [],
+            "directoryLists": 3,
+            "scopedSearches": 0,
+            "repositoryWideSearches": 1,
+            "truncatedSearches": 0,
+            "cappedSearches": 0,
+            "searchFilesExamined": 112,
+            "searchDurationMs": 249,
+            "repositoryFiles": 112,
+            "mapBuildMs": 20,
+            "sourceOpens": 112,
+            "sourceCacheHits": 0,
+            "sourceCacheMisses": 112,
+            "reusedSearchResults": 0,
+            "cachedSourceFiles": 112,
+            "cachedSourceBytes": 17522238,
+            "snapshotInvalidations": 0,
+            "searchResultChars": 1211,
+            "readResultChars": 0,
+            "directoryResultChars": 1505,
+            "registryResultChars": 0,
+            "requestInputTokens": [
+              905,
+              1117,
+              1750
+            ],
+            "configuredBudget": {
+              "investigation": {
+                "toolCalls": 4,
+                "llmRequests": 40,
+                "durationMs": 240000
+              },
+              "question": {
+                "toolCalls": 400,
+                "llmRequests": 100,
+                "inputTokens": 2000000,
+                "maxRequestInputTokens": 120000,
+                "costUsd": 2,
+                "durationMs": 600000,
+                "maxConcurrent": 4
+              }
+            },
+            "budgetScope": "investigation",
+            "budgetLimit": "toolCalls",
+            "budgetOvershoot": false
+          }
+        }
+      ],
+      "totals": {
+        "wallDurationMs": 9026,
+        "investigationDurationMs": 9022,
+        "llmRequests": 4,
+        "inputTokens": 4161,
+        "cachedInputTokens": 1114,
+        "cacheWriteTokens": 1747,
+        "outputTokens": 259,
+        "reasoningTokens": 21,
+        "totalTokens": 4420,
+        "maxInputTokens": 1750,
+        "estimatedCostUsd": 0.004834,
+        "usageComplete": true,
+        "toolCalls": 4,
+        "repositoryOperations": 4,
+        "registryOperations": 0,
+        "toolCallsByTool": {
+          "list_directory": 3,
+          "search_files": 1
+        },
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0,
+        "rejectedVerifications": 0,
+        "filesRead": [],
+        "filesMatched": [
+          "AGENTS.md",
+          "README.md",
+          "docs/project-history.md",
+          "frontend/index.html",
+          "schema.sql"
+        ],
+        "linesSupplied": 0,
+        "directoryLists": 3,
+        "scopedSearches": 0,
+        "repositoryWideSearches": 1,
+        "truncatedSearches": 0,
+        "cappedSearches": 0,
+        "searchFilesExamined": 112,
+        "searchDurationMs": 249,
+        "repositoryFiles": 112,
+        "mapBuildMs": 20,
+        "sourceOpens": 112,
+        "sourceCacheHits": 0,
+        "sourceCacheMisses": 112,
+        "reusedSearchResults": 0,
+        "cachedSourceFiles": 112,
+        "cachedSourceBytes": 17522238,
+        "snapshotInvalidations": 0,
+        "searchResultChars": 1211,
+        "readResultChars": 0,
+        "directoryResultChars": 1505,
+        "registryResultChars": 0,
+        "crossInvestigation": {
+          "repeatedSearches": 0,
+          "repeatedReads": 0,
+          "overlappingReads": 0
+        }
+      }
+    },
+    "orchestration": {
+      "originalQuestion": "What can Lookup do?",
+      "intents": [
+        {
+          "id": "intent-0",
+          "category": "feature_inventory",
+          "question": "What can Lookup do?",
+          "outcome": {
+            "status": "budget_exhausted",
+            "registry": {
+              "features": []
+            },
+            "stop": {
+              "scope": "investigation",
+              "limit": "toolCalls",
+              "overshoot": false,
+              "name": "BudgetStop"
+            },
+            "toolCalls": 4,
+            "searches": 1,
+            "reads": 0,
+            "metrics": {
+              "workflow": "feature_inventory",
+              "question": "What can Lookup do?",
+              "outcome": "budget_exhausted",
+              "outcomeDetail": "0 verified, 0 unverified, budget toolCalls",
+              "durationMs": 7045,
+              "llmRequests": 3,
+              "inputTokens": 3772,
+              "cachedInputTokens": 1114,
+              "cacheWriteTokens": 1747,
+              "outputTokens": 211,
+              "reasoningTokens": 8,
+              "totalTokens": 3983,
+              "maxInputTokens": 1750,
+              "usageComplete": true,
+              "estimatedCostUsd": 0.004205,
+              "toolCalls": 4,
+              "toolCallsByTool": {
+                "list_directory": 3,
+                "search_files": 1
+              },
+              "repositoryOperations": 4,
+              "registryOperations": 0,
+              "repeatedSearches": 0,
+              "repeatedReads": 0,
+              "overlappingReads": 0,
+              "rejectedVerifications": 0,
+              "validationAttempts": 0,
+              "filesRead": [],
+              "filesMatched": [
+                "AGENTS.md",
+                "README.md",
+                "docs/project-history.md",
+                "frontend/index.html",
+                "schema.sql"
+              ],
+              "uniqueLinesSupplied": 0,
+              "searchKeywords": [
+                "Lookup"
+              ],
+              "readRanges": [],
+              "directoryLists": 3,
+              "scopedSearches": 0,
+              "repositoryWideSearches": 1,
+              "truncatedSearches": 0,
+              "cappedSearches": 0,
+              "searchFilesExamined": 112,
+              "searchDurationMs": 249,
+              "repositoryFiles": 112,
+              "mapBuildMs": 20,
+              "sourceOpens": 112,
+              "sourceCacheHits": 0,
+              "sourceCacheMisses": 112,
+              "reusedSearchResults": 0,
+              "cachedSourceFiles": 112,
+              "cachedSourceBytes": 17522238,
+              "snapshotInvalidations": 0,
+              "searchResultChars": 1211,
+              "readResultChars": 0,
+              "directoryResultChars": 1505,
+              "registryResultChars": 0,
+              "requestInputTokens": [
+                905,
+                1117,
+                1750
+              ],
+              "configuredBudget": {
+                "investigation": {
+                  "toolCalls": 4,
+                  "llmRequests": 40,
+                  "durationMs": 240000
+                },
+                "question": {
+                  "toolCalls": 400,
+                  "llmRequests": 100,
+                  "inputTokens": 2000000,
+                  "maxRequestInputTokens": 120000,
+                  "costUsd": 2,
+                  "durationMs": 600000,
+                  "maxConcurrent": 4
+                }
+              },
+              "budgetScope": "investigation",
+              "budgetLimit": "toolCalls",
+              "budgetOvershoot": false
+            }
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "id": "interrupted-capability",
+    "question": "Can I update a note?",
+    "budget": {
+      "investigation": {
+        "capability_check": {
+          "llmRequests": 2
+        }
+      }
+    },
+    "status": "answered",
+    "answer": "**Can I update a note?**\n\nI stopped before reaching a conclusion because this investigation's model-request budget was exhausted. This is not a finding that the capability is unsupported.",
+    "metricsText": "Investigation metrics\nQuestion: Can I update a note?\nWall time: 6.4s\nInvestigation time: 6.4s\nLLM requests: 3\nTokens: input 2,234 (max request 1,023, cached 0, cache writes 0), output 164 (reasoning 17)\nEstimated cost: $0.003054 (gpt-6.1-terra standard)\nTool calls: 5 (repository 5, registry 0)\n  list_directory: 3\n  search_files: 2 (1 repeated keywords)\nSearch scope: directory 2, repository-wide 0, truncated 2, capped 2\nSearch work: 71 files examined in 4ms\nRetrieval: 0 filesystem opens, 71 cache hits, 0 reused searches, 112 cached files, 16.7 MB\nContext appended: search 2.7 KB, source reads 0 B, directories 1.5 KB, registry 0 B\nBudget: 400 question tool calls, 100 model requests, 2,000,000 input tokens, $2, 10m 0s; stopped intent-0 investigation llmRequests\nRepository map: 112 files, built in 20ms\n  read_file: 0 (0 duplicate ranges, 0 overlapping ranges)\n  record_feature: 0\n  verify_feature: 0 (rejected 0)\nFiles read: 0\nFiles matched by search: 7\nLines supplied: 0 (sum of distinct lines in each investigation)\nCross-investigation: repeated searches 0, repeated reads 0, overlapping reads 0\n\nclassification — completed (1 intents) — 1 requests — 390 in / 54 out — $0.000660 (gpt-6.1-terra standard) — 2.0s — 0 tool calls — 0 validation attempts\nintent-0 capability_check — budget_exhausted (investigation llmRequests) — 2 requests — 1,844 in / 110 out — $0.002394 (gpt-6.1-terra standard) — 4.4s — 5 tool calls — 1 validation attempts",
+    "metrics": {
+      "question": "Can I update a note?",
+      "wallDurationMs": 6399,
+      "classification": {
+        "workflow": "classification",
+        "question": "Can I update a note?",
+        "outcome": "completed",
+        "outcomeDetail": "1 intents",
+        "durationMs": 1990,
+        "llmRequests": 1,
+        "inputTokens": 390,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 54,
+        "reasoningTokens": 17,
+        "totalTokens": 444,
+        "maxInputTokens": 390,
+        "usageComplete": true,
+        "estimatedCostUsd": 0.00066,
+        "toolCalls": 0,
+        "toolCallsByTool": {},
+        "repositoryOperations": 0,
+        "registryOperations": 0,
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0,
+        "rejectedVerifications": 0,
+        "validationAttempts": 0,
+        "filesRead": [],
+        "filesMatched": [],
+        "uniqueLinesSupplied": 0,
+        "searchKeywords": [],
+        "readRanges": [],
+        "directoryLists": 0,
+        "scopedSearches": 0,
+        "repositoryWideSearches": 0,
+        "truncatedSearches": 0,
+        "cappedSearches": 0,
+        "searchFilesExamined": 0,
+        "searchDurationMs": 0,
+        "repositoryFiles": 0,
+        "mapBuildMs": 0,
+        "sourceOpens": 0,
+        "sourceCacheHits": 0,
+        "sourceCacheMisses": 0,
+        "reusedSearchResults": 0,
+        "cachedSourceFiles": 0,
+        "cachedSourceBytes": 0,
+        "snapshotInvalidations": 0,
+        "searchResultChars": 0,
+        "readResultChars": 0,
+        "directoryResultChars": 0,
+        "registryResultChars": 0,
+        "requestInputTokens": [
+          390
+        ],
+        "configuredBudget": {
+          "investigation": {
+            "toolCalls": 0,
+            "llmRequests": 2,
+            "durationMs": 60000
+          },
+          "question": {
+            "toolCalls": 400,
+            "llmRequests": 100,
+            "inputTokens": 2000000,
+            "maxRequestInputTokens": 120000,
+            "costUsd": 2,
+            "durationMs": 600000,
+            "maxConcurrent": 4
+          }
+        }
+      },
+      "investigations": [
+        {
+          "id": "intent-0",
+          "category": "capability_check",
+          "question": "Can I update a note?",
+          "status": "budget_exhausted",
+          "metrics": {
+            "workflow": "capability_check",
+            "question": "Can I update a note?",
+            "outcome": "budget_exhausted",
+            "outcomeDetail": "investigation llmRequests",
+            "durationMs": 4407,
+            "llmRequests": 2,
+            "inputTokens": 1844,
+            "cachedInputTokens": 0,
+            "cacheWriteTokens": 0,
+            "outputTokens": 110,
+            "reasoningTokens": 0,
+            "totalTokens": 1954,
+            "maxInputTokens": 1023,
+            "usageComplete": true,
+            "estimatedCostUsd": 0.002394,
+            "toolCalls": 5,
+            "toolCallsByTool": {
+              "list_directory": 3,
+              "search_files": 2
+            },
+            "repositoryOperations": 5,
+            "registryOperations": 0,
+            "repeatedSearches": 1,
+            "repeatedReads": 0,
+            "overlappingReads": 0,
+            "rejectedVerifications": 0,
+            "validationAttempts": 1,
+            "filesRead": [],
+            "filesMatched": [
+              "frontend/src/api/ask.ts",
+              "frontend/src/api/createNote.ts",
+              "src/embeddings/noteVectorId.ts",
+              "src/embeddings/noteVectorIds.ts",
+              "src/notes/buildSnippets.ts",
+              "src/notes/countSearchWords.ts",
+              "src/notes/createNote.ts"
+            ],
+            "uniqueLinesSupplied": 0,
+            "searchKeywords": [
+              "note",
+              "note"
+            ],
+            "readRanges": [],
+            "directoryLists": 3,
+            "scopedSearches": 2,
+            "repositoryWideSearches": 0,
+            "truncatedSearches": 2,
+            "cappedSearches": 2,
+            "searchFilesExamined": 71,
+            "searchDurationMs": 4,
+            "repositoryFiles": 112,
+            "mapBuildMs": 20,
+            "sourceOpens": 0,
+            "sourceCacheHits": 71,
+            "sourceCacheMisses": 0,
+            "reusedSearchResults": 0,
+            "cachedSourceFiles": 112,
+            "cachedSourceBytes": 17522238,
+            "snapshotInvalidations": 0,
+            "searchResultChars": 2756,
+            "readResultChars": 0,
+            "directoryResultChars": 1505,
+            "registryResultChars": 0,
+            "requestInputTokens": [
+              821,
+              1023
+            ],
+            "configuredBudget": {
+              "investigation": {
+                "toolCalls": 80,
+                "llmRequests": 2,
+                "durationMs": 180000
+              },
+              "question": {
+                "toolCalls": 400,
+                "llmRequests": 100,
+                "inputTokens": 2000000,
+                "maxRequestInputTokens": 120000,
+                "costUsd": 2,
+                "durationMs": 600000,
+                "maxConcurrent": 4
+              }
+            },
+            "budgetScope": "investigation",
+            "budgetLimit": "llmRequests",
+            "budgetOvershoot": false
+          }
+        }
+      ],
+      "totals": {
+        "wallDurationMs": 6399,
+        "investigationDurationMs": 6397,
+        "llmRequests": 3,
+        "inputTokens": 2234,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 164,
+        "reasoningTokens": 17,
+        "totalTokens": 2398,
+        "maxInputTokens": 1023,
+        "estimatedCostUsd": 0.003054,
+        "usageComplete": true,
+        "toolCalls": 5,
+        "repositoryOperations": 5,
+        "registryOperations": 0,
+        "toolCallsByTool": {
+          "list_directory": 3,
+          "search_files": 2
+        },
+        "repeatedSearches": 1,
+        "repeatedReads": 0,
+        "overlappingReads": 0,
+        "rejectedVerifications": 0,
+        "filesRead": [],
+        "filesMatched": [
+          "frontend/src/api/ask.ts",
+          "frontend/src/api/createNote.ts",
+          "src/embeddings/noteVectorId.ts",
+          "src/embeddings/noteVectorIds.ts",
+          "src/notes/buildSnippets.ts",
+          "src/notes/countSearchWords.ts",
+          "src/notes/createNote.ts"
+        ],
+        "linesSupplied": 0,
+        "directoryLists": 3,
+        "scopedSearches": 2,
+        "repositoryWideSearches": 0,
+        "truncatedSearches": 2,
+        "cappedSearches": 2,
+        "searchFilesExamined": 71,
+        "searchDurationMs": 4,
+        "repositoryFiles": 112,
+        "mapBuildMs": 20,
+        "sourceOpens": 0,
+        "sourceCacheHits": 71,
+        "sourceCacheMisses": 0,
+        "reusedSearchResults": 0,
+        "cachedSourceFiles": 112,
+        "cachedSourceBytes": 17522238,
+        "snapshotInvalidations": 0,
+        "searchResultChars": 2756,
+        "readResultChars": 0,
+        "directoryResultChars": 1505,
+        "registryResultChars": 0,
+        "crossInvestigation": {
+          "repeatedSearches": 0,
+          "repeatedReads": 0,
+          "overlappingReads": 0
+        }
+      }
+    },
+    "orchestration": {
+      "originalQuestion": "Can I update a note?",
+      "intents": [
+        {
+          "id": "intent-0",
+          "category": "capability_check",
+          "question": "Can I update a note?",
+          "outcome": {
+            "status": "budget_exhausted",
+            "question": "Can I update a note?",
+            "stop": {
+              "scope": "investigation",
+              "limit": "llmRequests",
+              "overshoot": false,
+              "name": "BudgetStop"
+            },
+            "toolCalls": 5,
+            "searches": 2,
+            "reads": 0,
+            "attempts": 1,
+            "metrics": {
+              "workflow": "capability_check",
+              "question": "Can I update a note?",
+              "outcome": "budget_exhausted",
+              "outcomeDetail": "investigation llmRequests",
+              "durationMs": 4407,
+              "llmRequests": 2,
+              "inputTokens": 1844,
+              "cachedInputTokens": 0,
+              "cacheWriteTokens": 0,
+              "outputTokens": 110,
+              "reasoningTokens": 0,
+              "totalTokens": 1954,
+              "maxInputTokens": 1023,
+              "usageComplete": true,
+              "estimatedCostUsd": 0.002394,
+              "toolCalls": 5,
+              "toolCallsByTool": {
+                "list_directory": 3,
+                "search_files": 2
+              },
+              "repositoryOperations": 5,
+              "registryOperations": 0,
+              "repeatedSearches": 1,
+              "repeatedReads": 0,
+              "overlappingReads": 0,
+              "rejectedVerifications": 0,
+              "validationAttempts": 1,
+              "filesRead": [],
+              "filesMatched": [
+                "frontend/src/api/ask.ts",
+                "frontend/src/api/createNote.ts",
+                "src/embeddings/noteVectorId.ts",
+                "src/embeddings/noteVectorIds.ts",
+                "src/notes/buildSnippets.ts",
+                "src/notes/countSearchWords.ts",
+                "src/notes/createNote.ts"
+              ],
+              "uniqueLinesSupplied": 0,
+              "searchKeywords": [
+                "note",
+                "note"
+              ],
+              "readRanges": [],
+              "directoryLists": 3,
+              "scopedSearches": 2,
+              "repositoryWideSearches": 0,
+              "truncatedSearches": 2,
+              "cappedSearches": 2,
+              "searchFilesExamined": 71,
+              "searchDurationMs": 4,
+              "repositoryFiles": 112,
+              "mapBuildMs": 20,
+              "sourceOpens": 0,
+              "sourceCacheHits": 71,
+              "sourceCacheMisses": 0,
+              "reusedSearchResults": 0,
+              "cachedSourceFiles": 112,
+              "cachedSourceBytes": 17522238,
+              "snapshotInvalidations": 0,
+              "searchResultChars": 2756,
+              "readResultChars": 0,
+              "directoryResultChars": 1505,
+              "registryResultChars": 0,
+              "requestInputTokens": [
+                821,
+                1023
+              ],
+              "configuredBudget": {
+                "investigation": {
+                  "toolCalls": 80,
+                  "llmRequests": 2,
+                  "durationMs": 180000
+                },
+                "question": {
+                  "toolCalls": 400,
+                  "llmRequests": 100,
+                  "inputTokens": 2000000,
+                  "maxRequestInputTokens": 120000,
+                  "costUsd": 2,
+                  "durationMs": 600000,
+                  "maxConcurrent": 4
+                }
+              },
+              "budgetScope": "investigation",
+              "budgetLimit": "llmRequests",
+              "budgetOvershoot": false
+            }
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "id": "shared-compound",
+    "question": "Can I delete a note, and how do I do it?",
+    "budget": {
+      "question": {
+        "llmRequests": 3
+      }
+    },
+    "status": "answered",
+    "answer": "**Can I delete a note, and how do I do it?**\n\n**Can I delete a note?**\n\nI stopped before reaching a conclusion because the question's model-request budget was exhausted. This is not a finding that the capability is unsupported.\n\n**How do I delete a note?**\n\nI stopped before this explanation was complete because the question's model-request budget was exhausted. No explanation was accepted.",
+    "metricsText": "Investigation metrics\nQuestion: Can I delete a note, and how do I do it?\nWall time: 6.4s\nInvestigation time: 6.4s\nLLM requests: 3\nTokens: input 2,241 (max request 1,023, cached 0, cache writes 0), output 184 (reasoning 16)\nEstimated cost: $0.003161 (gpt-6.1-terra standard)\nTool calls: 5 (repository 5, registry 0)\n  list_directory: 3\n  search_files: 2 (1 repeated keywords)\nSearch scope: directory 2, repository-wide 0, truncated 2, capped 0\nSearch work: 84 files examined in 3ms\nRetrieval: 0 filesystem opens, 84 cache hits, 0 reused searches, 112 cached files, 16.7 MB\nContext appended: search 2.9 KB, source reads 0 B, directories 1.5 KB, registry 0 B\nBudget: 400 question tool calls, 3 model requests, 2,000,000 input tokens, $2, 10m 0s; stopped intent-0 question llmRequests; intent-1 question llmRequests\nRepository map: 112 files, built in 20ms\n  read_file: 0 (0 duplicate ranges, 0 overlapping ranges)\n  record_feature: 0\n  verify_feature: 0 (rejected 0)\nFiles read: 0\nFiles matched by search: 12\nLines supplied: 0 (sum of distinct lines in each investigation)\nCross-investigation: repeated searches 0, repeated reads 0, overlapping reads 0\n\nclassification — completed (2 intents) — 1 requests — 397 in / 74 out — $0.000767 (gpt-6.1-terra standard) — 2.9s — 0 tool calls — 0 validation attempts\nintent-0 capability_check — budget_exhausted (question llmRequests) — 2 requests — 1,844 in / 110 out — $0.002394 (gpt-6.1-terra standard) — 3.4s — 5 tool calls — 1 validation attempts\nintent-1 feature_explanation — budget_exhausted (question llmRequests) — 0 requests — 0 in / 0 out — $0.000000 (gpt-6.1-terra standard) — 0ms — 0 tool calls — 1 validation attempts",
+    "metrics": {
+      "question": "Can I delete a note, and how do I do it?",
+      "wallDurationMs": 6388,
+      "classification": {
+        "workflow": "classification",
+        "question": "Can I delete a note, and how do I do it?",
+        "outcome": "completed",
+        "outcomeDetail": "2 intents",
+        "durationMs": 2943,
+        "llmRequests": 1,
+        "inputTokens": 397,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 74,
+        "reasoningTokens": 16,
+        "totalTokens": 471,
+        "maxInputTokens": 397,
+        "usageComplete": true,
+        "estimatedCostUsd": 0.000767,
+        "toolCalls": 0,
+        "toolCallsByTool": {},
+        "repositoryOperations": 0,
+        "registryOperations": 0,
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0,
+        "rejectedVerifications": 0,
+        "validationAttempts": 0,
+        "filesRead": [],
+        "filesMatched": [],
+        "uniqueLinesSupplied": 0,
+        "searchKeywords": [],
+        "readRanges": [],
+        "directoryLists": 0,
+        "scopedSearches": 0,
+        "repositoryWideSearches": 0,
+        "truncatedSearches": 0,
+        "cappedSearches": 0,
+        "searchFilesExamined": 0,
+        "searchDurationMs": 0,
+        "repositoryFiles": 0,
+        "mapBuildMs": 0,
+        "sourceOpens": 0,
+        "sourceCacheHits": 0,
+        "sourceCacheMisses": 0,
+        "reusedSearchResults": 0,
+        "cachedSourceFiles": 0,
+        "cachedSourceBytes": 0,
+        "snapshotInvalidations": 0,
+        "searchResultChars": 0,
+        "readResultChars": 0,
+        "directoryResultChars": 0,
+        "registryResultChars": 0,
+        "requestInputTokens": [
+          397
+        ],
+        "configuredBudget": {
+          "investigation": {
+            "toolCalls": 0,
+            "llmRequests": 2,
+            "durationMs": 60000
+          },
+          "question": {
+            "toolCalls": 400,
+            "llmRequests": 3,
+            "inputTokens": 2000000,
+            "maxRequestInputTokens": 120000,
+            "costUsd": 2,
+            "durationMs": 600000,
+            "maxConcurrent": 4
+          }
+        }
+      },
+      "investigations": [
+        {
+          "id": "intent-0",
+          "category": "capability_check",
+          "question": "Can I delete a note?",
+          "status": "budget_exhausted",
+          "metrics": {
+            "workflow": "capability_check",
+            "question": "Can I delete a note?",
+            "outcome": "budget_exhausted",
+            "outcomeDetail": "question llmRequests",
+            "durationMs": 3442,
+            "llmRequests": 2,
+            "inputTokens": 1844,
+            "cachedInputTokens": 0,
+            "cacheWriteTokens": 0,
+            "outputTokens": 110,
+            "reasoningTokens": 0,
+            "totalTokens": 1954,
+            "maxInputTokens": 1023,
+            "usageComplete": true,
+            "estimatedCostUsd": 0.002394,
+            "toolCalls": 5,
+            "toolCallsByTool": {
+              "list_directory": 3,
+              "search_files": 2
+            },
+            "repositoryOperations": 5,
+            "registryOperations": 0,
+            "repeatedSearches": 1,
+            "repeatedReads": 0,
+            "overlappingReads": 0,
+            "rejectedVerifications": 0,
+            "validationAttempts": 1,
+            "filesRead": [],
+            "filesMatched": [
+              "frontend/src/App.css",
+              "frontend/src/api/ask.ts",
+              "frontend/src/api/deleteNote.ts",
+              "frontend/src/components/AskAiPrompt.tsx",
+              "frontend/src/components/NoteDeleteMenu.tsx",
+              "frontend/src/components/NoteListItem.tsx",
+              "src/ask/processQuestion.ts",
+              "src/index.ts",
+              "src/notes/createNote.ts",
+              "src/notes/deleteNote.ts",
+              "src/notes/queries.ts",
+              "src/notes/updateNote.ts"
+            ],
+            "uniqueLinesSupplied": 0,
+            "searchKeywords": [
+              "delete",
+              "delete"
+            ],
+            "readRanges": [],
+            "directoryLists": 3,
+            "scopedSearches": 2,
+            "repositoryWideSearches": 0,
+            "truncatedSearches": 2,
+            "cappedSearches": 0,
+            "searchFilesExamined": 84,
+            "searchDurationMs": 3,
+            "repositoryFiles": 112,
+            "mapBuildMs": 20,
+            "sourceOpens": 0,
+            "sourceCacheHits": 84,
+            "sourceCacheMisses": 0,
+            "reusedSearchResults": 0,
+            "cachedSourceFiles": 112,
+            "cachedSourceBytes": 17522238,
+            "snapshotInvalidations": 0,
+            "searchResultChars": 2938,
+            "readResultChars": 0,
+            "directoryResultChars": 1505,
+            "registryResultChars": 0,
+            "requestInputTokens": [
+              821,
+              1023
+            ],
+            "configuredBudget": {
+              "investigation": {
+                "toolCalls": 80,
+                "llmRequests": 24,
+                "durationMs": 180000
+              },
+              "question": {
+                "toolCalls": 400,
+                "llmRequests": 3,
+                "inputTokens": 2000000,
+                "maxRequestInputTokens": 120000,
+                "costUsd": 2,
+                "durationMs": 600000,
+                "maxConcurrent": 4
+              }
+            },
+            "budgetScope": "question",
+            "budgetLimit": "llmRequests",
+            "budgetOvershoot": false
+          }
+        },
+        {
+          "id": "intent-1",
+          "category": "feature_explanation",
+          "question": "How do I delete a note?",
+          "status": "budget_exhausted",
+          "metrics": {
+            "workflow": "feature_explanation",
+            "question": "How do I delete a note?",
+            "outcome": "budget_exhausted",
+            "outcomeDetail": "question llmRequests",
+            "durationMs": 0,
+            "llmRequests": 0,
+            "inputTokens": 0,
+            "cachedInputTokens": 0,
+            "cacheWriteTokens": 0,
+            "outputTokens": 0,
+            "reasoningTokens": 0,
+            "totalTokens": 0,
+            "maxInputTokens": 0,
+            "usageComplete": true,
+            "estimatedCostUsd": 0,
+            "toolCalls": 0,
+            "toolCallsByTool": {},
+            "repositoryOperations": 0,
+            "registryOperations": 0,
+            "repeatedSearches": 0,
+            "repeatedReads": 0,
+            "overlappingReads": 0,
+            "rejectedVerifications": 0,
+            "validationAttempts": 1,
+            "filesRead": [],
+            "filesMatched": [],
+            "uniqueLinesSupplied": 0,
+            "searchKeywords": [],
+            "readRanges": [],
+            "directoryLists": 0,
+            "scopedSearches": 0,
+            "repositoryWideSearches": 0,
+            "truncatedSearches": 0,
+            "cappedSearches": 0,
+            "searchFilesExamined": 0,
+            "searchDurationMs": 0,
+            "repositoryFiles": 0,
+            "mapBuildMs": 0,
+            "sourceOpens": 0,
+            "sourceCacheHits": 0,
+            "sourceCacheMisses": 0,
+            "reusedSearchResults": 0,
+            "cachedSourceFiles": 0,
+            "cachedSourceBytes": 0,
+            "snapshotInvalidations": 0,
+            "searchResultChars": 0,
+            "readResultChars": 0,
+            "directoryResultChars": 0,
+            "registryResultChars": 0,
+            "requestInputTokens": [],
+            "configuredBudget": {
+              "investigation": {
+                "toolCalls": 120,
+                "llmRequests": 30,
+                "durationMs": 240000
+              },
+              "question": {
+                "toolCalls": 400,
+                "llmRequests": 3,
+                "inputTokens": 2000000,
+                "maxRequestInputTokens": 120000,
+                "costUsd": 2,
+                "durationMs": 600000,
+                "maxConcurrent": 4
+              }
+            },
+            "budgetScope": "question",
+            "budgetLimit": "llmRequests",
+            "budgetOvershoot": false
+          }
+        }
+      ],
+      "totals": {
+        "wallDurationMs": 6388,
+        "investigationDurationMs": 6385,
+        "llmRequests": 3,
+        "inputTokens": 2241,
+        "cachedInputTokens": 0,
+        "cacheWriteTokens": 0,
+        "outputTokens": 184,
+        "reasoningTokens": 16,
+        "totalTokens": 2425,
+        "maxInputTokens": 1023,
+        "estimatedCostUsd": 0.003161,
+        "usageComplete": true,
+        "toolCalls": 5,
+        "repositoryOperations": 5,
+        "registryOperations": 0,
+        "toolCallsByTool": {
+          "list_directory": 3,
+          "search_files": 2
+        },
+        "repeatedSearches": 1,
+        "repeatedReads": 0,
+        "overlappingReads": 0,
+        "rejectedVerifications": 0,
+        "filesRead": [],
+        "filesMatched": [
+          "frontend/src/App.css",
+          "frontend/src/api/ask.ts",
+          "frontend/src/api/deleteNote.ts",
+          "frontend/src/components/AskAiPrompt.tsx",
+          "frontend/src/components/NoteDeleteMenu.tsx",
+          "frontend/src/components/NoteListItem.tsx",
+          "src/ask/processQuestion.ts",
+          "src/index.ts",
+          "src/notes/createNote.ts",
+          "src/notes/deleteNote.ts",
+          "src/notes/queries.ts",
+          "src/notes/updateNote.ts"
+        ],
+        "linesSupplied": 0,
+        "directoryLists": 3,
+        "scopedSearches": 2,
+        "repositoryWideSearches": 0,
+        "truncatedSearches": 2,
+        "cappedSearches": 0,
+        "searchFilesExamined": 84,
+        "searchDurationMs": 3,
+        "repositoryFiles": 112,
+        "mapBuildMs": 20,
+        "sourceOpens": 0,
+        "sourceCacheHits": 84,
+        "sourceCacheMisses": 0,
+        "reusedSearchResults": 0,
+        "cachedSourceFiles": 112,
+        "cachedSourceBytes": 17522238,
+        "snapshotInvalidations": 0,
+        "searchResultChars": 2938,
+        "readResultChars": 0,
+        "directoryResultChars": 1505,
+        "registryResultChars": 0,
+        "crossInvestigation": {
+          "repeatedSearches": 0,
+          "repeatedReads": 0,
+          "overlappingReads": 0
+        }
+      }
+    },
+    "orchestration": {
+      "originalQuestion": "Can I delete a note, and how do I do it?",
+      "intents": [
+        {
+          "id": "intent-0",
+          "category": "capability_check",
+          "question": "Can I delete a note?",
+          "outcome": {
+            "status": "budget_exhausted",
+            "question": "Can I delete a note?",
+            "stop": {
+              "scope": "question",
+              "limit": "llmRequests",
+              "overshoot": false,
+              "name": "BudgetStop"
+            },
+            "toolCalls": 5,
+            "searches": 2,
+            "reads": 0,
+            "attempts": 1,
+            "metrics": {
+              "workflow": "capability_check",
+              "question": "Can I delete a note?",
+              "outcome": "budget_exhausted",
+              "outcomeDetail": "question llmRequests",
+              "durationMs": 3442,
+              "llmRequests": 2,
+              "inputTokens": 1844,
+              "cachedInputTokens": 0,
+              "cacheWriteTokens": 0,
+              "outputTokens": 110,
+              "reasoningTokens": 0,
+              "totalTokens": 1954,
+              "maxInputTokens": 1023,
+              "usageComplete": true,
+              "estimatedCostUsd": 0.002394,
+              "toolCalls": 5,
+              "toolCallsByTool": {
+                "list_directory": 3,
+                "search_files": 2
+              },
+              "repositoryOperations": 5,
+              "registryOperations": 0,
+              "repeatedSearches": 1,
+              "repeatedReads": 0,
+              "overlappingReads": 0,
+              "rejectedVerifications": 0,
+              "validationAttempts": 1,
+              "filesRead": [],
+              "filesMatched": [
+                "frontend/src/App.css",
+                "frontend/src/api/ask.ts",
+                "frontend/src/api/deleteNote.ts",
+                "frontend/src/components/AskAiPrompt.tsx",
+                "frontend/src/components/NoteDeleteMenu.tsx",
+                "frontend/src/components/NoteListItem.tsx",
+                "src/ask/processQuestion.ts",
+                "src/index.ts",
+                "src/notes/createNote.ts",
+                "src/notes/deleteNote.ts",
+                "src/notes/queries.ts",
+                "src/notes/updateNote.ts"
+              ],
+              "uniqueLinesSupplied": 0,
+              "searchKeywords": [
+                "delete",
+                "delete"
+              ],
+              "readRanges": [],
+              "directoryLists": 3,
+              "scopedSearches": 2,
+              "repositoryWideSearches": 0,
+              "truncatedSearches": 2,
+              "cappedSearches": 0,
+              "searchFilesExamined": 84,
+              "searchDurationMs": 3,
+              "repositoryFiles": 112,
+              "mapBuildMs": 20,
+              "sourceOpens": 0,
+              "sourceCacheHits": 84,
+              "sourceCacheMisses": 0,
+              "reusedSearchResults": 0,
+              "cachedSourceFiles": 112,
+              "cachedSourceBytes": 17522238,
+              "snapshotInvalidations": 0,
+              "searchResultChars": 2938,
+              "readResultChars": 0,
+              "directoryResultChars": 1505,
+              "registryResultChars": 0,
+              "requestInputTokens": [
+                821,
+                1023
+              ],
+              "configuredBudget": {
+                "investigation": {
+                  "toolCalls": 80,
+                  "llmRequests": 24,
+                  "durationMs": 180000
+                },
+                "question": {
+                  "toolCalls": 400,
+                  "llmRequests": 3,
+                  "inputTokens": 2000000,
+                  "maxRequestInputTokens": 120000,
+                  "costUsd": 2,
+                  "durationMs": 600000,
+                  "maxConcurrent": 4
+                }
+              },
+              "budgetScope": "question",
+              "budgetLimit": "llmRequests",
+              "budgetOvershoot": false
+            }
+          }
+        },
+        {
+          "id": "intent-1",
+          "category": "feature_explanation",
+          "question": "How do I delete a note?",
+          "outcome": {
+            "status": "budget_exhausted",
+            "question": "How do I delete a note?",
+            "stop": {
+              "scope": "question",
+              "limit": "llmRequests",
+              "overshoot": false,
+              "name": "BudgetStop"
+            },
+            "toolCalls": 0,
+            "searches": 0,
+            "reads": 0,
+            "attempts": 1,
+            "metrics": {
+              "workflow": "feature_explanation",
+              "question": "How do I delete a note?",
+              "outcome": "budget_exhausted",
+              "outcomeDetail": "question llmRequests",
+              "durationMs": 0,
+              "llmRequests": 0,
+              "inputTokens": 0,
+              "cachedInputTokens": 0,
+              "cacheWriteTokens": 0,
+              "outputTokens": 0,
+              "reasoningTokens": 0,
+              "totalTokens": 0,
+              "maxInputTokens": 0,
+              "usageComplete": true,
+              "estimatedCostUsd": 0,
+              "toolCalls": 0,
+              "toolCallsByTool": {},
+              "repositoryOperations": 0,
+              "registryOperations": 0,
+              "repeatedSearches": 0,
+              "repeatedReads": 0,
+              "overlappingReads": 0,
+              "rejectedVerifications": 0,
+              "validationAttempts": 1,
+              "filesRead": [],
+              "filesMatched": [],
+              "uniqueLinesSupplied": 0,
+              "searchKeywords": [],
+              "readRanges": [],
+              "directoryLists": 0,
+              "scopedSearches": 0,
+              "repositoryWideSearches": 0,
+              "truncatedSearches": 0,
+              "cappedSearches": 0,
+              "searchFilesExamined": 0,
+              "searchDurationMs": 0,
+              "repositoryFiles": 0,
+              "mapBuildMs": 0,
+              "sourceOpens": 0,
+              "sourceCacheHits": 0,
+              "sourceCacheMisses": 0,
+              "reusedSearchResults": 0,
+              "cachedSourceFiles": 0,
+              "cachedSourceBytes": 0,
+              "snapshotInvalidations": 0,
+              "searchResultChars": 0,
+              "readResultChars": 0,
+              "directoryResultChars": 0,
+              "registryResultChars": 0,
+              "requestInputTokens": [],
+              "configuredBudget": {
+                "investigation": {
+                  "toolCalls": 120,
+                  "llmRequests": 30,
+                  "durationMs": 240000
+                },
+                "question": {
+                  "toolCalls": 400,
+                  "llmRequests": 3,
+                  "inputTokens": 2000000,
+                  "maxRequestInputTokens": 120000,
+                  "costUsd": 2,
+                  "durationMs": 600000,
+                  "maxConcurrent": 4
+                }
+              },
+              "budgetScope": "question",
+              "budgetLimit": "llmRequests",
+              "budgetOvershoot": false
+            }
+          }
+        }
+      ],
+      "warnings": []
+    }
+  }
+]

@@ -1,0 +1,224 @@
+{
+  "id": "capability-update",
+  "run": 1,
+  "started": "2026-12-14T16:09:09.235Z",
+  "finished": "2026-12-14T16:09:30.226Z",
+  "status": "answered",
+  "answer": "**Can I update a note?**\n\n**Yes.** Select a note, edit its title or body, and click Submit. At least one of the two fields must be nonempty; empty fields are not used to overwrite existing values.\n\nSource references\n\nfrontend/src/App.tsx:38–42\nfrontend/src/components/NoteEditor.tsx:47–58\nfrontend/src/components/NoteSubmit.tsx:18–25\nfrontend/src/hooks/useNotesApp.ts:274–293\nsrc/notes/updateNote.ts:32–43",
+  "metrics": {
+    "question": "Can I update a note?",
+    "wallDurationMs": 20990,
+    "classification": {
+      "workflow": "classification",
+      "question": "Can I update a note?",
+      "outcome": "completed",
+      "outcomeDetail": "1 intents",
+      "durationMs": 1969,
+      "llmRequests": 1,
+      "inputTokens": 390,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 58,
+      "reasoningTokens": 21,
+      "totalTokens": 448,
+      "maxInputTokens": 390,
+      "usageComplete": true,
+      "estimatedCostUsd": 0.00068,
+      "toolCalls": 0,
+      "toolCallsByTool": {},
+      "repositoryOperations": 0,
+      "registryOperations": 0,
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "validationAttempts": 0,
+      "filesRead": [],
+      "filesMatched": [],
+      "uniqueLinesSupplied": 0,
+      "searchKeywords": [],
+      "readRanges": []
+    },
+    "investigations": [
+      {
+        "id": "intent-0",
+        "category": "capability_check",
+        "question": "Can I update a note?",
+        "status": "completed",
+        "metrics": {
+          "workflow": "capability_check",
+          "question": "Can I update a note?",
+          "outcome": "completed",
+          "outcomeDetail": "supported",
+          "durationMs": 19015,
+          "llmRequests": 7,
+          "inputTokens": 48218,
+          "cachedInputTokens": 36495,
+          "cacheWriteTokens": 11184,
+          "outputTokens": 679,
+          "reasoningTokens": 9,
+          "totalTokens": 48897,
+          "maxInputTokens": 11187,
+          "usageComplete": true,
+          "estimatedCostUsd": 0.019739,
+          "toolCalls": 18,
+          "toolCallsByTool": {
+            "search_files": 8,
+            "read_file": 10
+          },
+          "repositoryOperations": 18,
+          "registryOperations": 0,
+          "repeatedSearches": 0,
+          "repeatedReads": 0,
+          "overlappingReads": 0,
+          "rejectedVerifications": 0,
+          "validationAttempts": 1,
+          "filesRead": [
+            "frontend/src/App.tsx",
+            "frontend/src/api/updateNote.ts",
+            "frontend/src/components/NoteEditor.tsx",
+            "frontend/src/components/NoteSubmit.tsx",
+            "frontend/src/hooks/useNotesApp.ts",
+            "src/index.ts",
+            "src/notes/queries.ts",
+            "src/notes/updateNote.ts"
+          ],
+          "filesMatched": [
+            "AGENTS.md",
+            "docs/updateNote-flowchart.html",
+            "frontend/src/App.tsx",
+            "frontend/src/api/updateNote.ts",
+            "frontend/src/components/AskAiPanel.tsx",
+            "frontend/src/components/NoteEditor.tsx",
+            "frontend/src/components/NoteSearch.tsx",
+            "frontend/src/components/NoteSubmit.tsx",
+            "frontend/src/components/NoteSubmitMenu.tsx",
+            "frontend/src/hooks/useNotesApp.ts",
+            "src/index.ts",
+            "src/notes/queries.ts",
+            "src/notes/updateNote.ts"
+          ],
+          "uniqueLinesSupplied": 542,
+          "searchKeywords": [
+            "updateNote",
+            "edit note",
+            "Note",
+            "handleSubmit",
+            "Save note",
+            "onSubmit={",
+            "handleSelectNote",
+            "function NoteSubmit"
+          ],
+          "readRanges": [
+            {
+              "path": "frontend/src/hooks/useNotesApp.ts",
+              "startLine": 245,
+              "endLine": 325
+            },
+            {
+              "path": "frontend/src/api/updateNote.ts",
+              "startLine": 1,
+              "endLine": 38
+            },
+            {
+              "path": "src/index.ts",
+              "startLine": 75,
+              "endLine": 105
+            },
+            {
+              "path": "src/notes/updateNote.ts",
+              "startLine": 1,
+              "endLine": 118
+            },
+            {
+              "path": "src/notes/queries.ts",
+              "startLine": 40,
+              "endLine": 85
+            },
+            {
+              "path": "frontend/src/components/NoteEditor.tsx",
+              "startLine": 1,
+              "endLine": 63
+            },
+            {
+              "path": "frontend/src/App.tsx",
+              "startLine": 1,
+              "endLine": 75
+            },
+            {
+              "path": "frontend/src/hooks/useNotesApp.ts",
+              "startLine": 60,
+              "endLine": 90
+            },
+            {
+              "path": "frontend/src/hooks/useNotesApp.ts",
+              "startLine": 418,
+              "endLine": 448
+            },
+            {
+              "path": "frontend/src/components/NoteSubmit.tsx",
+              "startLine": 8,
+              "endLine": 35
+            }
+          ]
+        }
+      }
+    ],
+    "totals": {
+      "wallDurationMs": 20990,
+      "investigationDurationMs": 20984,
+      "llmRequests": 8,
+      "inputTokens": 48608,
+      "cachedInputTokens": 36495,
+      "cacheWriteTokens": 11184,
+      "outputTokens": 737,
+      "reasoningTokens": 30,
+      "totalTokens": 49345,
+      "maxInputTokens": 11187,
+      "estimatedCostUsd": 0.020419,
+      "usageComplete": true,
+      "toolCalls": 18,
+      "repositoryOperations": 18,
+      "registryOperations": 0,
+      "toolCallsByTool": {
+        "search_files": 8,
+        "read_file": 10
+      },
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "filesRead": [
+        "frontend/src/App.tsx",
+        "frontend/src/api/updateNote.ts",
+        "frontend/src/components/NoteEditor.tsx",
+        "frontend/src/components/NoteSubmit.tsx",
+        "frontend/src/hooks/useNotesApp.ts",
+        "src/index.ts",
+        "src/notes/queries.ts",
+        "src/notes/updateNote.ts"
+      ],
+      "filesMatched": [
+        "AGENTS.md",
+        "docs/updateNote-flowchart.html",
+        "frontend/src/App.tsx",
+        "frontend/src/api/updateNote.ts",
+        "frontend/src/components/AskAiPanel.tsx",
+        "frontend/src/components/NoteEditor.tsx",
+        "frontend/src/components/NoteSearch.tsx",
+        "frontend/src/components/NoteSubmit.tsx",
+        "frontend/src/components/NoteSubmitMenu.tsx",
+        "frontend/src/hooks/useNotesApp.ts",
+        "src/index.ts",
+        "src/notes/queries.ts",
+        "src/notes/updateNote.ts"
+      ],
+      "linesSupplied": 542,
+      "crossInvestigation": {
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0
+      }
+    }
+  }
+}

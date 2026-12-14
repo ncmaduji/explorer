@@ -1,0 +1,298 @@
+{
+  "id": "compound-recover",
+  "run": 2,
+  "started": "2026-12-14T20:51:56.497Z",
+  "finished": "2026-12-14T20:52:11.871Z",
+  "status": "answered",
+  "answer": "**Can I recover a deleted note, and how do I do it?**\n\n**No.** Deleting a note removes its database record and associated vectors; the deletion response does not retain the note’s content. The note menu offers confirmation or cancellation before deletion, but no recovery action.\n\nSource references\n\nsrc/notes/queries.ts:114–123\nsrc/notes/deleteNote.ts:23–33\nfrontend/src/components/NoteDeleteMenu.tsx:15–45",
+  "metrics": {
+    "question": "Can I recover a deleted note, and how do I do it?",
+    "wallDurationMs": 15374,
+    "classification": {
+      "workflow": "classification",
+      "question": "Can I recover a deleted note, and how do I do it?",
+      "outcome": "completed",
+      "outcomeDetail": "2 intents",
+      "durationMs": 2935,
+      "llmRequests": 1,
+      "inputTokens": 398,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 98,
+      "reasoningTokens": 38,
+      "totalTokens": 496,
+      "maxInputTokens": 398,
+      "usageComplete": true,
+      "estimatedCostUsd": 0.000888,
+      "toolCalls": 0,
+      "toolCallsByTool": {},
+      "repositoryOperations": 0,
+      "registryOperations": 0,
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "validationAttempts": 0,
+      "filesRead": [],
+      "filesMatched": [],
+      "uniqueLinesSupplied": 0,
+      "searchKeywords": [],
+      "readRanges": [],
+      "directoryLists": 0,
+      "scopedSearches": 0,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 0,
+      "cappedSearches": 0,
+      "searchFilesExamined": 0,
+      "searchDurationMs": 0,
+      "repositoryFiles": 0,
+      "mapBuildMs": 0,
+      "sourceOpens": 0,
+      "sourceCacheHits": 0,
+      "sourceCacheMisses": 0,
+      "reusedSearchResults": 0,
+      "cachedSourceFiles": 0,
+      "cachedSourceBytes": 0,
+      "snapshotInvalidations": 0,
+      "searchResultChars": 0,
+      "readResultChars": 0,
+      "directoryResultChars": 0,
+      "registryResultChars": 0,
+      "requestInputTokens": [
+        398
+      ],
+      "configuredBudget": {
+        "investigation": {
+          "toolCalls": 0,
+          "llmRequests": 2,
+          "durationMs": 60000
+        },
+        "question": {
+          "toolCalls": 400,
+          "llmRequests": 100,
+          "inputTokens": 2000000,
+          "maxRequestInputTokens": 120000,
+          "costUsd": 2,
+          "durationMs": 600000,
+          "maxConcurrent": 4
+        }
+      }
+    },
+    "investigations": [
+      {
+        "id": "intent-0",
+        "category": "capability_check",
+        "question": "Can I recover a deleted note?",
+        "status": "completed",
+        "metrics": {
+          "workflow": "capability_check",
+          "question": "Can I recover a deleted note?",
+          "outcome": "completed",
+          "outcomeDetail": "unsupported",
+          "durationMs": 12438,
+          "llmRequests": 5,
+          "inputTokens": 11967,
+          "cachedInputTokens": 5450,
+          "cacheWriteTokens": 4662,
+          "outputTokens": 526,
+          "reasoningTokens": 17,
+          "totalTokens": 12493,
+          "maxInputTokens": 6158,
+          "usageComplete": true,
+          "estimatedCostUsd": 0.010585,
+          "toolCalls": 14,
+          "toolCallsByTool": {
+            "list_directory": 4,
+            "search_files": 6,
+            "read_file": 4
+          },
+          "repositoryOperations": 14,
+          "registryOperations": 0,
+          "repeatedSearches": 1,
+          "repeatedReads": 0,
+          "overlappingReads": 0,
+          "rejectedVerifications": 0,
+          "validationAttempts": 1,
+          "filesRead": [
+            "frontend/src/components/NoteDeleteMenu.tsx",
+            "frontend/src/components/NoteListItem.tsx",
+            "src/notes/deleteNote.ts",
+            "src/notes/queries.ts"
+          ],
+          "filesMatched": [
+            "README.md",
+            "frontend/src/App.css",
+            "frontend/src/api/ask.ts",
+            "frontend/src/api/deleteNote.ts",
+            "frontend/src/components/AskAiPrompt.tsx",
+            "frontend/src/components/NoteDeleteMenu.tsx",
+            "frontend/src/components/NoteListItem.tsx",
+            "schema.sql",
+            "src/index.ts",
+            "src/notes/createNote.ts",
+            "src/notes/deleteNote.ts",
+            "src/notes/queries.ts",
+            "src/notes/updateNote.ts",
+            "test/fixtures/tokenizer.json"
+          ],
+          "uniqueLinesSupplied": 193,
+          "searchKeywords": [
+            "restore",
+            "trash",
+            "delete",
+            "delete",
+            "DELETE",
+            "CREATE TABLE"
+          ],
+          "readRanges": [
+            {
+              "path": "src/notes/queries.ts",
+              "startLine": 105,
+              "endLine": 145
+            },
+            {
+              "path": "src/notes/deleteNote.ts",
+              "startLine": 3,
+              "endLine": 35
+            },
+            {
+              "path": "frontend/src/components/NoteListItem.tsx",
+              "startLine": 24,
+              "endLine": 95
+            },
+            {
+              "path": "frontend/src/components/NoteDeleteMenu.tsx",
+              "startLine": 2,
+              "endLine": 48
+            }
+          ],
+          "directoryLists": 4,
+          "scopedSearches": 3,
+          "repositoryWideSearches": 3,
+          "truncatedSearches": 1,
+          "cappedSearches": 0,
+          "searchFilesExamined": 0,
+          "searchDurationMs": 0,
+          "repositoryFiles": 112,
+          "mapBuildMs": 24,
+          "sourceOpens": 0,
+          "sourceCacheHits": 4,
+          "sourceCacheMisses": 0,
+          "reusedSearchResults": 6,
+          "cachedSourceFiles": 112,
+          "cachedSourceBytes": 17522238,
+          "snapshotInvalidations": 0,
+          "searchResultChars": 4031,
+          "readResultChars": 9865,
+          "directoryResultChars": 2111,
+          "registryResultChars": 0,
+          "requestInputTokens": [
+            822,
+            1024,
+            1496,
+            2467,
+            6158
+          ],
+          "configuredBudget": {
+            "investigation": {
+              "toolCalls": 80,
+              "llmRequests": 24,
+              "durationMs": 180000
+            },
+            "question": {
+              "toolCalls": 400,
+              "llmRequests": 100,
+              "inputTokens": 2000000,
+              "maxRequestInputTokens": 120000,
+              "costUsd": 2,
+              "durationMs": 600000,
+              "maxConcurrent": 4
+            }
+          }
+        }
+      },
+      {
+        "id": "intent-1",
+        "category": "feature_explanation",
+        "question": "How do I recover a deleted note?",
+        "status": "skipped",
+        "metrics": null,
+        "skipReason": "capability_unsupported"
+      }
+    ],
+    "totals": {
+      "wallDurationMs": 15374,
+      "investigationDurationMs": 15373,
+      "llmRequests": 6,
+      "inputTokens": 12365,
+      "cachedInputTokens": 5450,
+      "cacheWriteTokens": 4662,
+      "outputTokens": 624,
+      "reasoningTokens": 55,
+      "totalTokens": 12989,
+      "maxInputTokens": 6158,
+      "estimatedCostUsd": 0.011473,
+      "usageComplete": true,
+      "toolCalls": 14,
+      "repositoryOperations": 14,
+      "registryOperations": 0,
+      "toolCallsByTool": {
+        "list_directory": 4,
+        "search_files": 6,
+        "read_file": 4
+      },
+      "repeatedSearches": 1,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "filesRead": [
+        "frontend/src/components/NoteDeleteMenu.tsx",
+        "frontend/src/components/NoteListItem.tsx",
+        "src/notes/deleteNote.ts",
+        "src/notes/queries.ts"
+      ],
+      "filesMatched": [
+        "README.md",
+        "frontend/src/App.css",
+        "frontend/src/api/ask.ts",
+        "frontend/src/api/deleteNote.ts",
+        "frontend/src/components/AskAiPrompt.tsx",
+        "frontend/src/components/NoteDeleteMenu.tsx",
+        "frontend/src/components/NoteListItem.tsx",
+        "schema.sql",
+        "src/index.ts",
+        "src/notes/createNote.ts",
+        "src/notes/deleteNote.ts",
+        "src/notes/queries.ts",
+        "src/notes/updateNote.ts",
+        "test/fixtures/tokenizer.json"
+      ],
+      "linesSupplied": 193,
+      "directoryLists": 4,
+      "scopedSearches": 3,
+      "repositoryWideSearches": 3,
+      "truncatedSearches": 1,
+      "cappedSearches": 0,
+      "searchFilesExamined": 0,
+      "searchDurationMs": 0,
+      "repositoryFiles": 112,
+      "mapBuildMs": 24,
+      "sourceOpens": 0,
+      "sourceCacheHits": 4,
+      "sourceCacheMisses": 0,
+      "reusedSearchResults": 6,
+      "cachedSourceFiles": 112,
+      "cachedSourceBytes": 17522238,
+      "snapshotInvalidations": 0,
+      "searchResultChars": 4031,
+      "readResultChars": 9865,
+      "directoryResultChars": 2111,
+      "registryResultChars": 0,
+      "crossInvestigation": {
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0
+      }
+    }
+  }
+}

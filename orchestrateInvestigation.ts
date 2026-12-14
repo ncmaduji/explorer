@@ -1,3 +1,5 @@
+import { createTrace } from "./metrics/investigationTrace.ts";
+import type { InvestigationMetrics } from "./metrics/investigationTrace.ts";
 import type { CapabilityInvestigationRun } from "./investigateCapability.ts";
 import { investigateCapability } from "./investigateCapability.ts";
 import type { ExplanationInvestigationRun } from "./investigateFeatureExplanation.ts";
@@ -5,6 +7,8 @@ import { investigateFeatureExplanation } from "./investigateFeatureExplanation.t
 import type { InventoryInvestigationRun } from "./investigateInventory.ts";
 import { investigateInventory } from "./investigateInventory.ts";
 import type { ClassifiedIntent } from "./classifyIntent.ts";
+import { type InvestigationLease, QuestionBudget } from "./budget.ts";
+import OpenAI from "openai";
 
 export type SkippedInvestigation = {
   status: "skipped";
@@ -44,15 +48,15 @@ export type OrchestrationResult = {
 };
 
 export type InvestigationRunners = {
-  capability: (question: string) => Promise<CapabilityInvestigationRun>;
-  explanation: (question: string) => Promise<ExplanationInvestigationRun>;
-  inventory: (question: string) => Promise<InventoryInvestigationRun>;
+  capability: (question: string, lease?: InvestigationLease) => Promise<CapabilityInvestigationRun>;
+  explanation: (question: string, lease?: InvestigationLease) => Promise<ExplanationInvestigationRun>;
+  inventory: (question: string, lease?: InvestigationLease) => Promise<InventoryInvestigationRun>;
 };
 
 const defaultRunners: InvestigationRunners = {
-  capability: investigateCapability,
-  explanation: investigateFeatureExplanation,
-  inventory: investigateInventory,
+  capability: (question, lease) => investigateCapability(question, new OpenAI(), lease),
+  explanation: (question, lease) => investigateFeatureExplanation(question, new OpenAI(), lease),
+  inventory: (question, lease) => investigateInventory(question, new OpenAI(), lease),
 };
 
 // Runs classified intents. Each investigation keeps its own conversation and read history.
@@ -60,6 +64,7 @@ export async function orchestrateInvestigation(
   question: string,
   intents: ClassifiedIntent[],
   runners: InvestigationRunners = defaultRunners,
+  budget: QuestionBudget = new QuestionBudget(),
 ): Promise<OrchestrationResult> {
   const warnings: DependencyWarning[] = [];
   const targets = intents.map((intent, index) => dependencyTarget(intents, index, warnings));
@@ -91,7 +96,12 @@ export async function orchestrateInvestigation(
         };
       }
     }
-    return runIntent(intent, index, runners);
+    await budget.enter();
+    try {
+      return await runIntent(intent, index, runners, budget);
+    } finally {
+      budget.leave();
+    }
   }
 
   const settled = await Promise.allSettled(intents.map((_, index) => start(index)));
@@ -152,15 +162,31 @@ async function runIntent(
   intent: ClassifiedIntent,
   index: number,
   runners: InvestigationRunners,
+  budget: QuestionBudget,
 ): Promise<OrchestratedIntent> {
   const id = intentId(index);
   if (intent.category === "capability_check") {
-    return { id, category: intent.category, question: intent.question, outcome: await runners.capability(intent.question) };
+    return {
+      id,
+      category: intent.category,
+      question: intent.question,
+      outcome: await runners.capability(intent.question, budget.lease("capability_check")),
+    };
   }
   if (intent.category === "feature_explanation") {
-    return { id, category: intent.category, question: intent.question, outcome: await runners.explanation(intent.question) };
+    return {
+      id,
+      category: intent.category,
+      question: intent.question,
+      outcome: await runners.explanation(intent.question, budget.lease("feature_explanation")),
+    };
   }
-  return { id, category: "feature_inventory", question: intent.question, outcome: await runners.inventory(intent.question) };
+  return {
+    id,
+    category: "feature_inventory",
+    question: intent.question,
+    outcome: await runners.inventory(intent.question, budget.lease("feature_inventory")),
+  };
 }
 
 function failedIntent(intent: ClassifiedIntent, index: number, error: unknown): OrchestratedIntent {
@@ -179,6 +205,7 @@ function failedIntent(intent: ClassifiedIntent, index: number, error: unknown): 
         searches: 0,
         reads: 0,
         attempts: 0,
+        metrics: failureMetrics("capability_check", intent.question, message),
       },
     };
   }
@@ -195,6 +222,7 @@ function failedIntent(intent: ClassifiedIntent, index: number, error: unknown): 
         searches: 0,
         reads: 0,
         attempts: 0,
+        metrics: failureMetrics("feature_explanation", intent.question, message),
       },
     };
   }
@@ -202,8 +230,25 @@ function failedIntent(intent: ClassifiedIntent, index: number, error: unknown): 
     id,
     category: "feature_inventory",
     question: intent.question,
-    outcome: { status: "failed", message, toolCalls: 0, searches: 0, reads: 0 },
+    outcome: {
+      status: "failed",
+      message,
+      toolCalls: 0,
+      searches: 0,
+      reads: 0,
+      metrics: failureMetrics("feature_inventory", intent.question, message),
+    },
   };
+}
+
+function failureMetrics(
+  workflow: "capability_check" | "feature_explanation" | "feature_inventory",
+  question: string,
+  message: string,
+): InvestigationMetrics {
+  const trace = createTrace(workflow, question);
+  trace.setOutcomeDetail(message);
+  return trace.finish("failed");
 }
 
 function intentId(index: number): string {

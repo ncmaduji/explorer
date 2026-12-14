@@ -1,0 +1,553 @@
+{
+  "id": "compound-semantic",
+  "run": 1,
+  "started": "2026-12-14T19:55:40.922Z",
+  "finished": "2026-12-14T19:56:48.194Z",
+  "status": "answered",
+  "answer": "**What AI capabilities does Lookup provide, and how does semantic search work internally?**\n\n**What AI capabilities does Lookup provide?**\n\nVerified\n\nAsk AI questions\nAsk natural-language questions and receive AI-generated answers.\nfrontend/src/components/AskAiPrompt.tsx:47-63\nfrontend/src/hooks/useNotesApp.ts:129-158\nsrc/ask/processQuestion.ts:65-83\nsrc/tools/NoteTools.ts:140-159\nsrc/tools/NoteTools.ts:196-211\n\nSemantic note search\nSearch notes by semantic similarity to a natural-language query.\nfrontend/src/components/NoteSearch.tsx:19-24\nfrontend/src/components/NoteSearch.tsx:35-45\nfrontend/src/hooks/useNotesApp.ts:314-342\nsrc/notes/semanticSearchNotes.ts:22-47\n\nStream AI responses\nSee an AI answer appear incrementally as it is generated.\nsrc/ask/streamCompletion.ts:111-131\nfrontend/src/api/ask.ts:56-68\nfrontend/src/api/ask.ts:100-103\nfrontend/src/hooks/useNotesApp.ts:147-157\n\nConversational follow-up questions\nAsk follow-up questions using earlier conversation context.\nsrc/tools/NoteTools.ts:133-159\nsrc/ask/streamCompletion.ts:51-55\nfrontend/src/components/AskAiResponse.tsx:34-53\n\nAI-assisted note deletion\nAsk AI to delete a note through natural language.\nsrc/ask/processQuestion.ts:7-8\nsrc/ask/processQuestion.ts:65-83\nsrc/tools/NoteTools.ts:17-19\nsrc/tools/NoteTools.ts:198-220\nsrc/tools/NoteTools.ts:61-69\nsrc/tools/NoteTools.ts:94-104\n\nConfirm or reject AI deletion\nReview and confirm or reject an AI-requested note deletion.\nsrc/tools/NoteTools.ts:213-220\nfrontend/src/hooks/useNotesApp.ts:159-167\nfrontend/src/components/AskAiPrompt.tsx:21-45\nfrontend/src/hooks/useNotesApp.ts:225-240\nfrontend/src/hooks/useNotesApp.ts:262-264\nsrc/tools/NoteTools.ts:94-104\n\nBrowse matching semantic snippets\nBrowse matching passages within a semantic search result.\nfrontend/src/hooks/useNotesApp.ts:323-342\nfrontend/src/hooks/useNotesApp.ts:415-419\nfrontend/src/components/SearchResultItem.tsx:18-22\nfrontend/src/components/SearchResultItem.tsx:34-56\nfrontend/src/components/SearchChunkPager.tsx:22-29\nfrontend/src/components/SearchChunkPager.tsx:43-51\n\nAI answer source labels\nDistinguish note-supported claims from general-knowledge claims through KOS and GK labels in AI answers.\nsrc/ask/processQuestion.ts:7-8\nsrc/ask/processQuestion.ts:80-83\nsrc/tools/NoteTools.ts:17-25\nsrc/tools/NoteTools.ts:140-157\nfrontend/src/components/AskAiResponse.tsx:41-52\n\nUnverified\n\nView prior AI conversation\nSee previous AI questions and answers when opening the app.\n\n**How does semantic search work internally in Lookup?**\n\n1. Lookup builds the search index when a note is created: it splits the note body into chunks of at most 300 tokens, preferring paragraph and sentence boundaries.\n\n   src/notes/createNote.ts:60–64 · src/embeddings/createChunks.ts:3–9 · src/embeddings/chunkText.ts:27–60 · src/embeddings/chunkText.ts:82–101\n2. It embeds those chunks with Cloudflare’s @cf/baai/bge-m3 model and inserts their vectors into Vectorize, using note ID and chunk index as the vector ID.\n\n   src/embeddings/createEmbedding.ts:39–55 · src/embeddings/embedText.ts:1–3 · src/embeddings/noteVectorId.ts:1–3\n3. On a note update, Lookup deletes the old vectors and re-embeds the chunks.\n\n   src/notes/updateNote.ts:60–67 · src/notes/updateNote.ts:84–106\n4. Deleting a note also deletes its indexed vectors.\n\n   src/notes/deleteNote.ts:5–6 · src/notes/deleteNote.ts:23–24\n5. A nonempty GET /notes search with semantic=1 selects semantic search; the server trims the query and limits it to 50 words.\n\n   src/index.ts:59–67 · src/index.ts:79–82\n6. Lookup embeds the query with the same model and asks Vectorize for the top three matching chunk vectors. If the model returns no vector, it uses an empty match list.\n\n   src/notes/semanticSearchNotes.ts:22–30 · src/embeddings/embedText.ts:1–3\n7. It groups hits by note ID, using vector metadata when available and otherwise deriving the ID from the vector ID.\n\n   src/notes/semanticSearchNotes.ts:31–32 · src/notes/semanticSearchHelpers.ts:39–52\n8. It loads the corresponding notes from D1 and drops any that no longer exist.\n\n   src/notes/semanticSearchNotes.ts:33–37 · src/notes/queries.ts:27–36\n9. Matches below the 0.5 cosine-score threshold are discarded; notes with no remaining matches are omitted.\n\n   src/notes/semanticSearchHelpers.ts:16–17 · src/notes/semanticSearchHelpers.ts:103–112\n10. Lookup re-chunks each surviving note body and uses the vector IDs’ chunk indexes to recover the matching text; a note is omitted if no chunk text can be recovered.\n\n   src/notes/semanticSearchHelpers.ts:114–118 · src/notes/semanticSearchHelpers.ts:136–147 · src/embeddings/noteVectorId.ts:10–13\n11. Results are ordered by each note’s best remaining chunk score and returned as noteChunkTexts entries containing the note ID, title, matching chunk texts and user ID.\n\n   src/notes/semanticSearchHelpers.ts:82–95 · src/notes/semanticSearchHelpers.ts:120–133 · src/notes/semanticSearchNotes.ts:39–47",
+  "metrics": {
+    "question": "What AI capabilities does Lookup provide, and how does semantic search work internally?",
+    "wallDurationMs": 67271,
+    "classification": {
+      "workflow": "classification",
+      "question": "What AI capabilities does Lookup provide, and how does semantic search work internally?",
+      "outcome": "completed",
+      "outcomeDetail": "2 intents",
+      "durationMs": 2966,
+      "llmRequests": 1,
+      "inputTokens": 399,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 80,
+      "reasoningTokens": 20,
+      "totalTokens": 479,
+      "maxInputTokens": 399,
+      "usageComplete": true,
+      "estimatedCostUsd": 0.000799,
+      "toolCalls": 0,
+      "toolCallsByTool": {},
+      "repositoryOperations": 0,
+      "registryOperations": 0,
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "validationAttempts": 0,
+      "filesRead": [],
+      "filesMatched": [],
+      "uniqueLinesSupplied": 0,
+      "searchKeywords": [],
+      "readRanges": [],
+      "directoryLists": 0,
+      "scopedSearches": 0,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 0,
+      "cappedSearches": 0,
+      "searchFilesExamined": 0,
+      "searchDurationMs": 0,
+      "repositoryFiles": 0,
+      "mapBuildMs": 0,
+      "sourceOpens": 0,
+      "sourceCacheHits": 0,
+      "sourceCacheMisses": 0,
+      "reusedSearchResults": 0,
+      "cachedSourceFiles": 0,
+      "cachedSourceBytes": 0,
+      "snapshotInvalidations": 0
+    },
+    "investigations": [
+      {
+        "id": "intent-0",
+        "category": "feature_inventory",
+        "question": "What AI capabilities does Lookup provide?",
+        "status": "completed",
+        "metrics": {
+          "workflow": "feature_inventory",
+          "question": "What AI capabilities does Lookup provide?",
+          "outcome": "completed",
+          "outcomeDetail": "8 verified, 1 unverified",
+          "durationMs": 64304,
+          "llmRequests": 10,
+          "inputTokens": 153277,
+          "cachedInputTokens": 114838,
+          "cacheWriteTokens": 37505,
+          "outputTokens": 2922,
+          "reasoningTokens": 79,
+          "totalTokens": 156199,
+          "maxInputTokens": 37508,
+          "usageComplete": true,
+          "estimatedCostUsd": 0.068167,
+          "toolCalls": 54,
+          "toolCallsByTool": {
+            "list_directory": 6,
+            "search_files": 14,
+            "record_feature": 9,
+            "read_file": 17,
+            "verify_feature": 8
+          },
+          "repositoryOperations": 37,
+          "registryOperations": 17,
+          "repeatedSearches": 2,
+          "repeatedReads": 0,
+          "overlappingReads": 1,
+          "rejectedVerifications": 0,
+          "validationAttempts": 0,
+          "filesRead": [
+            "frontend/src/api/ask.ts",
+            "frontend/src/components/AskAiPrompt.tsx",
+            "frontend/src/components/AskAiResponse.tsx",
+            "frontend/src/components/NoteSearch.tsx",
+            "frontend/src/components/SearchChunkPager.tsx",
+            "frontend/src/components/SearchResultItem.tsx",
+            "frontend/src/hooks/useNotesApp.ts",
+            "src/ask/callRag.ts",
+            "src/ask/chatHistory.ts",
+            "src/ask/processQuestion.ts",
+            "src/ask/streamCompletion.ts",
+            "src/notes/getRelevantChunks.ts",
+            "src/notes/semanticSearchNotes.ts",
+            "src/tools/NoteTools.ts"
+          ],
+          "filesMatched": [
+            "AGENTS.md",
+            "docs/project-history.md",
+            "frontend/src/App.css",
+            "frontend/src/App.tsx",
+            "frontend/src/api/ask.ts",
+            "frontend/src/api/searchNotes.ts",
+            "frontend/src/api/semanticSearchNotes.ts",
+            "frontend/src/components/AskAiPanel.tsx",
+            "frontend/src/components/NoteSearch.tsx",
+            "frontend/src/components/SearchChunkPager.tsx",
+            "frontend/src/components/SearchResultItem.tsx",
+            "frontend/src/components/SearchResults.tsx",
+            "frontend/src/hooks/useNotesApp.ts",
+            "src/ask/processQuestion.ts",
+            "src/ask/streamCompletion.ts",
+            "src/notes/createNote.ts",
+            "src/notes/getRelevantChunks.ts",
+            "src/notes/semanticSearchHelpers.ts",
+            "src/notes/semanticSearchNotes.ts",
+            "src/tools/NoteTools.ts",
+            "test/fixtures/tokenizer.json"
+          ],
+          "uniqueLinesSupplied": 1583,
+          "searchKeywords": [
+            "AI",
+            "llm",
+            "Ask",
+            "search",
+            "semantic",
+            "stream",
+            "tool",
+            "history",
+            "AI",
+            "function",
+            "ask",
+            "semantic",
+            "USE_TOOLS",
+            "ChunkPager"
+          ],
+          "readRanges": [
+            {
+              "path": "src/ask/processQuestion.ts",
+              "startLine": 10,
+              "endLine": 85
+            },
+            {
+              "path": "src/ask/callRag.ts",
+              "startLine": 1,
+              "endLine": 61
+            },
+            {
+              "path": "frontend/src/components/NoteSearch.tsx",
+              "startLine": 1,
+              "endLine": 56
+            },
+            {
+              "path": "frontend/src/hooks/useNotesApp.ts",
+              "startLine": 290,
+              "endLine": 435
+            },
+            {
+              "path": "src/notes/getRelevantChunks.ts",
+              "startLine": 1,
+              "endLine": 97
+            },
+            {
+              "path": "src/tools/NoteTools.ts",
+              "startLine": 1,
+              "endLine": 285
+            },
+            {
+              "path": "src/notes/semanticSearchNotes.ts",
+              "startLine": 1,
+              "endLine": 48
+            },
+            {
+              "path": "src/ask/processQuestion.ts",
+              "startLine": 1,
+              "endLine": 9
+            },
+            {
+              "path": "frontend/src/components/AskAiPrompt.tsx",
+              "startLine": 1,
+              "endLine": 68
+            },
+            {
+              "path": "frontend/src/components/AskAiResponse.tsx",
+              "startLine": 1,
+              "endLine": 61
+            },
+            {
+              "path": "frontend/src/hooks/useNotesApp.ts",
+              "startLine": 1,
+              "endLine": 200
+            },
+            {
+              "path": "frontend/src/components/SearchResultItem.tsx",
+              "startLine": 1,
+              "endLine": 61
+            },
+            {
+              "path": "frontend/src/components/SearchChunkPager.tsx",
+              "startLine": 1,
+              "endLine": 55
+            },
+            {
+              "path": "frontend/src/api/ask.ts",
+              "startLine": 1,
+              "endLine": 113
+            },
+            {
+              "path": "src/ask/streamCompletion.ts",
+              "startLine": 20,
+              "endLine": 160
+            },
+            {
+              "path": "frontend/src/hooks/useNotesApp.ts",
+              "startLine": 189,
+              "endLine": 265
+            },
+            {
+              "path": "src/ask/chatHistory.ts",
+              "startLine": 1,
+              "endLine": 41
+            }
+          ],
+          "directoryLists": 6,
+          "scopedSearches": 11,
+          "repositoryWideSearches": 2,
+          "truncatedSearches": 6,
+          "cappedSearches": 0,
+          "searchFilesExamined": 453,
+          "searchDurationMs": 79,
+          "repositoryFiles": 112,
+          "mapBuildMs": 22,
+          "sourceOpens": 0,
+          "sourceCacheHits": 470,
+          "sourceCacheMisses": 0,
+          "reusedSearchResults": 1,
+          "cachedSourceFiles": 112,
+          "cachedSourceBytes": 17522238,
+          "snapshotInvalidations": 0
+        }
+      },
+      {
+        "id": "intent-1",
+        "category": "feature_explanation",
+        "question": "How does semantic search work internally in Lookup?",
+        "status": "completed",
+        "metrics": {
+          "workflow": "feature_explanation",
+          "question": "How does semantic search work internally in Lookup?",
+          "outcome": "completed",
+          "outcomeDetail": "11 claims",
+          "durationMs": 34459,
+          "llmRequests": 8,
+          "inputTokens": 59523,
+          "cachedInputTokens": 41799,
+          "cacheWriteTokens": 16851,
+          "outputTokens": 1844,
+          "reasoningTokens": 49,
+          "totalTokens": 61367,
+          "maxInputTokens": 16854,
+          "usageComplete": true,
+          "estimatedCostUsd": 0.033247,
+          "toolCalls": 26,
+          "toolCallsByTool": {
+            "list_directory": 2,
+            "search_files": 10,
+            "read_file": 14
+          },
+          "repositoryOperations": 26,
+          "registryOperations": 0,
+          "repeatedSearches": 1,
+          "repeatedReads": 0,
+          "overlappingReads": 0,
+          "rejectedVerifications": 0,
+          "validationAttempts": 1,
+          "filesRead": [
+            "frontend/src/api/semanticSearchNotes.ts",
+            "src/embeddings/chunkText.ts",
+            "src/embeddings/createChunks.ts",
+            "src/embeddings/createEmbedding.ts",
+            "src/embeddings/embedText.ts",
+            "src/embeddings/noteVectorId.ts",
+            "src/index.ts",
+            "src/notes/createNote.ts",
+            "src/notes/deleteNote.ts",
+            "src/notes/queries.ts",
+            "src/notes/semanticSearchHelpers.ts",
+            "src/notes/semanticSearchNotes.ts",
+            "src/notes/updateNote.ts",
+            "wrangler.jsonc"
+          ],
+          "filesMatched": [
+            "AGENTS.md",
+            "frontend/src/App.css",
+            "frontend/src/api/searchNotes.ts",
+            "frontend/src/api/semanticSearchNotes.ts",
+            "frontend/src/hooks/useNotesApp.ts",
+            "src/embeddings/chunkText.ts",
+            "src/embeddings/createChunks.ts",
+            "src/embeddings/createEmbedding.ts",
+            "src/embeddings/embedText.ts",
+            "src/embeddings/getTokenizer.ts",
+            "src/embeddings/noteVectorId.ts",
+            "src/embeddings/noteVectorIds.ts",
+            "src/index.ts",
+            "src/notes/createNote.ts",
+            "src/notes/deleteNote.ts",
+            "src/notes/getNote.ts",
+            "src/notes/getRelevantChunks.ts",
+            "src/notes/queries.ts",
+            "src/notes/searchNotes.ts",
+            "src/notes/semanticSearchHelpers.ts",
+            "src/notes/semanticSearchNotes.ts",
+            "src/notes/updateNote.ts",
+            "src/tools/NoteTools.ts",
+            "wrangler.jsonc"
+          ],
+          "uniqueLinesSupplied": 733,
+          "searchKeywords": [
+            "semantic",
+            "search",
+            "embedding",
+            "search",
+            "createEmbedding",
+            "createChunks",
+            "VECTORIZE",
+            "vectorize",
+            "selectNoteById",
+            "semanticSearchNotes"
+          ],
+          "readRanges": [
+            {
+              "path": "src/notes/semanticSearchNotes.ts",
+              "startLine": 12,
+              "endLine": 48
+            },
+            {
+              "path": "src/notes/semanticSearchHelpers.ts",
+              "startLine": 1,
+              "endLine": 149
+            },
+            {
+              "path": "src/index.ts",
+              "startLine": 45,
+              "endLine": 119
+            },
+            {
+              "path": "src/embeddings/createEmbedding.ts",
+              "startLine": 1,
+              "endLine": 59
+            },
+            {
+              "path": "src/embeddings/embedText.ts",
+              "startLine": 1,
+              "endLine": 4
+            },
+            {
+              "path": "src/embeddings/createChunks.ts",
+              "startLine": 1,
+              "endLine": 11
+            },
+            {
+              "path": "src/embeddings/chunkText.ts",
+              "startLine": 1,
+              "endLine": 150
+            },
+            {
+              "path": "frontend/src/api/semanticSearchNotes.ts",
+              "startLine": 1,
+              "endLine": 27
+            },
+            {
+              "path": "src/notes/createNote.ts",
+              "startLine": 39,
+              "endLine": 83
+            },
+            {
+              "path": "src/notes/updateNote.ts",
+              "startLine": 45,
+              "endLine": 118
+            },
+            {
+              "path": "src/notes/deleteNote.ts",
+              "startLine": 1,
+              "endLine": 35
+            },
+            {
+              "path": "src/embeddings/noteVectorId.ts",
+              "startLine": 1,
+              "endLine": 14
+            },
+            {
+              "path": "wrangler.jsonc",
+              "startLine": 40,
+              "endLine": 68
+            },
+            {
+              "path": "src/notes/queries.ts",
+              "startLine": 20,
+              "endLine": 43
+            }
+          ],
+          "directoryLists": 2,
+          "scopedSearches": 9,
+          "repositoryWideSearches": 1,
+          "truncatedSearches": 3,
+          "cappedSearches": 0,
+          "searchFilesExamined": 371,
+          "searchDurationMs": 42,
+          "repositoryFiles": 112,
+          "mapBuildMs": 22,
+          "sourceOpens": 0,
+          "sourceCacheHits": 385,
+          "sourceCacheMisses": 0,
+          "reusedSearchResults": 0,
+          "cachedSourceFiles": 112,
+          "cachedSourceBytes": 17522238,
+          "snapshotInvalidations": 0
+        }
+      }
+    ],
+    "totals": {
+      "wallDurationMs": 67271,
+      "investigationDurationMs": 101729,
+      "llmRequests": 19,
+      "inputTokens": 213199,
+      "cachedInputTokens": 156637,
+      "cacheWriteTokens": 54356,
+      "outputTokens": 4846,
+      "reasoningTokens": 148,
+      "totalTokens": 218045,
+      "maxInputTokens": 37508,
+      "estimatedCostUsd": 0.102213,
+      "usageComplete": true,
+      "toolCalls": 80,
+      "repositoryOperations": 63,
+      "registryOperations": 17,
+      "toolCallsByTool": {
+        "list_directory": 8,
+        "search_files": 24,
+        "record_feature": 9,
+        "read_file": 31,
+        "verify_feature": 8
+      },
+      "repeatedSearches": 3,
+      "repeatedReads": 0,
+      "overlappingReads": 1,
+      "rejectedVerifications": 0,
+      "filesRead": [
+        "frontend/src/api/ask.ts",
+        "frontend/src/api/semanticSearchNotes.ts",
+        "frontend/src/components/AskAiPrompt.tsx",
+        "frontend/src/components/AskAiResponse.tsx",
+        "frontend/src/components/NoteSearch.tsx",
+        "frontend/src/components/SearchChunkPager.tsx",
+        "frontend/src/components/SearchResultItem.tsx",
+        "frontend/src/hooks/useNotesApp.ts",
+        "src/ask/callRag.ts",
+        "src/ask/chatHistory.ts",
+        "src/ask/processQuestion.ts",
+        "src/ask/streamCompletion.ts",
+        "src/embeddings/chunkText.ts",
+        "src/embeddings/createChunks.ts",
+        "src/embeddings/createEmbedding.ts",
+        "src/embeddings/embedText.ts",
+        "src/embeddings/noteVectorId.ts",
+        "src/index.ts",
+        "src/notes/createNote.ts",
+        "src/notes/deleteNote.ts",
+        "src/notes/getRelevantChunks.ts",
+        "src/notes/queries.ts",
+        "src/notes/semanticSearchHelpers.ts",
+        "src/notes/semanticSearchNotes.ts",
+        "src/notes/updateNote.ts",
+        "src/tools/NoteTools.ts",
+        "wrangler.jsonc"
+      ],
+      "filesMatched": [
+        "AGENTS.md",
+        "docs/project-history.md",
+        "frontend/src/App.css",
+        "frontend/src/App.tsx",
+        "frontend/src/api/ask.ts",
+        "frontend/src/api/searchNotes.ts",
+        "frontend/src/api/semanticSearchNotes.ts",
+        "frontend/src/components/AskAiPanel.tsx",
+        "frontend/src/components/NoteSearch.tsx",
+        "frontend/src/components/SearchChunkPager.tsx",
+        "frontend/src/components/SearchResultItem.tsx",
+        "frontend/src/components/SearchResults.tsx",
+        "frontend/src/hooks/useNotesApp.ts",
+        "src/ask/processQuestion.ts",
+        "src/ask/streamCompletion.ts",
+        "src/embeddings/chunkText.ts",
+        "src/embeddings/createChunks.ts",
+        "src/embeddings/createEmbedding.ts",
+        "src/embeddings/embedText.ts",
+        "src/embeddings/getTokenizer.ts",
+        "src/embeddings/noteVectorId.ts",
+        "src/embeddings/noteVectorIds.ts",
+        "src/index.ts",
+        "src/notes/createNote.ts",
+        "src/notes/deleteNote.ts",
+        "src/notes/getNote.ts",
+        "src/notes/getRelevantChunks.ts",
+        "src/notes/queries.ts",
+        "src/notes/searchNotes.ts",
+        "src/notes/semanticSearchHelpers.ts",
+        "src/notes/semanticSearchNotes.ts",
+        "src/notes/updateNote.ts",
+        "src/tools/NoteTools.ts",
+        "test/fixtures/tokenizer.json",
+        "wrangler.jsonc"
+      ],
+      "linesSupplied": 2316,
+      "directoryLists": 8,
+      "scopedSearches": 20,
+      "repositoryWideSearches": 3,
+      "truncatedSearches": 9,
+      "cappedSearches": 0,
+      "searchFilesExamined": 824,
+      "searchDurationMs": 121,
+      "repositoryFiles": 112,
+      "mapBuildMs": 22,
+      "sourceOpens": 0,
+      "sourceCacheHits": 855,
+      "sourceCacheMisses": 0,
+      "reusedSearchResults": 1,
+      "cachedSourceFiles": 112,
+      "cachedSourceBytes": 17522238,
+      "snapshotInvalidations": 0,
+      "crossInvestigation": {
+        "repeatedSearches": 3,
+        "repeatedReads": 0,
+        "overlappingReads": 1
+      }
+    }
+  }
+}

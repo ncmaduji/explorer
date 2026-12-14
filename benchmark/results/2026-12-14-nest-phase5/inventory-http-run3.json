@@ -1,0 +1,295 @@
+{
+  "id": "inventory-http",
+  "kind": "feature_inventory",
+  "run": 3,
+  "started": "2026-12-14T20:47:30.712Z",
+  "finished": "2026-12-14T20:48:19.346Z",
+  "expected": "At least Get, Post, Put, Delete, Patch, Options, Head, and All, each created by createMappingDecorator in packages/common/decorators/http/request-mapping.decorator.ts. Search and QueryMethod are also present.",
+  "status": "answered",
+  "answer": "**What HTTP method route-handler decorators does the @nestjs/common package provide?**\n\nVerified\n\n@Get\nMap GET requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:50-57\n\n@Post\nMap POST requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-48\n\n@Delete\nMap DELETE requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:59-66\n\n@Put\nMap PUT requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:68-75\n\n@Patch\nMap PATCH requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:77-84\n\n@Options\nMap OPTIONS requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:86-93\n\n@Head\nMap HEAD requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:95-102\n\n@All\nMap all HTTP request methods to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:104-111\n\n@Search\nMap SEARCH requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:113-120\n\n@QueryMethod\nMap HTTP QUERY requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:122-132\n\n@Propfind\nMap WebDAV PROPFIND requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:134-141\n\n@Proppatch\nMap WebDAV PROPPATCH requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:143-150\n\n@Mkcol\nMap WebDAV MKCOL requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:152-159\n\n@Copy\nMap WebDAV COPY requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:161-168\n\n@Move\nMap WebDAV MOVE requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:170-177\n\n@Lock\nMap WebDAV LOCK requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:179-186\n\n@Unlock\nMap WebDAV UNLOCK requests to a controller method.\npackages/common/decorators/http/request-mapping.decorator.ts:32-39\npackages/common/decorators/http/request-mapping.decorator.ts:188-195\n\n@RequestMapping\nMap a controller method to an explicitly specified request method and path.\npackages/common/decorators/http/request-mapping.decorator.ts:4-29",
+  "metrics": {
+    "question": "What HTTP method route-handler decorators does the @nestjs/common package provide?",
+    "wallDurationMs": 48633,
+    "classification": {
+      "workflow": "classification",
+      "question": "What HTTP method route-handler decorators does the @nestjs/common package provide?",
+      "outcome": "completed",
+      "outcomeDetail": "1 intents",
+      "durationMs": 2475,
+      "llmRequests": 1,
+      "inputTokens": 398,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 73,
+      "reasoningTokens": 29,
+      "totalTokens": 471,
+      "maxInputTokens": 398,
+      "usageComplete": true,
+      "estimatedCostUsd": 0.000763,
+      "toolCalls": 0,
+      "toolCallsByTool": {},
+      "repositoryOperations": 0,
+      "registryOperations": 0,
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "validationAttempts": 0,
+      "filesRead": [],
+      "filesMatched": [],
+      "uniqueLinesSupplied": 0,
+      "searchKeywords": [],
+      "readRanges": [],
+      "directoryLists": 0,
+      "scopedSearches": 0,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 0,
+      "cappedSearches": 0,
+      "searchFilesExamined": 0,
+      "searchDurationMs": 0,
+      "repositoryFiles": 0,
+      "mapBuildMs": 0,
+      "sourceOpens": 0,
+      "sourceCacheHits": 0,
+      "sourceCacheMisses": 0,
+      "reusedSearchResults": 0,
+      "cachedSourceFiles": 0,
+      "cachedSourceBytes": 0,
+      "snapshotInvalidations": 0,
+      "searchResultChars": 0,
+      "readResultChars": 0,
+      "directoryResultChars": 0,
+      "registryResultChars": 0,
+      "requestInputTokens": [
+        398
+      ],
+      "configuredBudget": {
+        "investigation": {
+          "toolCalls": 0,
+          "llmRequests": 2,
+          "durationMs": 60000
+        },
+        "question": {
+          "toolCalls": 400,
+          "llmRequests": 100,
+          "inputTokens": 2000000,
+          "maxRequestInputTokens": 120000,
+          "costUsd": 2,
+          "durationMs": 600000,
+          "maxConcurrent": 4
+        }
+      }
+    },
+    "investigations": [
+      {
+        "id": "intent-0",
+        "category": "feature_inventory",
+        "question": "What HTTP method route-handler decorators does the @nestjs/common package provide?",
+        "status": "completed",
+        "metrics": {
+          "workflow": "feature_inventory",
+          "question": "What HTTP method route-handler decorators does the @nestjs/common package provide?",
+          "outcome": "completed",
+          "outcomeDetail": "18 verified, 0 unverified",
+          "durationMs": 46158,
+          "llmRequests": 8,
+          "inputTokens": 37449,
+          "cachedInputTokens": 25433,
+          "cacheWriteTokens": 11081,
+          "outputTokens": 2580,
+          "reasoningTokens": 123,
+          "totalTokens": 40029,
+          "maxInputTokens": 11084,
+          "usageComplete": true,
+          "estimatedCostUsd": 0.028958,
+          "toolCalls": 50,
+          "toolCallsByTool": {
+            "list_directory": 2,
+            "search_files": 7,
+            "read_file": 5,
+            "record_feature": 18,
+            "verify_feature": 18
+          },
+          "repositoryOperations": 14,
+          "registryOperations": 36,
+          "repeatedSearches": 0,
+          "repeatedReads": 0,
+          "overlappingReads": 0,
+          "rejectedVerifications": 0,
+          "validationAttempts": 0,
+          "filesRead": [
+            "packages/common/decorators/http/index.ts",
+            "packages/common/decorators/http/request-mapping.decorator.ts",
+            "packages/common/decorators/index.ts",
+            "packages/common/index.ts",
+            "packages/core/helpers/router-method-factory.ts"
+          ],
+          "filesMatched": [
+            "packages/common/decorators/http/index.ts",
+            "packages/common/decorators/http/request-mapping.decorator.ts",
+            "packages/common/decorators/index.ts",
+            "packages/common/index.ts",
+            "packages/common/serializer/index.ts",
+            "packages/common/test/decorators/request-mapping.decorator.spec.ts",
+            "packages/core/helpers/router-method-factory.ts",
+            "packages/core/test/helpers/router-method-factory.spec.ts"
+          ],
+          "uniqueLinesSupplied": 240,
+          "searchKeywords": [
+            "RequestMapping",
+            "request-mapping.decorator",
+            "RequestMethod.PROPFIND",
+            "RequestMethod.QUERY",
+            "export * from './http",
+            "export * from './decorators",
+            "routerMethodFactory.get("
+          ],
+          "readRanges": [
+            {
+              "path": "packages/common/decorators/http/request-mapping.decorator.ts",
+              "startLine": 4,
+              "endLine": 196
+            },
+            {
+              "path": "packages/core/helpers/router-method-factory.ts",
+              "startLine": 4,
+              "endLine": 34
+            },
+            {
+              "path": "packages/common/decorators/http/index.ts",
+              "startLine": 1,
+              "endLine": 10
+            },
+            {
+              "path": "packages/common/index.ts",
+              "startLine": 9,
+              "endLine": 12
+            },
+            {
+              "path": "packages/common/decorators/index.ts",
+              "startLine": 3,
+              "endLine": 4
+            }
+          ],
+          "directoryLists": 2,
+          "scopedSearches": 7,
+          "repositoryWideSearches": 0,
+          "truncatedSearches": 1,
+          "cappedSearches": 0,
+          "searchFilesExamined": 996,
+          "searchDurationMs": 33,
+          "repositoryFiles": 2830,
+          "mapBuildMs": 52,
+          "sourceOpens": 0,
+          "sourceCacheHits": 1001,
+          "sourceCacheMisses": 0,
+          "reusedSearchResults": 2,
+          "cachedSourceFiles": 2830,
+          "cachedSourceBytes": 10670239,
+          "snapshotInvalidations": 0,
+          "searchResultChars": 4270,
+          "readResultChars": 13457,
+          "directoryResultChars": 3412,
+          "registryResultChars": 8494,
+          "requestInputTokens": [
+            914,
+            1490,
+            1775,
+            2218,
+            5059,
+            6876,
+            8033,
+            11084
+          ],
+          "configuredBudget": {
+            "investigation": {
+              "toolCalls": 180,
+              "llmRequests": 40,
+              "durationMs": 240000
+            },
+            "question": {
+              "toolCalls": 400,
+              "llmRequests": 100,
+              "inputTokens": 2000000,
+              "maxRequestInputTokens": 120000,
+              "costUsd": 2,
+              "durationMs": 600000,
+              "maxConcurrent": 4
+            }
+          }
+        }
+      }
+    ],
+    "totals": {
+      "wallDurationMs": 48633,
+      "investigationDurationMs": 48633,
+      "llmRequests": 9,
+      "inputTokens": 37847,
+      "cachedInputTokens": 25433,
+      "cacheWriteTokens": 11081,
+      "outputTokens": 2653,
+      "reasoningTokens": 152,
+      "totalTokens": 40500,
+      "maxInputTokens": 11084,
+      "estimatedCostUsd": 0.029721,
+      "usageComplete": true,
+      "toolCalls": 50,
+      "repositoryOperations": 14,
+      "registryOperations": 36,
+      "toolCallsByTool": {
+        "list_directory": 2,
+        "search_files": 7,
+        "read_file": 5,
+        "record_feature": 18,
+        "verify_feature": 18
+      },
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "filesRead": [
+        "packages/common/decorators/http/index.ts",
+        "packages/common/decorators/http/request-mapping.decorator.ts",
+        "packages/common/decorators/index.ts",
+        "packages/common/index.ts",
+        "packages/core/helpers/router-method-factory.ts"
+      ],
+      "filesMatched": [
+        "packages/common/decorators/http/index.ts",
+        "packages/common/decorators/http/request-mapping.decorator.ts",
+        "packages/common/decorators/index.ts",
+        "packages/common/index.ts",
+        "packages/common/serializer/index.ts",
+        "packages/common/test/decorators/request-mapping.decorator.spec.ts",
+        "packages/core/helpers/router-method-factory.ts",
+        "packages/core/test/helpers/router-method-factory.spec.ts"
+      ],
+      "linesSupplied": 240,
+      "directoryLists": 2,
+      "scopedSearches": 7,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 1,
+      "cappedSearches": 0,
+      "searchFilesExamined": 996,
+      "searchDurationMs": 33,
+      "repositoryFiles": 2830,
+      "mapBuildMs": 52,
+      "sourceOpens": 0,
+      "sourceCacheHits": 1001,
+      "sourceCacheMisses": 0,
+      "reusedSearchResults": 2,
+      "cachedSourceFiles": 2830,
+      "cachedSourceBytes": 10670239,
+      "snapshotInvalidations": 0,
+      "searchResultChars": 4270,
+      "readResultChars": 13457,
+      "directoryResultChars": 3412,
+      "registryResultChars": 8494,
+      "crossInvestigation": {
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0
+      }
+    }
+  }
+}

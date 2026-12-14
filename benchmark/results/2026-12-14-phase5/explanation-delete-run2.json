@@ -1,0 +1,281 @@
+{
+  "id": "explanation-delete",
+  "run": 2,
+  "started": "2026-12-14T20:48:30.671Z",
+  "finished": "2026-12-14T20:48:47.438Z",
+  "status": "answered",
+  "answer": "**How do I delete a note?**\n\n1. In the Notes list, click the ⋯ button next to the note you want to delete.\n\n   frontend/src/components/NoteList.tsx:26–41 · frontend/src/components/NoteListItem.tsx:79–96\n2. Click Delete.\n\n   frontend/src/components/NoteDeleteMenu.tsx:15–24 · frontend/src/components/NoteListItem.tsx:96–99\n3. Click Confirm to delete the note, or Cancel to keep it.\n\n   frontend/src/components/NoteDeleteMenu.tsx:25–42 · frontend/src/components/NoteListItem.tsx:53–57 · frontend/src/components/NoteListItem.tsx:96–104",
+  "metrics": {
+    "question": "How do I delete a note?",
+    "wallDurationMs": 16767,
+    "classification": {
+      "workflow": "classification",
+      "question": "How do I delete a note?",
+      "outcome": "completed",
+      "outcomeDetail": "1 intents",
+      "durationMs": 2243,
+      "llmRequests": 1,
+      "inputTokens": 391,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 52,
+      "reasoningTokens": 14,
+      "totalTokens": 443,
+      "maxInputTokens": 391,
+      "usageComplete": true,
+      "estimatedCostUsd": 0.000651,
+      "toolCalls": 0,
+      "toolCallsByTool": {},
+      "repositoryOperations": 0,
+      "registryOperations": 0,
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "validationAttempts": 0,
+      "filesRead": [],
+      "filesMatched": [],
+      "uniqueLinesSupplied": 0,
+      "searchKeywords": [],
+      "readRanges": [],
+      "directoryLists": 0,
+      "scopedSearches": 0,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 0,
+      "cappedSearches": 0,
+      "searchFilesExamined": 0,
+      "searchDurationMs": 0,
+      "repositoryFiles": 0,
+      "mapBuildMs": 0,
+      "sourceOpens": 0,
+      "sourceCacheHits": 0,
+      "sourceCacheMisses": 0,
+      "reusedSearchResults": 0,
+      "cachedSourceFiles": 0,
+      "cachedSourceBytes": 0,
+      "snapshotInvalidations": 0,
+      "searchResultChars": 0,
+      "readResultChars": 0,
+      "directoryResultChars": 0,
+      "registryResultChars": 0,
+      "requestInputTokens": [
+        391
+      ],
+      "configuredBudget": {
+        "investigation": {
+          "toolCalls": 0,
+          "llmRequests": 2,
+          "durationMs": 60000
+        },
+        "question": {
+          "toolCalls": 400,
+          "llmRequests": 100,
+          "inputTokens": 2000000,
+          "maxRequestInputTokens": 120000,
+          "costUsd": 2,
+          "durationMs": 600000,
+          "maxConcurrent": 4
+        }
+      }
+    },
+    "investigations": [
+      {
+        "id": "intent-0",
+        "category": "feature_explanation",
+        "question": "How do I delete a note?",
+        "status": "completed",
+        "metrics": {
+          "workflow": "feature_explanation",
+          "question": "How do I delete a note?",
+          "outcome": "completed",
+          "outcomeDetail": "3 claims",
+          "durationMs": 14522,
+          "llmRequests": 5,
+          "inputTokens": 13149,
+          "cachedInputTokens": 5469,
+          "cacheWriteTokens": 6818,
+          "outputTokens": 543,
+          "reasoningTokens": 14,
+          "totalTokens": 13692,
+          "maxInputTokens": 8007,
+          "usageComplete": true,
+          "estimatedCostUsd": 0.012373,
+          "toolCalls": 9,
+          "toolCallsByTool": {
+            "list_directory": 2,
+            "search_files": 2,
+            "read_file": 5
+          },
+          "repositoryOperations": 9,
+          "registryOperations": 0,
+          "repeatedSearches": 0,
+          "repeatedReads": 0,
+          "overlappingReads": 0,
+          "rejectedVerifications": 0,
+          "validationAttempts": 1,
+          "filesRead": [
+            "frontend/src/App.tsx",
+            "frontend/src/components/AskAiPrompt.tsx",
+            "frontend/src/components/NoteDeleteMenu.tsx",
+            "frontend/src/components/NoteList.tsx",
+            "frontend/src/components/NoteListItem.tsx"
+          ],
+          "filesMatched": [
+            "frontend/src/App.css",
+            "frontend/src/App.tsx",
+            "frontend/src/api/ask.ts",
+            "frontend/src/api/deleteNote.ts",
+            "frontend/src/components/AskAiPrompt.tsx",
+            "frontend/src/components/NoteDeleteMenu.tsx",
+            "frontend/src/components/NoteList.tsx",
+            "frontend/src/components/NoteListItem.tsx"
+          ],
+          "uniqueLinesSupplied": 333,
+          "searchKeywords": [
+            "delete",
+            "Delete"
+          ],
+          "readRanges": [
+            {
+              "path": "frontend/src/components/NoteListItem.tsx",
+              "startLine": 20,
+              "endLine": 114
+            },
+            {
+              "path": "frontend/src/components/NoteDeleteMenu.tsx",
+              "startLine": 1,
+              "endLine": 48
+            },
+            {
+              "path": "frontend/src/components/AskAiPrompt.tsx",
+              "startLine": 1,
+              "endLine": 68
+            },
+            {
+              "path": "frontend/src/components/NoteList.tsx",
+              "startLine": 1,
+              "endLine": 56
+            },
+            {
+              "path": "frontend/src/App.tsx",
+              "startLine": 10,
+              "endLine": 75
+            }
+          ],
+          "directoryLists": 2,
+          "scopedSearches": 2,
+          "repositoryWideSearches": 0,
+          "truncatedSearches": 2,
+          "cappedSearches": 0,
+          "searchFilesExamined": 0,
+          "searchDurationMs": 0,
+          "repositoryFiles": 112,
+          "mapBuildMs": 24,
+          "sourceOpens": 0,
+          "sourceCacheHits": 5,
+          "sourceCacheMisses": 0,
+          "reusedSearchResults": 2,
+          "cachedSourceFiles": 112,
+          "cachedSourceBytes": 17522238,
+          "snapshotInvalidations": 0,
+          "searchResultChars": 2879,
+          "readResultChars": 17302,
+          "directoryResultChars": 1103,
+          "registryResultChars": 0,
+          "requestInputTokens": [
+            850,
+            1052,
+            1189,
+            2051,
+            8007
+          ],
+          "configuredBudget": {
+            "investigation": {
+              "toolCalls": 120,
+              "llmRequests": 30,
+              "durationMs": 240000
+            },
+            "question": {
+              "toolCalls": 400,
+              "llmRequests": 100,
+              "inputTokens": 2000000,
+              "maxRequestInputTokens": 120000,
+              "costUsd": 2,
+              "durationMs": 600000,
+              "maxConcurrent": 4
+            }
+          }
+        }
+      }
+    ],
+    "totals": {
+      "wallDurationMs": 16767,
+      "investigationDurationMs": 16765,
+      "llmRequests": 6,
+      "inputTokens": 13540,
+      "cachedInputTokens": 5469,
+      "cacheWriteTokens": 6818,
+      "outputTokens": 595,
+      "reasoningTokens": 28,
+      "totalTokens": 14135,
+      "maxInputTokens": 8007,
+      "estimatedCostUsd": 0.013024,
+      "usageComplete": true,
+      "toolCalls": 9,
+      "repositoryOperations": 9,
+      "registryOperations": 0,
+      "toolCallsByTool": {
+        "list_directory": 2,
+        "search_files": 2,
+        "read_file": 5
+      },
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "filesRead": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AskAiPrompt.tsx",
+        "frontend/src/components/NoteDeleteMenu.tsx",
+        "frontend/src/components/NoteList.tsx",
+        "frontend/src/components/NoteListItem.tsx"
+      ],
+      "filesMatched": [
+        "frontend/src/App.css",
+        "frontend/src/App.tsx",
+        "frontend/src/api/ask.ts",
+        "frontend/src/api/deleteNote.ts",
+        "frontend/src/components/AskAiPrompt.tsx",
+        "frontend/src/components/NoteDeleteMenu.tsx",
+        "frontend/src/components/NoteList.tsx",
+        "frontend/src/components/NoteListItem.tsx"
+      ],
+      "linesSupplied": 333,
+      "directoryLists": 2,
+      "scopedSearches": 2,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 2,
+      "cappedSearches": 0,
+      "searchFilesExamined": 0,
+      "searchDurationMs": 0,
+      "repositoryFiles": 112,
+      "mapBuildMs": 24,
+      "sourceOpens": 0,
+      "sourceCacheHits": 5,
+      "sourceCacheMisses": 0,
+      "reusedSearchResults": 2,
+      "cachedSourceFiles": 112,
+      "cachedSourceBytes": 17522238,
+      "snapshotInvalidations": 0,
+      "searchResultChars": 2879,
+      "readResultChars": 17302,
+      "directoryResultChars": 1103,
+      "registryResultChars": 0,
+      "crossInvestigation": {
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "id": "capability-get",
+  "kind": "capability_check",
+  "run": 1,
+  "started": "2026-12-14T20:41:31.267Z",
+  "finished": "2026-12-14T20:41:47.664Z",
+  "expected": "Supported. packages/common/decorators/http/request-mapping.decorator.ts exports Get as createMappingDecorator(RequestMethod.GET). RequestMapping stores the path and method with Reflect.defineMetadata.",
+  "status": "answered",
+  "answer": "**Can a NestJS application declare an HTTP GET route handler using a method decorator?**\n\n**Yes.** A controller method can use `@Get()` or `@Get(':id')` to declare a GET route. The decorator records the path and GET request method as metadata, which Nest’s route explorer reads.\n\nSource references\n\nsample/01-cats-app/src/cats/cats.controller.ts:20–28\npackages/common/decorators/http/request-mapping.decorator.ts:15–38\npackages/common/decorators/http/request-mapping.decorator.ts:50–57\npackages/core/router/paths-explorer.ts:51–65",
+  "metrics": {
+    "question": "Can a NestJS application declare an HTTP GET route handler using a method decorator?",
+    "wallDurationMs": 16396,
+    "classification": {
+      "workflow": "classification",
+      "question": "Can a NestJS application declare an HTTP GET route handler using a method decorator?",
+      "outcome": "completed",
+      "outcomeDetail": "1 intents",
+      "durationMs": 3125,
+      "llmRequests": 1,
+      "inputTokens": 400,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 75,
+      "reasoningTokens": 28,
+      "totalTokens": 475,
+      "maxInputTokens": 400,
+      "usageComplete": true,
+      "estimatedCostUsd": 0.000775,
+      "toolCalls": 0,
+      "toolCallsByTool": {},
+      "repositoryOperations": 0,
+      "registryOperations": 0,
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "validationAttempts": 0,
+      "filesRead": [],
+      "filesMatched": [],
+      "uniqueLinesSupplied": 0,
+      "searchKeywords": [],
+      "readRanges": [],
+      "directoryLists": 0,
+      "scopedSearches": 0,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 0,
+      "cappedSearches": 0,
+      "searchFilesExamined": 0,
+      "searchDurationMs": 0,
+      "repositoryFiles": 0,
+      "mapBuildMs": 0,
+      "sourceOpens": 0,
+      "sourceCacheHits": 0,
+      "sourceCacheMisses": 0,
+      "reusedSearchResults": 0,
+      "cachedSourceFiles": 0,
+      "cachedSourceBytes": 0,
+      "snapshotInvalidations": 0,
+      "searchResultChars": 0,
+      "readResultChars": 0,
+      "directoryResultChars": 0,
+      "registryResultChars": 0,
+      "requestInputTokens": [
+        400
+      ],
+      "configuredBudget": {
+        "investigation": {
+          "toolCalls": 0,
+          "llmRequests": 2,
+          "durationMs": 60000
+        },
+        "question": {
+          "toolCalls": 400,
+          "llmRequests": 100,
+          "inputTokens": 2000000,
+          "maxRequestInputTokens": 120000,
+          "costUsd": 2,
+          "durationMs": 600000,
+          "maxConcurrent": 4
+        }
+      }
+    },
+    "investigations": [
+      {
+        "id": "intent-0",
+        "category": "capability_check",
+        "question": "Can a NestJS application declare an HTTP GET route handler using a method decorator?",
+        "status": "completed",
+        "metrics": {
+          "workflow": "capability_check",
+          "question": "Can a NestJS application declare an HTTP GET route handler using a method decorator?",
+          "outcome": "completed",
+          "outcomeDetail": "supported",
+          "durationMs": 13269,
+          "llmRequests": 5,
+          "inputTokens": 10515,
+          "cachedInputTokens": 5342,
+          "cacheWriteTokens": 4330,
+          "outputTokens": 458,
+          "reasoningTokens": 9,
+          "totalTokens": 10973,
+          "maxInputTokens": 4333,
+          "usageComplete": true,
+          "estimatedCostUsd": 0.008813,
+          "toolCalls": 9,
+          "toolCallsByTool": {
+            "list_directory": 2,
+            "search_files": 4,
+            "read_file": 3
+          },
+          "repositoryOperations": 9,
+          "registryOperations": 0,
+          "repeatedSearches": 0,
+          "repeatedReads": 0,
+          "overlappingReads": 0,
+          "rejectedVerifications": 0,
+          "validationAttempts": 1,
+          "filesRead": [
+            "packages/common/decorators/http/request-mapping.decorator.ts",
+            "packages/core/router/paths-explorer.ts",
+            "sample/01-cats-app/src/cats/cats.controller.ts"
+          ],
+          "filesMatched": [
+            "packages/common/decorators/http/request-mapping.decorator.ts",
+            "packages/core/router/paths-explorer.ts",
+            "sample/01-cats-app/src/cats/cats.controller.ts",
+            "sample/03-microservices/src/math/math.controller.ts",
+            "sample/04-grpc/src/hero/hero.controller.ts",
+            "sample/05-sql-typeorm/src/users/users.controller.ts",
+            "sample/06-mongoose/src/cats/cats.controller.ts",
+            "sample/07-sequelize/src/users/users.controller.ts"
+          ],
+          "uniqueLinesSupplied": 121,
+          "searchKeywords": [
+            "export const Get",
+            "@Get(",
+            "METHOD_METADATA",
+            "exploreMethodMetadata"
+          ],
+          "readRanges": [
+            {
+              "path": "packages/common/decorators/http/request-mapping.decorator.ts",
+              "startLine": 15,
+              "endLine": 57
+            },
+            {
+              "path": "sample/01-cats-app/src/cats/cats.controller.ts",
+              "startLine": 1,
+              "endLine": 33
+            },
+            {
+              "path": "packages/core/router/paths-explorer.ts",
+              "startLine": 38,
+              "endLine": 82
+            }
+          ],
+          "directoryLists": 2,
+          "scopedSearches": 4,
+          "repositoryWideSearches": 0,
+          "truncatedSearches": 1,
+          "cappedSearches": 0,
+          "searchFilesExamined": 1171,
+          "searchDurationMs": 88,
+          "repositoryFiles": 2830,
+          "mapBuildMs": 52,
+          "sourceOpens": 1138,
+          "sourceCacheHits": 36,
+          "sourceCacheMisses": 1138,
+          "reusedSearchResults": 0,
+          "cachedSourceFiles": 1138,
+          "cachedSourceBytes": 2201040,
+          "snapshotInvalidations": 0,
+          "searchResultChars": 2417,
+          "readResultChars": 6529,
+          "directoryResultChars": 3121,
+          "registryResultChars": 0,
+          "requestInputTokens": [
+            831,
+            1409,
+            1638,
+            2304,
+            4333
+          ],
+          "configuredBudget": {
+            "investigation": {
+              "toolCalls": 80,
+              "llmRequests": 24,
+              "durationMs": 180000
+            },
+            "question": {
+              "toolCalls": 400,
+              "llmRequests": 100,
+              "inputTokens": 2000000,
+              "maxRequestInputTokens": 120000,
+              "costUsd": 2,
+              "durationMs": 600000,
+              "maxConcurrent": 4
+            }
+          }
+        }
+      }
+    ],
+    "totals": {
+      "wallDurationMs": 16396,
+      "investigationDurationMs": 16394,
+      "llmRequests": 6,
+      "inputTokens": 10915,
+      "cachedInputTokens": 5342,
+      "cacheWriteTokens": 4330,
+      "outputTokens": 533,
+      "reasoningTokens": 37,
+      "totalTokens": 11448,
+      "maxInputTokens": 4333,
+      "estimatedCostUsd": 0.009588,
+      "usageComplete": true,
+      "toolCalls": 9,
+      "repositoryOperations": 9,
+      "registryOperations": 0,
+      "toolCallsByTool": {
+        "list_directory": 2,
+        "search_files": 4,
+        "read_file": 3
+      },
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "filesRead": [
+        "packages/common/decorators/http/request-mapping.decorator.ts",
+        "packages/core/router/paths-explorer.ts",
+        "sample/01-cats-app/src/cats/cats.controller.ts"
+      ],
+      "filesMatched": [
+        "packages/common/decorators/http/request-mapping.decorator.ts",
+        "packages/core/router/paths-explorer.ts",
+        "sample/01-cats-app/src/cats/cats.controller.ts",
+        "sample/03-microservices/src/math/math.controller.ts",
+        "sample/04-grpc/src/hero/hero.controller.ts",
+        "sample/05-sql-typeorm/src/users/users.controller.ts",
+        "sample/06-mongoose/src/cats/cats.controller.ts",
+        "sample/07-sequelize/src/users/users.controller.ts"
+      ],
+      "linesSupplied": 121,
+      "directoryLists": 2,
+      "scopedSearches": 4,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 1,
+      "cappedSearches": 0,
+      "searchFilesExamined": 1171,
+      "searchDurationMs": 88,
+      "repositoryFiles": 2830,
+      "mapBuildMs": 52,
+      "sourceOpens": 1138,
+      "sourceCacheHits": 36,
+      "sourceCacheMisses": 1138,
+      "reusedSearchResults": 0,
+      "cachedSourceFiles": 1138,
+      "cachedSourceBytes": 2201040,
+      "snapshotInvalidations": 0,
+      "searchResultChars": 2417,
+      "readResultChars": 6529,
+      "directoryResultChars": 3121,
+      "registryResultChars": 0,
+      "crossInvestigation": {
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0
+      }
+    }
+  }
+}
