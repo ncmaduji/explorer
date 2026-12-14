@@ -1,4 +1,5 @@
 import path from "node:path";
+import { evidenceForPath, type Evidence } from "../exclusion.ts";
 import { rootPath } from "../rootPath.ts";
 import { readFile, type ReadResult } from "./readFile.ts";
 
@@ -6,6 +7,7 @@ import { readFile, type ReadResult } from "./readFile.ts";
 export type ReadFileRun = {
   path: string;
   lines: ReadResult[];
+  evidence?: Evidence;
 };
 
 export async function runReadFile(argumentsJson: string): Promise<ReadFileRun> {
@@ -15,9 +17,11 @@ export async function runReadFile(argumentsJson: string): Promise<ReadFileRun> {
   const startLine = readNumberArg(args, "startLine");
   const endLine = readOptionalNumberArg(args, "endLine") ?? Number.MAX_SAFE_INTEGER;
   const relativePath = relativePathInsideRoot(filePath);
+  const evidence = evidenceForPath(relativePath);
   return {
     path: relativePath,
     lines: await readFile(relativePath, startLine, endLine),
+    ...(evidence === undefined ? {} : { evidence }),
   };
 }
 

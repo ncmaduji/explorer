@@ -1,3 +1,8 @@
+import { readdir } from "node:fs/promises";
+import path from "node:path";
+import { isExcludedPath } from "../exclusion.ts";
+import { rootPath } from "../rootPath.ts";
+
 export type Citation = {
   path: string;
   startLine: number;
@@ -16,13 +21,16 @@ export type CitationResult = {
 };
 
 // Did readFile return every line this citation points to?
-export function validateCitation(
+// An exact repository-relative path is used as written. A shortened path is
+// accepted only when one known file has that path as a suffix.
+export async function validateCitation(
   citation: Citation,
   linesRead: ReadLine[],
-): CitationResult {
+): Promise<CitationResult> {
+  const resolvedPath = await resolveCitationPath(citation.path, linesRead);
   const returned = new Set(
     linesRead
-      .filter((line) => line.path === citation.path)
+      .filter((line) => normalizePath(line.path) === resolvedPath)
       .map((line) => line.lineNumber),
   );
   const unreadLines: number[] = [];
@@ -35,6 +43,70 @@ export function validateCitation(
     pass: unreadLines.length === 0,
     unreadLines,
   };
+}
+
+// Exact path wins, including when that same name is also a suffix of another file.
+// Zero matches and more than one match both fail the citation.
+async function resolveCitationPath(
+  citationPath: string,
+  linesRead: ReadLine[],
+): Promise<string | undefined> {
+  const cited = normalizePath(citationPath);
+  const known = new Set(await listRepositoryFiles());
+  for (const line of linesRead) {
+    known.add(normalizePath(line.path));
+  }
+
+  if (known.has(cited)) return cited;
+
+  const suffix = `/${cited}`;
+  const matches = [...known].filter((file) => file.endsWith(suffix));
+  if (matches.length === 1) return matches[0];
+  return undefined;
+}
+
+function normalizePath(filePath: string): string {
+  return path.posix.normalize(filePath.split("\\").join("/"));
+}
+
+let repositoryFiles: Promise<string[]> | undefined;
+
+function listRepositoryFiles(): Promise<string[]> {
+  repositoryFiles ??= walkRepository(path.resolve(rootPath));
+  return repositoryFiles;
+}
+
+async function walkRepository(dir: string): Promise<string[]> {
+  const files: string[] = [];
+  await visit(dir, files);
+  return files;
+}
+
+async function visit(dir: string, files: string[]): Promise<void> {
+  let entries;
+  try {
+    entries = await readdir(dir, { withFileTypes: true });
+  } catch {
+    return;
+  }
+
+  const resolvedRoot = path.resolve(rootPath);
+  for (const entry of entries) {
+    if (entry.isSymbolicLink()) continue;
+
+    const fullPath = path.join(dir, entry.name);
+    const relativePath = path.relative(resolvedRoot, fullPath).split(path.sep).join("/");
+    if (isExcludedPath(relativePath)) continue;
+
+    if (entry.isDirectory()) {
+      await visit(fullPath, files);
+      continue;
+    }
+
+    if (!entry.isFile()) continue;
+
+    files.push(relativePath);
+  }
 }
 
 // Citations look like frontend/src/App.tsx:5-14, including en dashes.
