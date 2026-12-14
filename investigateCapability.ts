@@ -1,0 +1,204 @@
+import OpenAI from "openai";
+import { toResponseInputItems } from "openai/lib/responses/ResponseInputItems";
+import {
+  validateCapabilityInvestigation,
+  type CapabilityInvestigation,
+  type CapabilityIssue,
+  type ValidationResult,
+} from "./capabilityInvestigation.ts";
+import { logReadError, runReadFile } from "./read/runReadFile.ts";
+import { readFileTool } from "./read/readFileTools.ts";
+import type { ReadLine } from "./read/validateCitation.ts";
+import { logSearchError, runSearchFiles } from "./search/runSearchFiles.ts";
+import { searchFilesTool } from "./search/searchFilesTool.ts";
+
+const model = "gpt-6.1-terra";
+
+// One initial finding plus two corrections. Each correction stays in the same conversation.
+const maxValidationAttempts = 3;
+
+export const capabilityInstructions =
+  "You investigate one capability question. You do not inventory the application or answer a broader capability than the one asked. Use search_files and read_file to trace that capability through application code, and keep every constraint stated in the question. Documentation may show where to look and is not evidence for a verdict. Choose supported when the code you read shows the user can do this. Choose unsupported when the code you read shows the user cannot do this. Unsupported requires that evidence; a search that found nothing is not unsupported. Choose inconclusive when the code you read is not enough to decide, and describe the missing evidence in limitation. The explanation gives the supporting detail in one or two sentences. Do not restate the verdict, and do not open with Yes, No, or a claim that you could not determine the answer. Cite only lines that read_file returned in this conversation, using the repository path and an inclusive line range. A supported or unsupported finding needs at least one citation. An inconclusive finding may cite nothing. When the application rejects the finding, the next message lists the errors. Read any lines those errors say were not returned, then submit a corrected finding.";
+
+const citationSchema = {
+  type: "object",
+  properties: {
+    path: { type: "string" },
+    startLine: { type: "integer" },
+    endLine: { type: "integer" },
+  },
+  required: ["path", "startLine", "endLine"],
+  additionalProperties: false,
+};
+
+const findingSchema = {
+  type: "object",
+  properties: {
+    verdict: { type: "string", enum: ["supported", "unsupported", "inconclusive"] },
+    explanation: { type: "string" },
+    citations: { type: "array", items: citationSchema },
+    limitation: { type: ["string", "null"] },
+  },
+  required: ["verdict", "explanation", "citations", "limitation"],
+  additionalProperties: false,
+};
+
+type InvestigationRun = {
+  question: string;
+  toolCalls: number;
+  searches: number;
+  reads: number;
+  attempts: number;
+};
+
+export type CompletedCapabilityInvestigation = InvestigationRun & {
+  status: "completed";
+  finding: CapabilityInvestigation;
+};
+
+export type FailedCapabilityInvestigation = InvestigationRun & {
+  status: "failed";
+  errors: CapabilityIssue[];
+};
+
+export type CapabilityInvestigationRun =
+  | CompletedCapabilityInvestigation
+  | FailedCapabilityInvestigation;
+
+// Investigates one capability question. Validation errors are sent back into this conversation.
+export async function investigateCapability(
+  question: string,
+  client: OpenAI = new OpenAI(),
+): Promise<CapabilityInvestigationRun> {
+  const linesRead: ReadLine[] = [];
+  let toolCalls = 0;
+  let searches = 0;
+  let reads = 0;
+  let input: OpenAI.Responses.ResponseInput = [{ role: "user", content: question }];
+  let last: { finding: CapabilityInvestigation; validation: ValidationResult } | undefined;
+
+  for (let attempt = 1; attempt <= maxValidationAttempts; attempt++) {
+    const response = await respondUntilFinding(client, input, linesRead, (name) => {
+      toolCalls += 1;
+      if (name === "search_files") searches += 1;
+      if (name === "read_file") reads += 1;
+    });
+
+    if (response.output_parsed == null) {
+      throw new Error("Capability investigation returned no structured finding");
+    }
+
+    const finding = asFinding(response.output_parsed);
+    const validation = await validateCapabilityInvestigation(finding, linesRead);
+    last = { finding, validation };
+    if (validation.ok) {
+      return {
+        status: "completed",
+        question,
+        finding,
+        toolCalls,
+        searches,
+        reads,
+        attempts: attempt,
+      };
+    }
+
+    input.push(...toResponseInputItems(response.output));
+    input.push({ role: "user", content: formatFeedback(validation) });
+  }
+
+  if (!last) throw new Error("Capability investigation returned no structured finding");
+  return {
+    status: "failed",
+    question,
+    errors: last.validation.errors,
+    toolCalls,
+    searches,
+    reads,
+    attempts: maxValidationAttempts,
+  };
+}
+
+async function respondUntilFinding(
+  client: OpenAI,
+  input: OpenAI.Responses.ResponseInput,
+  linesRead: ReadLine[],
+  countTool: (name: string) => void,
+): Promise<OpenAI.Responses.ParsedResponse<CapabilityInvestigation>> {
+  let response = await requestFinding(client, input);
+
+  while (response.output.some((item) => item.type === "function_call")) {
+    input.push(...toResponseInputItems(response.output));
+
+    for (const item of response.output) {
+      if (item.type !== "function_call") continue;
+      countTool(item.name);
+      console.log(item.name, item.arguments);
+      input.push({
+        type: "function_call_output",
+        call_id: item.call_id,
+        output: await runTool(item.name, item.arguments, linesRead),
+      });
+    }
+
+    response = await requestFinding(client, input);
+  }
+
+  return response;
+}
+
+function requestFinding(
+  client: OpenAI,
+  input: OpenAI.Responses.ResponseInput,
+): Promise<OpenAI.Responses.ParsedResponse<CapabilityInvestigation>> {
+  return client.responses.parse({
+    model,
+    instructions: capabilityInstructions,
+    tools: [searchFilesTool, readFileTool],
+    input,
+    text: {
+      format: {
+        type: "json_schema",
+        name: "capability_investigation",
+        strict: true,
+        schema: findingSchema,
+      },
+    },
+  });
+}
+
+async function runTool(name: string, argumentsJson: string, linesRead: ReadLine[]): Promise<string> {
+  try {
+    if (name === "search_files") {
+      return JSON.stringify(await runSearchFiles(argumentsJson));
+    }
+    if (name === "read_file") {
+      const read = await runReadFile(argumentsJson);
+      for (const line of read.lines) {
+        linesRead.push({ path: read.path, lineNumber: line.lineNumber });
+      }
+      return JSON.stringify(
+        read.evidence === undefined ? read.lines : { evidence: read.evidence, lines: read.lines },
+      );
+    }
+    return `Unknown tool: ${name}`;
+  } catch (error) {
+    if (name === "read_file") logReadError(error);
+    else logSearchError(error);
+    return error instanceof Error ? error.message : `${name} failed`;
+  }
+}
+
+function asFinding(parsed: unknown): CapabilityInvestigation {
+  const finding = parsed as CapabilityInvestigation & { limitation?: string | null };
+  if (finding.limitation === null) {
+    const { limitation: _limitation, ...rest } = finding;
+    return rest as CapabilityInvestigation;
+  }
+  return finding;
+}
+
+function formatFeedback(validation: ValidationResult): string {
+  const errors = validation.errors.map((error) => `- ${error.rule}: ${error.message}`).join("\n");
+  return `The finding was rejected.\n${errors}\nRevise the finding. Read any lines the errors say were not returned, then cite only lines read_file returned.`;
+}

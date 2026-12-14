@@ -1,15 +1,16 @@
 import { readdir } from "node:fs/promises";
 import path from "node:path";
+import { evidenceForPath, isExcludedPath, type Evidence } from "../exclusion.ts";
 import { readLines } from "../readLines.ts";
 import { rootPath } from "../rootPath.ts";
 
 const MAX_MATCHES = 10;
-const SKIP_DIRECTORIES = new Set([".git", "node_modules", "build", "dist", ".next"]);
 
 export interface Match {
   path: string;
   lineNumber: number;
   text: string;
+  evidence?: Evidence;
 }
 
 export async function searchFile(
@@ -17,8 +18,13 @@ export async function searchFile(
   keyword: string,
 ): Promise<Match[]> {
   const relativePath = resolveInsideRoot(path);
+  if (isExcludedPath(relativePath)) {
+    throw new Error(`Path is excluded: ${relativePath}`);
+  }
+
   const lines = await readLines(rootPath + relativePath);
   const matches: Match[] = [];
+  const evidence = evidenceForPath(relativePath);
 
   for (let index = 0; index < lines.length; index++) {
     const text = lines[index];
@@ -28,6 +34,7 @@ export async function searchFile(
       path: relativePath,
       lineNumber: index + 1,
       text,
+      ...(evidence === undefined ? {} : { evidence }),
     });
   }
 
@@ -61,10 +68,14 @@ async function walk(dir: string, matches: Match[], keyword: string): Promise<voi
     if (entry.isSymbolicLink()) continue;
 
     const fullPath = path.join(dir, entry.name);
+    const relativePath = path
+      .relative(path.resolve(rootPath), fullPath)
+      .split(path.sep)
+      .join("/");
+
+    if (isExcludedPath(relativePath)) continue;
 
     if (entry.isDirectory()) {
-      // Skip source control, dependencies, and build output.
-      if (SKIP_DIRECTORIES.has(entry.name)) continue;
       await walk(fullPath, matches, keyword);
       continue;
     }
@@ -72,7 +83,6 @@ async function walk(dir: string, matches: Match[], keyword: string): Promise<voi
     if (!entry.isFile()) continue;
 
     // searchFile expects a path relative to rootPath and records that path.
-    const relativePath = path.relative(path.resolve(rootPath), fullPath);
     const fileMatches = await searchFile(relativePath, keyword);
     for (const match of fileMatches) {
       if (matches.length >= MAX_MATCHES) return;

@@ -1,3 +1,4 @@
+import { isExcludedPath } from "../exclusion.ts";
 import { readLines } from "../readLines.ts";
 import { rootPath } from "../rootPath.ts";
 
@@ -18,6 +19,10 @@ export async function readFile(
     endLine < startLine
   ) {
     throw new Error(`Invalid line range: ${startLine}-${endLine}`);
+  }
+
+  if (isExcludedPath(path)) {
+    throw new Error(`Path is excluded: ${path}`);
   }
 
   const lines = await readLines(rootPath + path);
