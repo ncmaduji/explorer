@@ -1,12 +1,14 @@
 import path from "node:path";
 import { evidenceForPath, type Evidence } from "../exclusion.ts";
-import { rootPath } from "../rootPath.ts";
-import { readFile, type ReadResult } from "./readFile.ts";
+import { getRootPath } from "../rootPath.ts";
+import { readFileAccess, type ReadResult } from "./readFile.ts";
+import type { SourceAccess } from "../sourceSnapshot.ts";
 
 // Parse the tool arguments, keep the path inside rootPath, then read the lines.
 export type ReadFileRun = {
   path: string;
   lines: ReadResult[];
+  sourceAccess: SourceAccess;
   evidence?: Evidence;
 };
 
@@ -18,9 +20,11 @@ export async function runReadFile(argumentsJson: string): Promise<ReadFileRun> {
   const endLine = readOptionalNumberArg(args, "endLine") ?? Number.MAX_SAFE_INTEGER;
   const relativePath = relativePathInsideRoot(filePath);
   const evidence = evidenceForPath(relativePath);
+  const read = await readFileAccess(relativePath, startLine, endLine);
   return {
     path: relativePath,
-    lines: await readFile(relativePath, startLine, endLine),
+    lines: read.lines,
+    sourceAccess: read.sourceAccess,
     ...(evidence === undefined ? {} : { evidence }),
   };
 }
@@ -66,7 +70,7 @@ function readOptionalNumberArg(args: unknown, name: string): number | undefined 
 
 // readFile joins rootPath itself, so return a relative path that stays inside it.
 function relativePathInsideRoot(filePath: string): string {
-  const resolvedRoot = path.resolve(rootPath);
+  const resolvedRoot = path.resolve(getRootPath());
   const resolvedPath = path.resolve(resolvedRoot, filePath);
   const rootPrefix = resolvedRoot.endsWith(path.sep)
     ? resolvedRoot

@@ -1,0 +1,199 @@
+{
+  "id": "compound-recover",
+  "run": 3,
+  "started": "2026-12-14T16:14:09.955Z",
+  "finished": "2026-12-14T16:14:23.087Z",
+  "status": "answered",
+  "answer": "**Can I recover a deleted note, and how do I do it?**\n\n**No.** Deleting a note removes its database row and associated search vectors; the app does not provide a restore route. The interface also removes the note from its list after deletion.\n\nSource references\n\nsrc/notes/queries.ts:114–123\nsrc/notes/deleteNote.ts:23–24\nsrc/index.ts:91–117\nfrontend/src/hooks/useNotesApp.ts:266–271",
+  "metrics": {
+    "question": "Can I recover a deleted note, and how do I do it?",
+    "wallDurationMs": 13131,
+    "classification": {
+      "workflow": "classification",
+      "question": "Can I recover a deleted note, and how do I do it?",
+      "outcome": "completed",
+      "outcomeDetail": "2 intents",
+      "durationMs": 2188,
+      "llmRequests": 1,
+      "inputTokens": 398,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 80,
+      "reasoningTokens": 20,
+      "totalTokens": 478,
+      "maxInputTokens": 398,
+      "usageComplete": true,
+      "estimatedCostUsd": 0.000798,
+      "toolCalls": 0,
+      "toolCallsByTool": {},
+      "repositoryOperations": 0,
+      "registryOperations": 0,
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "validationAttempts": 0,
+      "filesRead": [],
+      "filesMatched": [],
+      "uniqueLinesSupplied": 0,
+      "searchKeywords": [],
+      "readRanges": []
+    },
+    "investigations": [
+      {
+        "id": "intent-0",
+        "category": "capability_check",
+        "question": "Can I recover a deleted note?",
+        "status": "completed",
+        "metrics": {
+          "workflow": "capability_check",
+          "question": "Can I recover a deleted note?",
+          "outcome": "completed",
+          "outcomeDetail": "unsupported",
+          "durationMs": 10941,
+          "llmRequests": 4,
+          "inputTokens": 9297,
+          "cachedInputTokens": 1701,
+          "cacheWriteTokens": 6280,
+          "outputTokens": 456,
+          "reasoningTokens": 26,
+          "totalTokens": 9753,
+          "maxInputTokens": 6283,
+          "usageComplete": true,
+          "estimatedCostUsd": 0.011531,
+          "toolCalls": 11,
+          "toolCallsByTool": {
+            "search_files": 6,
+            "read_file": 5
+          },
+          "repositoryOperations": 11,
+          "registryOperations": 0,
+          "repeatedSearches": 0,
+          "repeatedReads": 0,
+          "overlappingReads": 0,
+          "rejectedVerifications": 0,
+          "validationAttempts": 1,
+          "filesRead": [
+            "frontend/src/hooks/useNotesApp.ts",
+            "src/index.ts",
+            "src/notes/deleteNote.ts",
+            "src/notes/queries.ts",
+            "src/tools/NoteTools.ts"
+          ],
+          "filesMatched": [
+            "AGENTS.md",
+            "docs/deleteNote-flowchart.html",
+            "docs/project-history.md",
+            "docs/tool-evaluation.md",
+            "docs/updateNote-flowchart.html",
+            "frontend/src/api/deleteNote.ts",
+            "frontend/src/hooks/useNotesApp.ts",
+            "src/ask/processQuestion.ts",
+            "src/index.ts",
+            "src/notes/deleteNote.ts",
+            "src/notes/queries.ts",
+            "src/tools/NoteTools.ts",
+            "test/fixtures/tokenizer.json"
+          ],
+          "uniqueLinesSupplied": 263,
+          "searchKeywords": [
+            "trash",
+            "restore",
+            "deleted",
+            "deleteNote",
+            "DELETE FROM notes",
+            "NoteTools"
+          ],
+          "readRanges": [
+            {
+              "path": "src/notes/deleteNote.ts",
+              "startLine": 1,
+              "endLine": 35
+            },
+            {
+              "path": "src/notes/queries.ts",
+              "startLine": 95,
+              "endLine": 145
+            },
+            {
+              "path": "src/index.ts",
+              "startLine": 55,
+              "endLine": 119
+            },
+            {
+              "path": "frontend/src/hooks/useNotesApp.ts",
+              "startLine": 245,
+              "endLine": 295
+            },
+            {
+              "path": "src/tools/NoteTools.ts",
+              "startLine": 35,
+              "endLine": 95
+            }
+          ]
+        }
+      },
+      {
+        "id": "intent-1",
+        "category": "feature_explanation",
+        "question": "How do I recover a deleted note?",
+        "status": "skipped",
+        "metrics": null,
+        "skipReason": "capability_unsupported"
+      }
+    ],
+    "totals": {
+      "wallDurationMs": 13131,
+      "investigationDurationMs": 13129,
+      "llmRequests": 5,
+      "inputTokens": 9695,
+      "cachedInputTokens": 1701,
+      "cacheWriteTokens": 6280,
+      "outputTokens": 536,
+      "reasoningTokens": 46,
+      "totalTokens": 10231,
+      "maxInputTokens": 6283,
+      "estimatedCostUsd": 0.012329,
+      "usageComplete": true,
+      "toolCalls": 11,
+      "repositoryOperations": 11,
+      "registryOperations": 0,
+      "toolCallsByTool": {
+        "search_files": 6,
+        "read_file": 5
+      },
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "filesRead": [
+        "frontend/src/hooks/useNotesApp.ts",
+        "src/index.ts",
+        "src/notes/deleteNote.ts",
+        "src/notes/queries.ts",
+        "src/tools/NoteTools.ts"
+      ],
+      "filesMatched": [
+        "AGENTS.md",
+        "docs/deleteNote-flowchart.html",
+        "docs/project-history.md",
+        "docs/tool-evaluation.md",
+        "docs/updateNote-flowchart.html",
+        "frontend/src/api/deleteNote.ts",
+        "frontend/src/hooks/useNotesApp.ts",
+        "src/ask/processQuestion.ts",
+        "src/index.ts",
+        "src/notes/deleteNote.ts",
+        "src/notes/queries.ts",
+        "src/tools/NoteTools.ts",
+        "test/fixtures/tokenizer.json"
+      ],
+      "linesSupplied": 263,
+      "crossInvestigation": {
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0
+      }
+    }
+  }
+}

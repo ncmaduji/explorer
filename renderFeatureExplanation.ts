@@ -1,4 +1,5 @@
 import type { ExplanationClaim } from "./featureExplanation.ts";
+import { budgetText } from "./budget.ts";
 import type { ExplanationInvestigationRun } from "./investigateFeatureExplanation.ts";
 import type { Citation } from "./read/validateCitation.ts";
 
@@ -10,6 +11,7 @@ export function renderFeatureExplanation(
   result: ExplanationInvestigationRun,
   options?: { heading?: boolean },
 ): string {
+  if (result.status === "budget_exhausted") return budgetText(result.stop, "explanation");
   if (result.status === "failed") return failureMessage;
 
   const claims = result.explanation.claims;

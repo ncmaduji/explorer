@@ -1,0 +1,67 @@
+{
+  "recordedAt": "2026-12-14T16:04:32.520Z",
+  "gitCommit": "aeb00649521d6d94d68741d184335f329ecd6296",
+  "gitCommitSubject": "milestone2 (#1)",
+  "gitDirty": "M AGENTS.md\n M classifyIntent.ts\n M exploreQuestion.ts\n M index.ts\n M investigateCapability.ts\n M investigateFeatureExplanation.ts\n M investigateInventory.ts\n M orchestrateInvestigation.ts\n M package.json\n M tsconfig.json\n?? benchmark/\n?? metrics/",
+  "model": "gpt-6.1-terra",
+  "modelLocations": [
+    "classifyIntent.ts",
+    "investigateCapability.ts",
+    "investigateFeatureExplanation.ts",
+    "investigateInventory.ts"
+  ],
+  "serviceTier": "unset; OpenAI standard rates are assumed",
+  "lookupRoot": "/Users/nnamdichuka-maduji/Desktop/lookup/",
+  "runs": 3,
+  "questions": [
+    {
+      "id": "inventory-overview",
+      "question": "What can Lookup do?"
+    },
+    {
+      "id": "capability-update",
+      "question": "Can I update a note?"
+    },
+    {
+      "id": "explanation-delete",
+      "question": "How do I delete a note?"
+    },
+    {
+      "id": "compound-update-recover",
+      "question": "Can I update and recover deleted notes?"
+    },
+    {
+      "id": "compound-delete",
+      "question": "Can I delete a note, and how do I do it?"
+    },
+    {
+      "id": "compound-recover",
+      "question": "Can I recover a deleted note, and how do I do it?"
+    },
+    {
+      "id": "compound-semantic",
+      "question": "What AI capabilities does Lookup provide, and how does semantic search work internally?"
+    }
+  ],
+  "node": "v22.4.1",
+  "pricing": {
+    "model": "gpt-6.1-terra",
+    "tier": "standard",
+    "inputPerMillionUsd": 1,
+    "cachedInputPerMillionUsd": 0.05,
+    "cacheWrite30mPerMillionUsd": 1.25,
+    "cacheWrite12hPerMillionUsd": 2.5,
+    "outputPerMillionUsd": 5,
+    "longContextInputTokens": 272000,
+    "longContextInputMultiplier": 2,
+    "longContextOutputMultiplier": 1.5
+  },
+  "pricingLimitations": [
+    "Cached input tokens and cache-write tokens are treated as subsets of input_tokens and billed instead of the input rate.",
+    "Cache writes use the 30-minute rate unless the response reports ttl_12h_tokens, which are capped by cache_write_tokens and billed at the 12-hour rate.",
+    "A request with more than 272,000 input tokens uses 2× input and cache rates and 1.5× output for that whole request.",
+    "Reasoning tokens are included in output tokens and are not billed again.",
+    "Regional, batch, flex, and fast-mode premiums are not applied.",
+    "Rates were taken from the OpenAI pricing and gpt-6.1-terra model pages on 2026-12-14."
+  ]
+}

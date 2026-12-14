@@ -1,0 +1,301 @@
+{
+  "id": "explanation-di",
+  "kind": "feature_explanation",
+  "run": 2,
+  "started": "2026-12-14T19:13:30.616Z",
+  "finished": "2026-12-14T19:14:08.113Z",
+  "expected": "packages/core/injector/injector.ts reflectConstructorParams reads PARAMTYPES_METADATA via Reflect.getMetadata, then resolveConstructorParams runs before instantiateClass.",
+  "status": "answered",
+  "answer": "**How does NestJS determine a class's constructor dependencies and supply them when it creates an instance?**\n\n1. For a class, Nest reads the ordered constructor-parameter types from `design:paramtypes` metadata. Automatic type discovery depends on the compiler emitting decorator metadata; without it, Nest can warn about unnamed required parameters.\n\n   packages/core/injector/injector.ts:553–565 · packages/core/injector/injector.ts:658–665 · packages/core/injector/injector.ts:568–573 · packages/core/injector/injector.ts:583–598 · packages/common/constants.ts:11–12\n2. An explicit `@Inject(token)` records a token at the parameter’s index, replacing the reflected type at that position. Tokens can be classes, strings, or symbols.\n\n   packages/common/decorators/core/inject.decorator.ts:23–27 · packages/common/decorators/core/inject.decorator.ts:38–55 · packages/core/injector/injector.ts:658–665\n3. Nest looks up each token among the current module’s providers, then searches imported modules for exported providers.\n\n   packages/core/injector/injector.ts:719–727 · packages/core/injector/injector.ts:741–759 · packages/core/injector/injector.ts:885–900 · packages/core/injector/injector.ts:910–917 · packages/core/injector/injector.ts:964–1001\n4. Nest loads an unresolved provider and obtains its instance for the relevant resolution context.\n\n   packages/core/injector/injector.ts:762–784 · packages/core/injector/injector.ts:487–508 · packages/core/injector/injector.ts:520–522\n5. If a required provider cannot be found, Nest raises a dependency-resolution error.\n\n   packages/core/injector/injector.ts:910–924 · packages/core/injector/injector.ts:531–537\n6. For a parameter marked `@Optional()`, a failed lookup can instead produce `undefined`.\n\n   packages/common/decorators/core/optional.decorator.ts:20–25 · packages/core/injector/injector.ts:553–558 · packages/core/injector/injector.ts:668–670 · packages/core/injector/injector.ts:531–538\n7. Once the dependencies are resolved, Nest passes their instances in parameter order to the constructor using `new metatype(...instances)`.\n\n   packages/core/injector/injector.ts:541–550 · packages/core/injector/injector.ts:252–265 · packages/core/injector/injector.ts:1243–1249",
+  "metrics": {
+    "question": "How does NestJS determine a class's constructor dependencies and supply them when it creates an instance?",
+    "wallDurationMs": 37497,
+    "classification": {
+      "workflow": "classification",
+      "question": "How does NestJS determine a class's constructor dependencies and supply them when it creates an instance?",
+      "outcome": "completed",
+      "outcomeDetail": "1 intents",
+      "durationMs": 2195,
+      "llmRequests": 1,
+      "inputTokens": 403,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 63,
+      "reasoningTokens": 13,
+      "totalTokens": 466,
+      "maxInputTokens": 403,
+      "usageComplete": true,
+      "estimatedCostUsd": 0.000718,
+      "toolCalls": 0,
+      "toolCallsByTool": {},
+      "repositoryOperations": 0,
+      "registryOperations": 0,
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "validationAttempts": 0,
+      "filesRead": [],
+      "filesMatched": [],
+      "uniqueLinesSupplied": 0,
+      "searchKeywords": [],
+      "readRanges": [],
+      "directoryLists": 0,
+      "scopedSearches": 0,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 0,
+      "cappedSearches": 0,
+      "searchFilesExamined": 0,
+      "searchDurationMs": 0,
+      "repositoryFiles": 0,
+      "mapBuildMs": 0
+    },
+    "investigations": [
+      {
+        "id": "intent-0",
+        "category": "feature_explanation",
+        "question": "How does NestJS determine a class's constructor dependencies and supply them when it creates an instance?",
+        "status": "completed",
+        "metrics": {
+          "workflow": "feature_explanation",
+          "question": "How does NestJS determine a class's constructor dependencies and supply them when it creates an instance?",
+          "outcome": "completed",
+          "outcomeDetail": "7 claims",
+          "durationMs": 35302,
+          "llmRequests": 8,
+          "inputTokens": 59987,
+          "cachedInputTokens": 42657,
+          "cacheWriteTokens": 16447,
+          "outputTokens": 1801,
+          "reasoningTokens": 11,
+          "totalTokens": 61788,
+          "maxInputTokens": 18199,
+          "usageComplete": true,
+          "estimatedCostUsd": 0.03258,
+          "toolCalls": 28,
+          "toolCallsByTool": {
+            "list_directory": 2,
+            "search_files": 10,
+            "read_file": 16
+          },
+          "repositoryOperations": 28,
+          "registryOperations": 0,
+          "repeatedSearches": 1,
+          "repeatedReads": 0,
+          "overlappingReads": 3,
+          "rejectedVerifications": 0,
+          "validationAttempts": 1,
+          "filesRead": [
+            "integration/hello-world/tsconfig.json",
+            "packages/common/constants.ts",
+            "packages/common/decorators/core/dependencies.decorator.ts",
+            "packages/common/decorators/core/inject.decorator.ts",
+            "packages/common/decorators/core/injectable.decorator.ts",
+            "packages/common/decorators/core/optional.decorator.ts",
+            "packages/core/injector/injector.ts"
+          ],
+          "filesMatched": [
+            "integration/auto-mock/tsconfig.json",
+            "integration/cookies/tsconfig.json",
+            "integration/cors/tsconfig.json",
+            "integration/discovery/tsconfig.json",
+            "integration/file-upload/tsconfig.json",
+            "integration/graceful-shutdown/tsconfig.json",
+            "integration/graphql-code-first/tsconfig.json",
+            "integration/graphql-schema-first/tsconfig.json",
+            "integration/hello-world/tsconfig.json",
+            "integration/hooks/tsconfig.json",
+            "packages/common/constants.ts",
+            "packages/common/decorators/core/dependencies.decorator.ts",
+            "packages/common/decorators/core/inject.decorator.ts",
+            "packages/common/decorators/core/injectable.decorator.ts",
+            "packages/common/decorators/core/optional.decorator.ts",
+            "packages/common/test/decorators/apply-decorators.types.spec.ts",
+            "packages/common/test/decorators/dependencies.decorator.spec.ts",
+            "packages/common/test/decorators/inject.decorator.spec.ts",
+            "packages/core/injector/injector.ts",
+            "packages/core/injector/module-ref.ts",
+            "packages/core/injector/module.ts"
+          ],
+          "uniqueLinesSupplied": 807,
+          "searchKeywords": [
+            "reflectConstructorParams",
+            "resolveConstructorParams",
+            "PARAMTYPES_METADATA",
+            "SELF_DECLARED_DEPS_METADATA",
+            "instantiateClass(",
+            "lookupComponent",
+            "OPTIONAL_DEPS_METADATA",
+            "emitDecoratorMetadata",
+            "instantiateClass",
+            "lookupComponent"
+          ],
+          "readRanges": [
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 240,
+              "endLine": 305
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 417,
+              "endLine": 575
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 650,
+              "endLine": 710
+            },
+            {
+              "path": "packages/common/decorators/core/inject.decorator.ts",
+              "startLine": 10,
+              "endLine": 67
+            },
+            {
+              "path": "packages/common/decorators/core/injectable.decorator.ts",
+              "startLine": 35,
+              "endLine": 55
+            },
+            {
+              "path": "packages/common/constants.ts",
+              "startLine": 8,
+              "endLine": 16
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 701,
+              "endLine": 775
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 762,
+              "endLine": 827
+            },
+            {
+              "path": "packages/common/decorators/core/optional.decorator.ts",
+              "startLine": 12,
+              "endLine": 33
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 568,
+              "endLine": 625
+            },
+            {
+              "path": "integration/hello-world/tsconfig.json",
+              "startLine": 8,
+              "endLine": 13
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 867,
+              "endLine": 926
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 954,
+              "endLine": 1016
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 1224,
+              "endLine": 1288
+            },
+            {
+              "path": "packages/core/injector/injector.ts",
+              "startLine": 320,
+              "endLine": 355
+            },
+            {
+              "path": "packages/common/decorators/core/dependencies.decorator.ts",
+              "startLine": 12,
+              "endLine": 25
+            }
+          ],
+          "directoryLists": 2,
+          "scopedSearches": 7,
+          "repositoryWideSearches": 1,
+          "truncatedSearches": 3,
+          "cappedSearches": 0,
+          "searchFilesExamined": 4442,
+          "searchDurationMs": 397,
+          "repositoryFiles": 2830,
+          "mapBuildMs": 78
+        }
+      }
+    ],
+    "totals": {
+      "wallDurationMs": 37497,
+      "investigationDurationMs": 37497,
+      "llmRequests": 9,
+      "inputTokens": 60390,
+      "cachedInputTokens": 42657,
+      "cacheWriteTokens": 16447,
+      "outputTokens": 1864,
+      "reasoningTokens": 24,
+      "totalTokens": 62254,
+      "maxInputTokens": 18199,
+      "estimatedCostUsd": 0.033298,
+      "usageComplete": true,
+      "toolCalls": 28,
+      "repositoryOperations": 28,
+      "registryOperations": 0,
+      "toolCallsByTool": {
+        "list_directory": 2,
+        "search_files": 10,
+        "read_file": 16
+      },
+      "repeatedSearches": 1,
+      "repeatedReads": 0,
+      "overlappingReads": 3,
+      "rejectedVerifications": 0,
+      "filesRead": [
+        "integration/hello-world/tsconfig.json",
+        "packages/common/constants.ts",
+        "packages/common/decorators/core/dependencies.decorator.ts",
+        "packages/common/decorators/core/inject.decorator.ts",
+        "packages/common/decorators/core/injectable.decorator.ts",
+        "packages/common/decorators/core/optional.decorator.ts",
+        "packages/core/injector/injector.ts"
+      ],
+      "filesMatched": [
+        "integration/auto-mock/tsconfig.json",
+        "integration/cookies/tsconfig.json",
+        "integration/cors/tsconfig.json",
+        "integration/discovery/tsconfig.json",
+        "integration/file-upload/tsconfig.json",
+        "integration/graceful-shutdown/tsconfig.json",
+        "integration/graphql-code-first/tsconfig.json",
+        "integration/graphql-schema-first/tsconfig.json",
+        "integration/hello-world/tsconfig.json",
+        "integration/hooks/tsconfig.json",
+        "packages/common/constants.ts",
+        "packages/common/decorators/core/dependencies.decorator.ts",
+        "packages/common/decorators/core/inject.decorator.ts",
+        "packages/common/decorators/core/injectable.decorator.ts",
+        "packages/common/decorators/core/optional.decorator.ts",
+        "packages/common/test/decorators/apply-decorators.types.spec.ts",
+        "packages/common/test/decorators/dependencies.decorator.spec.ts",
+        "packages/common/test/decorators/inject.decorator.spec.ts",
+        "packages/core/injector/injector.ts",
+        "packages/core/injector/module-ref.ts",
+        "packages/core/injector/module.ts"
+      ],
+      "linesSupplied": 807,
+      "directoryLists": 2,
+      "scopedSearches": 7,
+      "repositoryWideSearches": 1,
+      "truncatedSearches": 3,
+      "cappedSearches": 0,
+      "searchFilesExamined": 4442,
+      "searchDurationMs": 397,
+      "repositoryFiles": 2830,
+      "mapBuildMs": 78,
+      "crossInvestigation": {
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0
+      }
+    }
+  }
+}

@@ -9,5 +9,5 @@
     "strict": true,
     "skipLibCheck": true
   },
-  "include": ["index.ts", "exclusion.ts", "registry.ts", "registryTools.ts", "structuredAnswer.ts", "synthesizeAnswer.ts", "classifyIntent.ts", "capabilityInvestigation.ts", "investigateCapability.ts", "renderCapability.ts", "featureExplanation.ts", "investigateFeatureExplanation.ts", "renderFeatureExplanation.ts", "investigateInventory.ts", "orchestrateInvestigation.ts", "composeResponse.ts", "exploreQuestion.ts", "readLines.ts", "rootPath.ts", "search/**/*.ts", "read/**/*.ts"]
+  "include": ["index.ts", "exclusion.ts", "registry.ts", "registryTools.ts", "structuredAnswer.ts", "synthesizeAnswer.ts", "classifyIntent.ts", "capabilityInvestigation.ts", "investigateCapability.ts", "renderCapability.ts", "featureExplanation.ts", "investigateFeatureExplanation.ts", "renderFeatureExplanation.ts", "investigateInventory.ts", "orchestrateInvestigation.ts", "composeResponse.ts", "exploreQuestion.ts", "readLines.ts", "rootPath.ts", "search/**/*.ts", "read/**/*.ts", "metrics/**/*.ts", "benchmark/**/*.ts"]
 }

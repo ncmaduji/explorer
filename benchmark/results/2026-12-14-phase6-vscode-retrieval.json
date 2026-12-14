@@ -1,0 +1,353 @@
+{
+  "recordedAt": "2026-12-14T21:42:29.739Z",
+  "root": "/Users/nnamdichuka-maduji/Desktop/vscode/",
+  "revision": "9c47e66b6fd3180b40a8166e0d5d0debdce3742f",
+  "rootListing": {
+    "totalFiles": 22012,
+    "childDirectories": 14,
+    "truncated": false,
+    "topDirectories": [
+      {
+        "path": "src",
+        "files": 15119,
+        "subdirectories": 3
+      },
+      {
+        "path": "extensions",
+        "files": 5916,
+        "subdirectories": 97
+      },
+      {
+        "path": ".github",
+        "files": 221,
+        "subdirectories": 13
+      },
+      {
+        "path": "test",
+        "files": 221,
+        "subdirectories": 8
+      },
+      {
+        "path": "resources",
+        "files": 118,
+        "subdirectories": 5
+      },
+      {
+        "path": ".eslint-plugin-local",
+        "files": 108,
+        "subdirectories": 2
+      },
+      {
+        "path": "cli",
+        "files": 93,
+        "subdirectories": 3
+      },
+      {
+        "path": "scripts",
+        "files": 73,
+        "subdirectories": 3
+      }
+    ]
+  },
+  "snapshot": {
+    "filesystemOpens": 6580,
+    "cacheHits": 2521,
+    "cacheMisses": 6580,
+    "retainedSkips": 3960,
+    "invalidations": 1,
+    "cachedFiles": 2620,
+    "cachedBytes": 33554432,
+    "byteCap": 33554432,
+    "enabled": true
+  },
+  "rows": [
+    {
+      "keyword": "registerCommand",
+      "directory": "src/vs/platform/commands",
+      "offset": 0,
+      "matches": 10,
+      "truncated": true,
+      "capped": false,
+      "collected": 17,
+      "filesExamined": 3,
+      "durationMs": 1,
+      "mapBuildMs": 235,
+      "repositoryFiles": 22012,
+      "sourceOpens": 3,
+      "sourceCacheHits": 0,
+      "sourceCacheMisses": 3,
+      "resultReused": false,
+      "cachedSourceFiles": 3,
+      "cachedSourceBytes": 8997,
+      "first": [
+        {
+          "match": "content",
+          "path": "src/vs/platform/commands/common/commands.ts",
+          "lineNumber": 60
+        },
+        {
+          "match": "content",
+          "path": "src/vs/platform/commands/common/commands.ts",
+          "lineNumber": 61
+        },
+        {
+          "match": "content",
+          "path": "src/vs/platform/commands/common/commands.ts",
+          "lineNumber": 62
+        }
+      ]
+    },
+    {
+      "keyword": "registerCommand",
+      "directory": null,
+      "offset": 0,
+      "matches": 10,
+      "truncated": true,
+      "capped": true,
+      "collected": 200,
+      "filesExamined": 1536,
+      "durationMs": 252,
+      "mapBuildMs": 235,
+      "repositoryFiles": 22012,
+      "sourceOpens": 1536,
+      "sourceCacheHits": 0,
+      "sourceCacheMisses": 1536,
+      "resultReused": false,
+      "cachedSourceFiles": 1539,
+      "cachedSourceBytes": 21790451,
+      "first": [
+        {
+          "match": "content",
+          "path": ".vscode/extensions/vscode-pr-pinger/src/extension.ts",
+          "lineNumber": 16
+        },
+        {
+          "match": "content",
+          "path": ".vscode/extensions/vscode-pr-pinger/src/extension.ts",
+          "lineNumber": 21
+        },
+        {
+          "match": "content",
+          "path": ".vscode/extensions/vscode-selfhost-test-provider/src/failingDeepStrictEqualAssertFixer.ts",
+          "lineNumber": 34
+        }
+      ]
+    },
+    {
+      "keyword": "registerCommand",
+      "directory": null,
+      "offset": 10,
+      "matches": 10,
+      "truncated": true,
+      "capped": true,
+      "collected": 200,
+      "filesExamined": 0,
+      "durationMs": 0,
+      "mapBuildMs": 235,
+      "repositoryFiles": 22012,
+      "sourceOpens": 0,
+      "sourceCacheHits": 0,
+      "sourceCacheMisses": 0,
+      "resultReused": true,
+      "cachedSourceFiles": 1539,
+      "cachedSourceBytes": 21790451,
+      "first": [
+        {
+          "match": "content",
+          "path": "extensions/copilot/src/extension/chatSessions/copilotcli/vscode-node/commands/diffCommands.ts",
+          "lineNumber": 17
+        },
+        {
+          "match": "content",
+          "path": "extensions/copilot/src/extension/chatSessions/copilotcli/vscode-node/commands/diffCommands.ts",
+          "lineNumber": 33
+        },
+        {
+          "match": "content",
+          "path": "extensions/copilot/src/extension/chatSessions/copilotcli/vscode-node/contribution.ts",
+          "lineNumber": 11
+        }
+      ]
+    },
+    {
+      "keyword": "dispose",
+      "directory": null,
+      "offset": 0,
+      "matches": 10,
+      "truncated": true,
+      "capped": true,
+      "collected": 200,
+      "filesExamined": 836,
+      "durationMs": 11,
+      "mapBuildMs": 235,
+      "repositoryFiles": 22012,
+      "sourceOpens": 7,
+      "sourceCacheHits": 829,
+      "sourceCacheMisses": 7,
+      "resultReused": false,
+      "cachedSourceFiles": 1546,
+      "cachedSourceBytes": 21796115,
+      "first": [
+        {
+          "match": "content",
+          "path": ".eslint-plugin-local/code-must-use-super-dispose.ts",
+          "lineNumber": 19
+        },
+        {
+          "match": "content",
+          "path": ".eslint-plugin-local/code-must-use-super-dispose.ts",
+          "lineNumber": 25
+        },
+        {
+          "match": "content",
+          "path": ".eslint-plugin-local/code-must-use-super-dispose.ts",
+          "lineNumber": 30
+        }
+      ]
+    },
+    {
+      "keyword": "ITextModel",
+      "directory": "src/vs/editor/common",
+      "offset": 0,
+      "matches": 10,
+      "truncated": true,
+      "capped": true,
+      "collected": 200,
+      "filesExamined": 150,
+      "durationMs": 17,
+      "mapBuildMs": 235,
+      "repositoryFiles": 22012,
+      "sourceOpens": 150,
+      "sourceCacheHits": 0,
+      "sourceCacheMisses": 150,
+      "resultReused": false,
+      "cachedSourceFiles": 1696,
+      "cachedSourceBytes": 23597111,
+      "first": [
+        {
+          "match": "content",
+          "path": "src/vs/editor/common/commands/columnSelectionPasteCommand.ts",
+          "lineNumber": 10
+        },
+        {
+          "match": "content",
+          "path": "src/vs/editor/common/commands/columnSelectionPasteCommand.ts",
+          "lineNumber": 22
+        },
+        {
+          "match": "content",
+          "path": "src/vs/editor/common/commands/columnSelectionPasteCommand.ts",
+          "lineNumber": 70
+        }
+      ]
+    },
+    {
+      "keyword": "rename",
+      "directory": "src/vs/editor/contrib/rename",
+      "offset": 0,
+      "matches": 10,
+      "truncated": true,
+      "capped": false,
+      "collected": 117,
+      "filesExamined": 3,
+      "durationMs": 1,
+      "mapBuildMs": 235,
+      "repositoryFiles": 22012,
+      "sourceOpens": 3,
+      "sourceCacheHits": 0,
+      "sourceCacheMisses": 3,
+      "resultReused": false,
+      "cachedSourceFiles": 1699,
+      "cachedSourceBytes": 23657136,
+      "first": [
+        {
+          "match": "content",
+          "path": "src/vs/editor/contrib/rename/browser/rename.ts",
+          "lineNumber": 41
+        },
+        {
+          "match": "content",
+          "path": "src/vs/editor/contrib/rename/browser/rename.ts",
+          "lineNumber": 137
+        },
+        {
+          "match": "content",
+          "path": "src/vs/editor/contrib/rename/browser/rename.ts",
+          "lineNumber": 150
+        }
+      ]
+    },
+    {
+      "keyword": "password",
+      "directory": null,
+      "offset": 0,
+      "matches": 10,
+      "truncated": true,
+      "capped": true,
+      "collected": 200,
+      "filesExamined": 5220,
+      "durationMs": 559,
+      "mapBuildMs": 235,
+      "repositoryFiles": 22012,
+      "sourceOpens": 3681,
+      "sourceCacheHits": 1539,
+      "sourceCacheMisses": 3681,
+      "resultReused": false,
+      "cachedSourceFiles": 2620,
+      "cachedSourceBytes": 33554432,
+      "first": [
+        {
+          "match": "content",
+          "path": ".devcontainer/README.md",
+          "lineNumber": 7
+        },
+        {
+          "match": "content",
+          "path": ".devcontainer/README.md",
+          "lineNumber": 33
+        },
+        {
+          "match": "content",
+          "path": ".devcontainer/README.md",
+          "lineNumber": 49
+        }
+      ]
+    },
+    {
+      "keyword": "provideRenameEdits",
+      "directory": "src/vs/editor",
+      "offset": 0,
+      "matches": 10,
+      "truncated": false,
+      "capped": false,
+      "collected": 10,
+      "filesExamined": 1353,
+      "durationMs": 145,
+      "mapBuildMs": 235,
+      "repositoryFiles": 22012,
+      "sourceOpens": 1200,
+      "sourceCacheHits": 153,
+      "sourceCacheMisses": 1200,
+      "resultReused": false,
+      "cachedSourceFiles": 2620,
+      "cachedSourceBytes": 33554432,
+      "first": [
+        {
+          "match": "content",
+          "path": "src/vs/editor/common/languages.ts",
+          "lineNumber": 2202
+        },
+        {
+          "match": "content",
+          "path": "src/vs/editor/contrib/rename/browser/rename.ts",
+          "lineNumber": 99
+        },
+        {
+          "match": "content",
+          "path": "src/vs/editor/contrib/rename/browser/rename.ts",
+          "lineNumber": 100
+        }
+      ]
+    }
+  ]
+}

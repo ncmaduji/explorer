@@ -1,0 +1,213 @@
+{
+  "id": "capability-update",
+  "run": 3,
+  "started": "2026-12-14T16:53:14.145Z",
+  "finished": "2026-12-14T16:53:32.381Z",
+  "status": "answered",
+  "answer": "**Can I update a note?**\n\n**Yes.** You can select a note, edit its title or body, and submit the changes. Empty fields are not applied, so an existing title or body cannot be cleared by submitting it blank.\n\nSource references\n\nfrontend/src/hooks/useNotesApp.ts:274–293\nsrc/notes/updateNote.ts:19–22\nsrc/notes/updateNote.ts:35–43",
+  "metrics": {
+    "question": "Can I update a note?",
+    "wallDurationMs": 18235,
+    "classification": {
+      "workflow": "classification",
+      "question": "Can I update a note?",
+      "outcome": "completed",
+      "outcomeDetail": "1 intents",
+      "durationMs": 1965,
+      "llmRequests": 1,
+      "inputTokens": 390,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 49,
+      "reasoningTokens": 12,
+      "totalTokens": 439,
+      "maxInputTokens": 390,
+      "usageComplete": true,
+      "estimatedCostUsd": 0.000635,
+      "toolCalls": 0,
+      "toolCallsByTool": {},
+      "repositoryOperations": 0,
+      "registryOperations": 0,
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "validationAttempts": 0,
+      "filesRead": [],
+      "filesMatched": [],
+      "uniqueLinesSupplied": 0,
+      "searchKeywords": [],
+      "readRanges": [],
+      "directoryLists": 0,
+      "scopedSearches": 0,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 0,
+      "cappedSearches": 0,
+      "searchFilesExamined": 0,
+      "searchDurationMs": 0,
+      "repositoryFiles": 0,
+      "mapBuildMs": 0
+    },
+    "investigations": [
+      {
+        "id": "intent-0",
+        "category": "capability_check",
+        "question": "Can I update a note?",
+        "status": "completed",
+        "metrics": {
+          "workflow": "capability_check",
+          "question": "Can I update a note?",
+          "outcome": "completed",
+          "outcomeDetail": "supported",
+          "durationMs": 16268,
+          "llmRequests": 6,
+          "inputTokens": 19350,
+          "cachedInputTokens": 10387,
+          "cacheWriteTokens": 7107,
+          "outputTokens": 613,
+          "reasoningTokens": 33,
+          "totalTokens": 19963,
+          "maxInputTokens": 7110,
+          "usageComplete": true,
+          "estimatedCostUsd": 0.014324,
+          "toolCalls": 16,
+          "toolCallsByTool": {
+            "list_directory": 4,
+            "search_files": 7,
+            "read_file": 5
+          },
+          "repositoryOperations": 16,
+          "registryOperations": 0,
+          "repeatedSearches": 0,
+          "repeatedReads": 0,
+          "overlappingReads": 0,
+          "rejectedVerifications": 0,
+          "validationAttempts": 1,
+          "filesRead": [
+            "frontend/src/api/updateNote.ts",
+            "frontend/src/hooks/useNotesApp.ts",
+            "src/index.ts",
+            "src/notes/updateNote.ts",
+            "src/notes/validateNoteFields.ts"
+          ],
+          "filesMatched": [
+            "frontend/src/api/updateNote.ts",
+            "frontend/src/hooks/useNotesApp.ts",
+            "src/embeddings/noteVectorId.ts",
+            "src/embeddings/noteVectorIds.ts",
+            "src/index.ts",
+            "src/notes/buildSnippets.ts",
+            "src/notes/countSearchWords.ts",
+            "src/notes/createNote.ts",
+            "src/notes/updateNote.ts"
+          ],
+          "uniqueLinesSupplied": 242,
+          "searchKeywords": [
+            "note",
+            "update",
+            "updateNote",
+            "updateNote(",
+            "saveNote",
+            "handleSubmit",
+            "Save"
+          ],
+          "readRanges": [
+            {
+              "path": "src/notes/updateNote.ts",
+              "startLine": 9,
+              "endLine": 115
+            },
+            {
+              "path": "frontend/src/hooks/useNotesApp.ts",
+              "startLine": 250,
+              "endLine": 320
+            },
+            {
+              "path": "frontend/src/api/updateNote.ts",
+              "startLine": 16,
+              "endLine": 38
+            },
+            {
+              "path": "src/index.ts",
+              "startLine": 83,
+              "endLine": 102
+            },
+            {
+              "path": "src/notes/validateNoteFields.ts",
+              "startLine": 2,
+              "endLine": 22
+            }
+          ],
+          "directoryLists": 4,
+          "scopedSearches": 7,
+          "repositoryWideSearches": 0,
+          "truncatedSearches": 2,
+          "cappedSearches": 1,
+          "searchFilesExamined": 236,
+          "searchDurationMs": 91,
+          "repositoryFiles": 112,
+          "mapBuildMs": 20
+        }
+      }
+    ],
+    "totals": {
+      "wallDurationMs": 18235,
+      "investigationDurationMs": 18233,
+      "llmRequests": 7,
+      "inputTokens": 19740,
+      "cachedInputTokens": 10387,
+      "cacheWriteTokens": 7107,
+      "outputTokens": 662,
+      "reasoningTokens": 45,
+      "totalTokens": 20402,
+      "maxInputTokens": 7110,
+      "estimatedCostUsd": 0.014959,
+      "usageComplete": true,
+      "toolCalls": 16,
+      "repositoryOperations": 16,
+      "registryOperations": 0,
+      "toolCallsByTool": {
+        "list_directory": 4,
+        "search_files": 7,
+        "read_file": 5
+      },
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "filesRead": [
+        "frontend/src/api/updateNote.ts",
+        "frontend/src/hooks/useNotesApp.ts",
+        "src/index.ts",
+        "src/notes/updateNote.ts",
+        "src/notes/validateNoteFields.ts"
+      ],
+      "filesMatched": [
+        "frontend/src/api/updateNote.ts",
+        "frontend/src/hooks/useNotesApp.ts",
+        "src/embeddings/noteVectorId.ts",
+        "src/embeddings/noteVectorIds.ts",
+        "src/index.ts",
+        "src/notes/buildSnippets.ts",
+        "src/notes/countSearchWords.ts",
+        "src/notes/createNote.ts",
+        "src/notes/updateNote.ts"
+      ],
+      "linesSupplied": 242,
+      "directoryLists": 4,
+      "scopedSearches": 7,
+      "repositoryWideSearches": 0,
+      "truncatedSearches": 2,
+      "cappedSearches": 1,
+      "searchFilesExamined": 236,
+      "searchDurationMs": 91,
+      "repositoryFiles": 112,
+      "mapBuildMs": 20,
+      "crossInvestigation": {
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0
+      }
+    }
+  }
+}

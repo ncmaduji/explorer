@@ -1,5 +1,6 @@
 import type { CapabilityInvestigation } from "./capabilityInvestigation.ts";
 import type { Citation } from "./read/validateCitation.ts";
+import { budgetText } from "./budget.ts";
 import type { CapabilityInvestigationRun } from "./investigateCapability.ts";
 
 const failureMessage =
@@ -7,6 +8,7 @@ const failureMessage =
 
 // Renders a completed finding from its stored fields. A failed investigation stays a failure message.
 export function renderCapabilityInvestigation(result: CapabilityInvestigationRun): string {
+  if (result.status === "budget_exhausted") return budgetText(result.stop, "capability");
   if (result.status === "failed") return failureMessage;
   return renderFinding(result.finding);
 }

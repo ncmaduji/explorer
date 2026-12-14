@@ -1,3 +1,4 @@
+import { budgetText } from "./budget.ts";
 import type { OrchestratedIntent, OrchestrationResult } from "./orchestrateInvestigation.ts";
 import { renderCapabilityInvestigation } from "./renderCapability.ts";
 import { renderFeatureExplanation } from "./renderFeatureExplanation.ts";
@@ -27,5 +28,8 @@ function renderOutcome(intent: OrchestratedIntent): string {
     return renderFeatureExplanation(intent.outcome, { heading: false });
   }
   if (intent.outcome.status === "failed") return failureMessage;
+  if (intent.outcome.status === "budget_exhausted") {
+    return `${renderRegistry(intent.outcome.registry)}\n\n${budgetText(intent.outcome.stop, "inventory")}`;
+  }
   return renderRegistry(intent.outcome.registry);
 }

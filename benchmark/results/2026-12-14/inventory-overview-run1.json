@@ -1,0 +1,362 @@
+{
+  "id": "inventory-overview",
+  "run": 1,
+  "started": "2026-12-14T16:04:32.556Z",
+  "finished": "2026-12-14T16:05:58.864Z",
+  "status": "answered",
+  "answer": "**What can Lookup do?**\n\nVerified\n\nAsk AI questions\nAsk questions and receive AI-generated answers, including answers based on notes.\nfrontend/src/components/AskAiPrompt.tsx:47-63\nfrontend/src/hooks/useNotesApp.ts:129-158\nsrc/ask/processQuestion.ts:65-83\nsrc/tools/NoteTools.ts:17-25\nsrc/tools/NoteTools.ts:198-211\n\nCreate notes\nCreate notes with a title and body.\nfrontend/src/components/NoteEditor.tsx:47-59\nfrontend/src/hooks/useNotesApp.ts:274-297\nsrc/index.ts:84-88\n\nBrowse and open notes\nBrowse the notes list and open a note to read it.\nfrontend/src/App.tsx:38-46\nfrontend/src/components/NoteListItem.tsx:65-78\nfrontend/src/hooks/useNotesApp.ts:69-80\nfrontend/src/components/NoteEditor.tsx:47-53\n\nEdit notes\nChange a saved note's title or body.\nfrontend/src/components/NoteEditor.tsx:47-59\nfrontend/src/hooks/useNotesApp.ts:274-297\nsrc/index.ts:91-99\n\nDelete notes\nDelete an existing note.\nfrontend/src/components/NoteListItem.tsx:53-57\nfrontend/src/components/NoteListItem.tsx:96-104\nfrontend/src/hooks/useNotesApp.ts:266-272\nsrc/index.ts:100-102\n\nSearch notes\nSearch saved notes and open matching results.\nfrontend/src/components/NoteSearch.tsx:15-33\nfrontend/src/hooks/useNotesApp.ts:345-352\nfrontend/src/hooks/useNotesApp.ts:366-373\nfrontend/src/components/SearchResults.tsx:42-56\nfrontend/src/hooks/useNotesApp.ts:82-84\nsrc/index.ts:59-83\n\nSearch result pagination\nMove between pages of note search results.\nfrontend/src/components/SearchResults.tsx:59-66\nfrontend/src/hooks/useNotesApp.ts:382-394\nfrontend/src/hooks/useNotesApp.ts:413-419\n\nConfirm AI-requested note deletion\nConfirm or reject a note deletion requested through AI before it occurs.\nfrontend/src/components/AskAiPrompt.tsx:21-46\nfrontend/src/hooks/useNotesApp.ts:159-167\nfrontend/src/hooks/useNotesApp.ts:189-194\nfrontend/src/hooks/useNotesApp.ts:225-240\nfrontend/src/hooks/useNotesApp.ts:262-264\nsrc/tools/NoteTools.ts:213-220\n\nAnswer source labels\nSee labels distinguishing claims based on retrieved notes from general knowledge in AI answers.\nsrc/ask/processQuestion.ts:80-82\nsrc/tools/NoteTools.ts:17-25\nsrc/tools/NoteTools.ts:140-158\nsrc/tools/NoteTools.ts:198-211\n\nView last-updated timestamp\nSee when an existing note was last updated.\nfrontend/src/components/NoteEditor.tsx:47-53\nfrontend/src/components/UpdatedAt.tsx:7-12\n\nConfirm note-list deletion\nConfirm or cancel deletion initiated from the notes list.\nfrontend/src/components/NoteListItem.tsx:96-104\nfrontend/src/components/NoteDeleteMenu.tsx:15-43\n\nSemantic note search\nChoose semantic search to find notes by meaning as an alternative to keyword search.\nfrontend/src/components/NoteSearch.tsx:35-45\nfrontend/src/hooks/useNotesApp.ts:314-345\nsrc/index.ts:67-82\n\nBrowse matching snippets\nPage through matching snippets for a search result.\nfrontend/src/components/SearchResultItem.tsx:18-22\nfrontend/src/components/SearchResultItem.tsx:34-57\nfrontend/src/hooks/useNotesApp.ts:415-419\n\nStream AI answers\nWatch an AI answer appear as it is generated.\nfrontend/src/hooks/useNotesApp.ts:135-158\nsrc/tools/NoteTools.ts:161-193\n\nAsk AI to delete a note\nRequest note deletion in natural language through Ask AI.\nsrc/ask/processQuestion.ts:65-82\nsrc/tools/NoteTools.ts:17-19\nsrc/tools/NoteTools.ts:198-220\nsrc/tools/NoteTools.ts:61-69\nsrc/tools/NoteTools.ts:94-104\n\nAsk follow-up questions\nAsk follow-up questions using prior conversation context.\nfrontend/src/hooks/useNotesApp.ts:129-158\nfrontend/src/components/AskAiResponse.tsx:25-55\nsrc/tools/NoteTools.ts:133-158\nsrc/ask/chatHistory.ts:16-29\n\nRetrieve chat history via API\nRetrieve saved AI conversation history through the API.\nsrc/index.ts:51-53\nsrc/ask/processQuestion.ts:15-25\nsrc/ask/listChatHistory.ts:1-12\nsrc/ask/chatHistory.ts:28-39",
+  "metrics": {
+    "question": "What can Lookup do?",
+    "wallDurationMs": 86306,
+    "classification": {
+      "workflow": "classification",
+      "question": "What can Lookup do?",
+      "outcome": "completed",
+      "outcomeDetail": "1 intents",
+      "durationMs": 4239,
+      "llmRequests": 1,
+      "inputTokens": 389,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "outputTokens": 59,
+      "reasoningTokens": 24,
+      "totalTokens": 448,
+      "maxInputTokens": 389,
+      "usageComplete": true,
+      "estimatedCostUsd": 0.000684,
+      "toolCalls": 0,
+      "toolCallsByTool": {},
+      "repositoryOperations": 0,
+      "registryOperations": 0,
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 0,
+      "rejectedVerifications": 0,
+      "validationAttempts": 0,
+      "filesRead": [],
+      "filesMatched": [],
+      "uniqueLinesSupplied": 0,
+      "searchKeywords": [],
+      "readRanges": []
+    },
+    "investigations": [
+      {
+        "id": "intent-0",
+        "category": "feature_inventory",
+        "question": "What can Lookup do?",
+        "status": "completed",
+        "metrics": {
+          "workflow": "feature_inventory",
+          "question": "What can Lookup do?",
+          "outcome": "completed",
+          "outcomeDetail": "17 verified, 0 unverified",
+          "durationMs": 82064,
+          "llmRequests": 11,
+          "inputTokens": 212172,
+          "cachedInputTokens": 170644,
+          "cacheWriteTokens": 40893,
+          "outputTokens": 3837,
+          "reasoningTokens": 146,
+          "totalTokens": 216009,
+          "maxInputTokens": 40896,
+          "usageComplete": true,
+          "estimatedCostUsd": 0.079468,
+          "toolCalls": 68,
+          "toolCallsByTool": {
+            "search_files": 13,
+            "read_file": 21,
+            "record_feature": 17,
+            "verify_feature": 17
+          },
+          "repositoryOperations": 34,
+          "registryOperations": 34,
+          "repeatedSearches": 0,
+          "repeatedReads": 0,
+          "overlappingReads": 1,
+          "rejectedVerifications": 0,
+          "validationAttempts": 0,
+          "filesRead": [
+            "README.md",
+            "frontend/index.html",
+            "frontend/src/App.tsx",
+            "frontend/src/components/AskAiPanel.tsx",
+            "frontend/src/components/AskAiPrompt.tsx",
+            "frontend/src/components/AskAiResponse.tsx",
+            "frontend/src/components/NoteDeleteMenu.tsx",
+            "frontend/src/components/NoteEditor.tsx",
+            "frontend/src/components/NoteListItem.tsx",
+            "frontend/src/components/NoteSearch.tsx",
+            "frontend/src/components/SearchResultItem.tsx",
+            "frontend/src/components/SearchResults.tsx",
+            "frontend/src/components/UpdatedAt.tsx",
+            "frontend/src/hooks/useFetchSelectedNote.ts",
+            "frontend/src/hooks/useNotesApp.ts",
+            "src/ask/chatHistory.ts",
+            "src/ask/listChatHistory.ts",
+            "src/ask/processQuestion.ts",
+            "src/index.ts",
+            "src/tools/NoteTools.ts"
+          ],
+          "filesMatched": [
+            "AGENTS.md",
+            "README.md",
+            "docs/grounded-tool-calling-evaluation.md",
+            "docs/note-retrieval-evaluation.md",
+            "docs/project-history.md",
+            "docs/tool-evaluation.md",
+            "docs/v0.6-rag.md",
+            "frontend/index.html",
+            "frontend/src/App.tsx",
+            "frontend/src/components/AskAiPanel.tsx",
+            "frontend/src/components/AskAiPrompt.tsx",
+            "frontend/src/components/AskAiResponse.tsx",
+            "frontend/src/components/ErrorFetchingNote.tsx",
+            "frontend/src/components/ErrorSearchingNotes.tsx",
+            "frontend/src/components/NewNoteButton.tsx",
+            "frontend/src/components/NoteBody.tsx",
+            "frontend/src/components/NoteDeleteMenu.tsx",
+            "frontend/src/components/NoteEditor.tsx",
+            "frontend/src/components/NoteList.tsx",
+            "frontend/src/components/NoteListError.tsx",
+            "frontend/src/components/NoteListItem.tsx",
+            "frontend/src/components/NoteSearch.tsx",
+            "frontend/src/components/NoteSubmit.tsx",
+            "frontend/src/components/NoteSubmitMenu.tsx",
+            "frontend/src/components/NoteTitle.tsx",
+            "frontend/vite.config.ts",
+            "package-lock.json",
+            "package.json",
+            "schema.sql",
+            "src/ask/RagContextualQueryBuilder.ts",
+            "src/ask/callRag.ts",
+            "src/ask/listChatHistory.ts",
+            "src/ask/processQuestion.ts",
+            "src/index.ts",
+            "src/tools/NoteTools.ts",
+            "test/fixtures/tokenizer.json",
+            "vitest.config.mts",
+            "wrangler.jsonc"
+          ],
+          "uniqueLinesSupplied": 1824,
+          "searchKeywords": [
+            "Lookup",
+            "lookup",
+            "addEventListener",
+            "router",
+            "function App",
+            "export default",
+            "search_notes",
+            "onClick",
+            "pathname",
+            "function Note",
+            "function Ask",
+            "USE_TOOLS",
+            "chatHistory"
+          ],
+          "readRanges": [
+            {
+              "path": "README.md",
+              "startLine": 1,
+              "endLine": 120
+            },
+            {
+              "path": "frontend/index.html",
+              "startLine": 1,
+              "endLine": 14
+            },
+            {
+              "path": "frontend/src/App.tsx",
+              "startLine": 1,
+              "endLine": 75
+            },
+            {
+              "path": "src/index.ts",
+              "startLine": 26,
+              "endLine": 119
+            },
+            {
+              "path": "src/tools/NoteTools.ts",
+              "startLine": 1,
+              "endLine": 240
+            },
+            {
+              "path": "frontend/src/hooks/useNotesApp.ts",
+              "startLine": 1,
+              "endLine": 260
+            },
+            {
+              "path": "frontend/src/components/NoteEditor.tsx",
+              "startLine": 1,
+              "endLine": 63
+            },
+            {
+              "path": "frontend/src/components/AskAiPanel.tsx",
+              "startLine": 1,
+              "endLine": 40
+            },
+            {
+              "path": "frontend/src/components/AskAiPrompt.tsx",
+              "startLine": 1,
+              "endLine": 68
+            },
+            {
+              "path": "frontend/src/components/NoteListItem.tsx",
+              "startLine": 1,
+              "endLine": 114
+            },
+            {
+              "path": "frontend/src/components/SearchResults.tsx",
+              "startLine": 1,
+              "endLine": 70
+            },
+            {
+              "path": "frontend/src/hooks/useNotesApp.ts",
+              "startLine": 260,
+              "endLine": 448
+            },
+            {
+              "path": "src/ask/processQuestion.ts",
+              "startLine": 1,
+              "endLine": 85
+            },
+            {
+              "path": "frontend/src/components/NoteSearch.tsx",
+              "startLine": 1,
+              "endLine": 56
+            },
+            {
+              "path": "frontend/src/components/SearchResultItem.tsx",
+              "startLine": 1,
+              "endLine": 61
+            },
+            {
+              "path": "frontend/src/components/UpdatedAt.tsx",
+              "startLine": 1,
+              "endLine": 14
+            },
+            {
+              "path": "frontend/src/components/NoteDeleteMenu.tsx",
+              "startLine": 1,
+              "endLine": 48
+            },
+            {
+              "path": "src/ask/chatHistory.ts",
+              "startLine": 1,
+              "endLine": 41
+            },
+            {
+              "path": "src/ask/listChatHistory.ts",
+              "startLine": 1,
+              "endLine": 13
+            },
+            {
+              "path": "frontend/src/components/AskAiResponse.tsx",
+              "startLine": 1,
+              "endLine": 61
+            },
+            {
+              "path": "frontend/src/hooks/useFetchSelectedNote.ts",
+              "startLine": 1,
+              "endLine": 99
+            }
+          ]
+        }
+      }
+    ],
+    "totals": {
+      "wallDurationMs": 86306,
+      "investigationDurationMs": 86303,
+      "llmRequests": 12,
+      "inputTokens": 212561,
+      "cachedInputTokens": 170644,
+      "cacheWriteTokens": 40893,
+      "outputTokens": 3896,
+      "reasoningTokens": 170,
+      "totalTokens": 216457,
+      "maxInputTokens": 40896,
+      "estimatedCostUsd": 0.080152,
+      "usageComplete": true,
+      "toolCalls": 68,
+      "repositoryOperations": 34,
+      "registryOperations": 34,
+      "toolCallsByTool": {
+        "search_files": 13,
+        "read_file": 21,
+        "record_feature": 17,
+        "verify_feature": 17
+      },
+      "repeatedSearches": 0,
+      "repeatedReads": 0,
+      "overlappingReads": 1,
+      "rejectedVerifications": 0,
+      "filesRead": [
+        "README.md",
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/components/AskAiPanel.tsx",
+        "frontend/src/components/AskAiPrompt.tsx",
+        "frontend/src/components/AskAiResponse.tsx",
+        "frontend/src/components/NoteDeleteMenu.tsx",
+        "frontend/src/components/NoteEditor.tsx",
+        "frontend/src/components/NoteListItem.tsx",
+        "frontend/src/components/NoteSearch.tsx",
+        "frontend/src/components/SearchResultItem.tsx",
+        "frontend/src/components/SearchResults.tsx",
+        "frontend/src/components/UpdatedAt.tsx",
+        "frontend/src/hooks/useFetchSelectedNote.ts",
+        "frontend/src/hooks/useNotesApp.ts",
+        "src/ask/chatHistory.ts",
+        "src/ask/listChatHistory.ts",
+        "src/ask/processQuestion.ts",
+        "src/index.ts",
+        "src/tools/NoteTools.ts"
+      ],
+      "filesMatched": [
+        "AGENTS.md",
+        "README.md",
+        "docs/grounded-tool-calling-evaluation.md",
+        "docs/note-retrieval-evaluation.md",
+        "docs/project-history.md",
+        "docs/tool-evaluation.md",
+        "docs/v0.6-rag.md",
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/components/AskAiPanel.tsx",
+        "frontend/src/components/AskAiPrompt.tsx",
+        "frontend/src/components/AskAiResponse.tsx",
+        "frontend/src/components/ErrorFetchingNote.tsx",
+        "frontend/src/components/ErrorSearchingNotes.tsx",
+        "frontend/src/components/NewNoteButton.tsx",
+        "frontend/src/components/NoteBody.tsx",
+        "frontend/src/components/NoteDeleteMenu.tsx",
+        "frontend/src/components/NoteEditor.tsx",
+        "frontend/src/components/NoteList.tsx",
+        "frontend/src/components/NoteListError.tsx",
+        "frontend/src/components/NoteListItem.tsx",
+        "frontend/src/components/NoteSearch.tsx",
+        "frontend/src/components/NoteSubmit.tsx",
+        "frontend/src/components/NoteSubmitMenu.tsx",
+        "frontend/src/components/NoteTitle.tsx",
+        "frontend/vite.config.ts",
+        "package-lock.json",
+        "package.json",
+        "schema.sql",
+        "src/ask/RagContextualQueryBuilder.ts",
+        "src/ask/callRag.ts",
+        "src/ask/listChatHistory.ts",
+        "src/ask/processQuestion.ts",
+        "src/index.ts",
+        "src/tools/NoteTools.ts",
+        "test/fixtures/tokenizer.json",
+        "vitest.config.mts",
+        "wrangler.jsonc"
+      ],
+      "linesSupplied": 1824,
+      "crossInvestigation": {
+        "repeatedSearches": 0,
+        "repeatedReads": 0,
+        "overlappingReads": 0
+      }
+    }
+  }
+}
